@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" fill="none">
+  <rect width="970" height="700" rx="28" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="922" height="652" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="56" y="78" fill="#0F172A" font-family="monospace" font-size="18">CLOUD SECURITY // AWS · AZURE · GCP</text>
+  <text x="56" y="134" fill="#0F172A" font-family="sans-serif" font-size="36" font-weight="700">The breach usually starts with a checkbox.</text>
+  <rect x="56" y="182" width="415" height="215" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="86" y="230" fill="#4F46E5" font-family="monospace" font-size="16">IAM LEAST PRIVILEGE</text>
+  <text x="86" y="276" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Over-permissive Role Audit</text>
+  <text x="86" y="320" fill="#475569" font-family="sans-serif" font-size="18">Closing shortcuts to buckets, keys &amp; DBs.</text>
+  <rect x="499" y="182" width="415" height="215" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="529" y="230" fill="#10B981" font-family="monospace" font-size="16">STORAGE &amp; SECRETS</text>
+  <text x="529" y="276" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Public Bucket &amp; Repo Keys</text>
+  <text x="529" y="320" fill="#475569" font-family="sans-serif" font-size="18">Network exposure &amp; alert coverage checked.</text>
+  <rect x="56" y="425" width="858" height="210" rx="16" fill="#0B0D12"/>
+  <text x="86" y="476" fill="#A5B4FC" font-family="monospace" font-size="16">HARDENING ROADMAP — QUICK WINS FIRST</text>
+  <text x="86" y="528" fill="#FFFFFF" font-family="sans-serif" font-size="22">1. Revoke exposed key   2. Lock public storage   3. Enable detection alerts</text>
+  <text x="86" y="576" fill="#6EE7B7" font-family="monospace" font-size="17">Ordered by how quickly each fix reduces risk</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" fill="none">
+  <rect width="970" height="700" rx="28" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="922" height="652" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="56" y="78" fill="#4F46E5" font-family="monospace" font-size="18">SECURITY CONSULTING // ISMS · ISO 27001 · vCISO</text>
+  <text x="56" y="134" fill="#0F172A" font-family="sans-serif" font-size="36" font-weight="700">Certification without the paperwork maze.</text>
+  <rect x="56" y="182" width="272" height="220" rx="16" fill="#EEF2FF"/>
+  <text x="84" y="230" fill="#4338CA" font-family="monospace" font-size="15">STEP 01</text>
+  <text x="84" y="276" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Gap Assessment</text>
+  <text x="84" y="320" fill="#475569" font-family="sans-serif" font-size="17">Honest readiness score &amp; clear scope.</text>
+  <rect x="349" y="182" width="272" height="220" rx="16" fill="#F1F5F9"/>
+  <text x="377" y="230" fill="#475569" font-family="monospace" font-size="15">STEP 02</text>
+  <text x="377" y="276" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Risk Treatment</text>
+  <text x="377" y="320" fill="#475569" font-family="sans-serif" font-size="17">Practical policies your team actually uses.</text>
+  <rect x="642" y="182" width="272" height="220" rx="16" fill="#ECFDF5"/>
+  <text x="670" y="230" fill="#047857" font-family="monospace" font-size="15">STEP 03</text>
+  <text x="670" y="276" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Audit Support</text>
+  <text x="670" y="320" fill="#475569" font-family="sans-serif" font-size="17">Internal audit &amp; audit-day readiness.</text>
+  <rect x="56" y="430" width="858" height="204" rx="16" fill="#0B0D12"/>
+  <text x="88" y="484" fill="#A5B4FC" font-family="monospace" font-size="16">VIRTUAL CISO LEADERSHIP</text>
+  <text x="88" y="534" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="600">A seasoned security leader, on your schedule.</text>
+  <text x="88" y="576" fill="#94A3B8" font-family="sans-serif" font-size="18">Vendor reviews · Customer questionnaires · Incident readiness</text>
+</svg>

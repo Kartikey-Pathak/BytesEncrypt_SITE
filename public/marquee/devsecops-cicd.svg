@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" fill="none">
+  <rect width="970" height="700" rx="28" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="922" height="652" rx="20" fill="#F7F8FC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="56" y="78" fill="#0F172A" font-family="monospace" font-size="18">CLOUD &amp; DEVSECOPS // SHIP WEEKLY. SLEEP NIGHTLY.</text>
+  <text x="56" y="134" fill="#0F172A" font-family="sans-serif" font-size="36" font-weight="700">Automated security gates on every commit.</text>
+  <rect x="56" y="186" width="196" height="160" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/><text x="80" y="246" fill="#4F46E5" font-family="monospace" font-size="16">GATE 01</text><text x="80" y="290" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Code Scan</text>
+  <rect x="276" y="186" width="196" height="160" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/><text x="300" y="246" fill="#4F46E5" font-family="monospace" font-size="16">GATE 02</text><text x="300" y="290" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Dependencies</text>
+  <rect x="496" y="186" width="196" height="160" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/><text x="520" y="246" fill="#4F46E5" font-family="monospace" font-size="16">GATE 03</text><text x="520" y="290" fill="#0F172A" font-family="sans-serif" font-size="22" font-weight="600">Secrets Check</text>
+  <rect x="716" y="186" width="198" height="160" rx="16" fill="#0B0D12"/><text x="740" y="246" fill="#6EE7B7" font-family="monospace" font-size="16">GATE 04</text><text x="740" y="290" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="600">IaC Hardened</text>
+  <rect x="56" y="382" width="858" height="252" rx="18" fill="#0B0D12"/>
+  <text x="88" y="438" fill="#A5B4FC" font-family="monospace" font-size="16">WEBSITE BUILD, REPAIR &amp; HARDENING</text>
+  <text x="88" y="492" fill="#FFFFFF" font-family="sans-serif" font-size="26" font-weight="600">Beautiful sites that can take a punch.</text>
+  <text x="88" y="542" fill="#94A3B8" font-family="sans-serif" font-size="19">Malware removal · Redirect cleanup · Speed &amp; SEO · Ongoing monitoring</text>
+</svg>

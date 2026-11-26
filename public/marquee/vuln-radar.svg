@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" fill="none">
+  <rect width="970" height="700" rx="28" fill="#F7F8FC"/>
+  <rect x="24" y="24" width="922" height="652" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="56" y="78" fill="#4F46E5" font-family="monospace" font-size="18">OFFENSIVE SECURITY // VULNERABILITY SCANNING</text>
+  <text x="56" y="134" fill="#0F172A" font-family="sans-serif" font-size="35" font-weight="700">Weaknesses don&apos;t wait for your annual audit.</text>
+  <rect x="56" y="182" width="858" height="146" rx="16" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="86" y="232" fill="#0F172A" font-family="sans-serif" font-size="23" font-weight="600">Short ordered fix list instead of a 400-page export</text>
+  <text x="86" y="278" fill="#475569" font-family="sans-serif" font-size="18">Manual validation removes false alarms · Plain-language patch priorities</text>
+  <rect x="56" y="356" width="272" height="278" rx="16" fill="#0B0D12"/><text x="84" y="416" fill="#A5B4FC" font-family="monospace" font-size="16">CADENCE</text><text x="84" y="468" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="600">Weekly / Monthly</text><text x="84" y="514" fill="#94A3B8" font-family="sans-serif" font-size="17">Matched to your release speed.</text>
+  <rect x="349" y="356" width="272" height="278" rx="16" fill="#EEF2FF"/><text x="377" y="416" fill="#4338CA" font-family="monospace" font-size="16">VALIDATION</text><text x="377" y="468" fill="#0F172A" font-family="sans-serif" font-size="24" font-weight="600">Zero Noise</text><text x="377" y="514" fill="#475569" font-family="sans-serif" font-size="17">Verified so engineers never chase ghosts.</text>
+  <rect x="642" y="356" width="272" height="278" rx="16" fill="#ECFDF5"/><text x="670" y="416" fill="#047857" font-family="monospace" font-size="16">TREND VIEW</text><text x="670" y="468" fill="#0F172A" font-family="sans-serif" font-size="24" font-weight="600">Safer vs Busier</text><text x="670" y="514" fill="#475569" font-family="sans-serif" font-size="17">Clear posture progress over time.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" fill="none">
+  <rect width="970" height="700" rx="28" fill="#0B0D12"/>
+  <rect x="24" y="24" width="922" height="652" rx="20" fill="#101521" stroke="#222B40" stroke-width="2"/>
+  <text x="56" y="78" fill="#10B981" font-family="monospace" font-size="18">TRAINING // LIVE LABS · FORENSICS · ETHICAL HACKING</text>
+  <text x="56" y="134" fill="#FFFFFF" font-family="sans-serif" font-size="35" font-weight="700">Nobody learns security by watching slides.</text>
+  <rect x="56" y="184" width="415" height="210" rx="16" fill="#171E30" stroke="#2B3654"/>
+  <text x="84" y="232" fill="#6EE7B7" font-family="monospace" font-size="15">FORENSICS &amp; NETWORKS</text>
+  <text x="84" y="280" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="600">Attack, Detect &amp; Investigate</text>
+  <text x="84" y="324" fill="#94A3B8" font-family="sans-serif" font-size="17">Build a network, compromise it, collect evidence.</text>
+  <rect x="499" y="184" width="415" height="210" rx="16" fill="#171E30" stroke="#2B3654"/>
+  <text x="527" y="232" fill="#A5B4FC" font-family="monospace" font-size="15">ETHICAL HACKING BOOTCAMP</text>
+  <text x="527" y="280" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="600">Web, Network &amp; AD CTFs</text>
+  <text x="527" y="324" fill="#94A3B8" font-family="sans-serif" font-size="17">Recon, exploitation &amp; findings that get fixed.</text>
+  <rect x="56" y="422" width="415" height="212" rx="16" fill="#171E30" stroke="#2B3654"/>
+  <text x="84" y="470" fill="#38BDF8" font-family="monospace" font-size="15">SECURE CODING &amp; SDLC</text>
+  <text x="84" y="518" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="600">Exploit First, Then Patch</text>
+  <text x="84" y="562" fill="#94A3B8" font-family="sans-serif" font-size="17">OWASP Top 10 labs in your team&apos;s own stack.</text>
+  <rect x="499" y="422" width="415" height="212" rx="16" fill="#171E30" stroke="#2B3654"/>
+  <text x="527" y="470" fill="#F472B6" font-family="monospace" font-size="15">AI &amp; LLM WORKSHOP</text>
+  <text x="527" y="518" fill="#FFFFFF" font-family="sans-serif" font-size="23" font-weight="600">Break &amp; Harden AI Models</text>
+  <text x="527" y="562" fill="#94A3B8" font-family="sans-serif" font-size="17">Live prompt injection &amp; practical guardrails.</text>
+</svg>
