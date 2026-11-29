@@ -1,10 +1,17 @@
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -14,18 +21,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "BytesEncrypt — Offensive Cyber Security, Secure Software & Live-Lab Training",
+  title: "BytesEncrypt — Elevate Your Cybersecurity with Research-Driven Solutions",
   description:
-    "BytesEncrypt breaks applications before attackers do, builds software with security designed in from day one, and trains teams through hands-on live labs.",
+    "Penetration testing, red teaming, threat-modeled software development, and hands-on live-lab security training by BytesEncrypt.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#0B0D12] font-sans selection:bg-indigo-600 selection:text-white">
+      <body className="min-h-full flex flex-col bg-white text-[#081C44] font-sans selection:bg-[#0B4FF0] selection:text-white">
+        <SmoothScroll />
         {children}
       </body>
     </html>

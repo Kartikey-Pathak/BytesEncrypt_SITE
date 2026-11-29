@@ -48,7 +48,7 @@ export default function ContrastBand() {
           href="#contact"
           className="font-medium text-indigo-600 underline decoration-indigo-500/60 underline-offset-4 hover:text-indigo-700 transition-colors"
         >
-          hello@bytesencrypt.com
+          contact@bytesencrypt.com
         </a>
       </div>
 

@@ -12,6 +12,8 @@ import { CYBER_GROUPS, PILLARS, SERVICES } from "@/data/services";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import { CanvasRevealEffect } from "@/components/ui/canvas-reveal-effect";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
+import { PointerHighlight } from "@/components/ui/pointer-highlight";
+import Carousel from "@/components/ui/carousel";
 import IconBadge from "./IconBadge";
 
 const CARD_SPRING = {
@@ -48,8 +50,9 @@ const GROUP_CANVAS_COLORS = {
   ],
 };
 
-function ServiceCardItem({ service, id, isExpanded, onOpen }) {
+function ServiceCardItem({ service, id, isExpanded, isCurrent, onOpen }) {
   const [hovered, setHovered] = useState(false);
+  const showCanvas = hovered && isCurrent && !isExpanded;
   const colors = GROUP_CANVAS_COLORS[service.group] || [
     [99, 102, 241],
     [56, 189, 248],
@@ -60,17 +63,19 @@ function ServiceCardItem({ service, id, isExpanded, onOpen }) {
       type="button"
       layoutId={`service-surface-${service.id}-${id}`}
       transition={CARD_SPRING}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => isCurrent && setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={() => {
+      onClick={(e) => {
+        if (!isCurrent) return;
+        e.stopPropagation();
         setHovered(false);
         onOpen(service);
       }}
       style={{ opacity: isExpanded ? 0 : 1 }}
-      className="group relative text-left rounded-3xl bg-[#F7F8FC] border border-slate-200/70 min-h-[220px] p-7 flex flex-col justify-between cursor-pointer focus:outline-none overflow-hidden"
+      className="group relative w-full h-full text-left rounded-3xl bg-[#F7F8FC] border border-slate-200/80 p-7 flex flex-col justify-between cursor-pointer focus:outline-none overflow-hidden shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)]"
     >
       <AnimatePresence>
-        {hovered && !isExpanded && (
+        {showCanvas && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -95,12 +100,12 @@ function ServiceCardItem({ service, id, isExpanded, onOpen }) {
             name={service.icon}
             size={23}
             className={`transition-colors duration-200 ${
-              hovered ? "text-indigo-300" : "text-slate-700"
+              showCanvas ? "text-indigo-300" : "text-slate-700"
             }`}
           />
           <span
             className={`text-xs transition-colors duration-200 ${
-              hovered ? "text-slate-300" : "text-slate-400"
+              showCanvas ? "text-slate-300" : "text-slate-400"
             }`}
           >
             {service.groupLabel}
@@ -112,14 +117,14 @@ function ServiceCardItem({ service, id, isExpanded, onOpen }) {
           layoutId={`service-title-${service.id}-${id}`}
           transition={CARD_SPRING}
           className={`text-lg sm:text-xl font-semibold tracking-tight transition-colors duration-200 ${
-            hovered ? "text-white" : "text-slate-950"
+            showCanvas ? "text-white" : "text-slate-950"
           }`}
         >
           {service.title}
         </motion.h3>
         <p
           className={`mt-2 text-sm leading-relaxed transition-colors duration-200 ${
-            hovered ? "text-slate-200" : "text-slate-500"
+            showCanvas ? "text-slate-200" : "text-slate-500"
           }`}
         >
           {service.tagline}
@@ -128,10 +133,10 @@ function ServiceCardItem({ service, id, isExpanded, onOpen }) {
 
       <div
         className={`relative z-10 mt-7 flex items-center gap-1.5 text-xs font-medium transition-colors duration-200 ${
-          hovered ? "text-white" : "text-slate-500"
+          showCanvas ? "text-white" : "text-slate-500"
         }`}
       >
-        <span>Read scope</span>
+        <span>{isCurrent ? "Read scope" : "Select card"}</span>
         <HugeiconsIcon
           icon={ArrowUpRight01Icon}
           size={14}
@@ -207,8 +212,15 @@ export default function ServiceShowcase({
         {/* Editorial header + clean segmented switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
           <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-[-0.03em] text-slate-950 leading-[1.1]">
-              {pillarInfo.title}
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-[-0.03em] text-slate-950 leading-[1.15]">
+              <PointerHighlight
+                rectangleClassName="border-indigo-500/70 bg-indigo-500/[0.06] rounded-xl"
+                pointerClassName="text-indigo-600 h-5 w-5"
+              >
+                <span className="px-2.5 py-0.5 inline-block">
+                  {pillarInfo.title}
+                </span>
+              </PointerHighlight>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               {pillarInfo.subtitle}
@@ -271,18 +283,20 @@ export default function ServiceShowcase({
         )}
 
         <LayoutGroup id={`services-group-${id}`}>
-          {/* Clean minimalist bento grid with CanvasRevealEffect hover */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {visibleServices.map((service) => (
+          {/* Smooth Aceternity 3D Carousel with CanvasRevealEffect cards */}
+          <Carousel
+            items={visibleServices}
+            resetKey={`${activePillar}-${cyberGroup}`}
+            renderItem={(service, isCurrent) => (
               <ServiceCardItem
-                key={service.id}
                 service={service}
                 id={id}
+                isCurrent={isCurrent}
                 isExpanded={active?.id === service.id}
                 onOpen={setActive}
               />
-            ))}
-          </div>
+            )}
+          />
 
           {/* Smooth backdrop */}
           <AnimatePresence>

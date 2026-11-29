@@ -1,312 +1,319 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  AiMail01Icon,
   ArrowRight01Icon,
   BadgeCheckIcon,
-  Call02Icon,
-  Copy01Icon,
-  AiMail01Icon,
 } from "@hugeicons/core-free-icons";
-import { SERVICES } from "@/data/services";
+import { PILLARS, SERVICES } from "@/data/services";
 
 export default function ContactSection({ preselectedService }) {
   const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
   const [service, setService] = useState(
     preselectedService || "Penetration Testing"
   );
   const [message, setMessage] = useState("");
+  const [agreed, setAgreed] = useState(true);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (preselectedService) {
       setService(preselectedService);
       setSubmitted(false);
     }
-  }, [preselectedService]);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("hello@bytesencrypt.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
-  };
+    const hashQueryIndex = window.location.hash.indexOf("?");
+    const hashSearch =
+      hashQueryIndex !== -1 ? window.location.hash.slice(hashQueryIndex + 1) : "";
+    const params = new URLSearchParams(window.location.search || hashSearch);
+
+    const paramService = params.get("service");
+    if (paramService && SERVICES.some((item) => item.title === paramService)) {
+      setService(paramService);
+    }
+
+    const paramEmail = params.get("email");
+    if (paramEmail) {
+      setEmail(paramEmail);
+    }
+  }, [preselectedService]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
   };
 
+  const mailtoSubject = encodeURIComponent(
+    `BytesEncrypt Quote Inquiry — ${service}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nCompany / Institution: ${company || "N/A"}\nService: ${service}\n\nScope / Notes:\n${message}`
+  );
+
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-[#0D1638] scroll-mt-20"
-    >
-      {/* Bespoke 3D architectural glass ribbon background */}
-      <Image
-        src="/contact-glass-bg.jpg"
-        alt=""
-        fill
-        className="object-cover object-center select-none pointer-events-none"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A1130]/20 via-[#0A1130]/35 to-[#0B0D12]/80"
-        aria-hidden="true"
-      />
-
-      {/* Top white curved notch edge stepping onto the glass backdrop (matches reference screenshot) */}
-      <div className="relative z-10 w-full leading-none pointer-events-none">
-        <svg
-          viewBox="0 0 1440 72"
-          preserveAspectRatio="none"
-          className="block w-full h-10 sm:h-14 md:h-16"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,0 L1440,0 L1440,56 L300,56 C250,56 232,44 212,24 C192,4 172,0 120,0 L0,0 Z"
-            fill="#ffffff"
-          />
-        </svg>
-      </div>
-
-      {/* Two balanced cards over the 3D glass backdrop */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 sm:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left frosted glass overlay card */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#0B1026]/45 backdrop-blur-2xl border border-white/15 p-8 sm:p-10 text-white flex flex-col justify-between shadow-[0_24px_60px_rgba(0,0,0,0.28)]">
+    <div className="relative bg-white">
+      {/* Floating Cobalt Blue Banner matching Page 3 Top */}
+      <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mb-14">
+        <div className="rounded-md bg-gradient-to-r from-[#1160FF] via-[#0B4FF0] to-[#003CC9] text-white px-6 sm:px-10 py-8 shadow-[0_24px_60px_-15px_rgba(11,79,240,0.5)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <span className="h-12 w-12 rounded-full border border-white/40 flex items-center justify-center shrink-0">
+              <HugeiconsIcon
+                icon={AiMail01Icon}
+                size={21}
+                strokeWidth={1.8}
+              />
+            </span>
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-indigo-200/80 mb-4">
-                Get Started
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-white">
-                Let&apos;s talk about your security
-              </h2>
-              <p className="mt-4 text-sm sm:text-[15px] text-slate-200/85 leading-relaxed">
-                Book a discovery call or send us a message. We&apos;ll get back
-                to you within one business day.
-              </p>
-            </div>
-
-            <div className="mt-12 pt-6 border-t border-white/15 space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-9 w-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-indigo-200">
-                    <HugeiconsIcon
-                      icon={AiMail01Icon}
-                      size={17}
-                      strokeWidth={1.6}
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-300/75">
-                      Direct Email
-                    </p>
-                    <p className="text-sm font-medium text-white truncate">
-                      hello@bytesencrypt.com
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer shrink-0"
-                >
-                  <HugeiconsIcon
-                    icon={copied ? BadgeCheckIcon : Copy01Icon}
-                    size={13}
-                    strokeWidth={1.8}
-                  />
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
-              </div>
-              <p className="text-xs text-slate-300/75">
-                Clear scope · NDA ready · Offensive testing, secure builds &amp;
-                live labs
-              </p>
+              <p className="text-xs text-blue-100">Direct Security Desk</p>
+              <a
+                href="mailto:contact@bytesencrypt.com"
+                className="font-display text-lg sm:text-xl font-bold text-white hover:underline"
+              >
+                contact@bytesencrypt.com
+              </a>
             </div>
           </div>
 
-          {/* Right clean white floating form card */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#FDFDFD] p-8 sm:p-10 shadow-[0_28px_70px_rgba(8,12,32,0.34)]">
-            <div className="text-center max-w-md mx-auto mb-8">
-              <div className="inline-flex items-center justify-center h-11 w-11 rounded-2xl bg-slate-100 text-slate-800 mb-4">
-                <HugeiconsIcon
-                  icon={Call02Icon}
-                  size={20}
-                  strokeWidth={1.6}
-                />
-              </div>
-              <h3 className="text-2xl sm:text-[26px] font-semibold tracking-tight text-slate-950">
-                Schedule a discovery call
-              </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed">
-                Tell us about your goals, and we&apos;ll tailor our expertise to
-                fit your needs.
-              </p>
-            </div>
+          <div
+            aria-hidden="true"
+            className="hidden lg:block h-12 w-px bg-white/25"
+          />
 
-            {submitted ? (
-              <div className="py-10 text-center space-y-4">
-                <div className="mx-auto h-12 w-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                  <HugeiconsIcon
-                    icon={BadgeCheckIcon}
-                    size={22}
-                    strokeWidth={1.8}
-                  />
-                </div>
-                <h4 className="text-xl font-semibold text-slate-950">
-                  Inquiry prepared for {service}
-                </h4>
-                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                  Thank you{name ? `, ${name}` : ""}. Click below to send this
-                  scope directly via email to{" "}
-                  <span className="font-medium text-slate-900">
-                    hello@bytesencrypt.com
-                  </span>
-                  .
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <a
-                    href={`mailto:hello@bytesencrypt.com?subject=${encodeURIComponent(
-                      `BytesEncrypt Discovery: ${service}`
-                    )}&body=${encodeURIComponent(
-                      `Name: ${name}\nCompany: ${company}\nService: ${service}\n\n${message}`
-                    )}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-medium bg-[#0B0D12] text-white hover:bg-indigo-600 transition-colors"
-                  >
-                    <span>Open Email Draft</span>
-                    <HugeiconsIcon
-                      icon={ArrowRight01Icon}
-                      size={14}
-                      strokeWidth={1.8}
-                    />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="px-4 py-2.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
-                  >
-                    Edit form
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="be-name"
-                    className="block text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1.5"
-                  >
-                    Name
-                  </label>
-                  <input
-                    id="be-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
-                  />
-                </div>
+          <p className="font-display text-lg sm:text-xl font-bold leading-snug max-w-sm">
+            Securing internet companies with hacker-focused engineering.
+          </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="be-email"
-                      className="block text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1.5"
-                    >
-                      Business Email
-                    </label>
-                    <input
-                      id="be-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="be-company"
-                      className="block text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1.5"
-                    >
-                      Company Name
-                    </label>
-                    <input
-                      id="be-company"
-                      type="text"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Acme Systems"
-                      className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="be-service"
-                    className="block text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1.5"
-                  >
-                    Service or Training Program
-                  </label>
-                  <select
-                    id="be-service"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-indigo-500 transition-colors"
-                  >
-                    {SERVICES.map((item) => (
-                      <option key={item.id} value={item.title}>
-                        {item.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="be-message"
-                    className="block text-[10px] font-mono uppercase tracking-[0.14em] text-slate-500 mb-1.5"
-                  >
-                    Project or Scope Notes
-                  </label>
-                  <textarea
-                    id="be-message"
-                    rows={3}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your timeline, target applications, or team training goals..."
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 transition-colors resize-none"
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-medium bg-[#0B0D12] text-white hover:bg-indigo-600 transition-colors cursor-pointer"
-                  >
-                    <span>Request discovery call</span>
-                    <HugeiconsIcon
-                      icon={ArrowRight01Icon}
-                      size={16}
-                      strokeWidth={1.8}
-                    />
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-white/60 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-[#0B4FF0] transition-colors shrink-0 w-fit"
+          >
+            Contact Us
+          </a>
         </div>
       </div>
-    </section>
+
+      {/* Deep Midnight Navy Contact Section matching Page 3 */}
+      <section
+        id="contact"
+        className="relative overflow-hidden bg-[#081B44] text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
+      >
+        {/* Subtle Architectural Wireframe Pattern Top-Right */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 240 240"
+          className="pointer-events-none absolute top-0 right-0 w-64 h-64 text-white/[0.04]"
+          fill="none"
+        >
+          <path
+            d="M40 40 L120 0 L200 40 L200 120 L120 160 L40 120 Z M120 0 V160 M40 40 L120 80 L200 40"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M120 120 L200 80 L240 100 V180 L160 220 L120 200 Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+        </svg>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Copy */}
+            <div className="lg:col-span-5 pt-4">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white leading-tight">
+                Your industry is unique.
+                <br />
+                So is our approach.
+              </h2>
+
+              {/* Geometric X Grid Matrix Accent matching Page 3 */}
+              <div
+                aria-hidden="true"
+                className="grid grid-cols-6 gap-2.5 w-36 my-6 text-xs font-mono text-white/25 select-none"
+              >
+                {Array.from({ length: 18 }).map((_, idx) => (
+                  <span key={idx}>×</span>
+                ))}
+              </div>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm">
+                Let&apos;s discuss your cybersecurity, software engineering, or
+                live-lab training requirements.
+              </p>
+            </div>
+
+            {/* Right Clean White Rectangular Form Fields matching Page 3 */}
+            <div className="lg:col-span-7">
+              {submitted ? (
+                <div className="rounded-lg bg-white/10 border border-white/15 p-8 text-center space-y-4">
+                  <div className="mx-auto h-12 w-12 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                    <HugeiconsIcon
+                      icon={BadgeCheckIcon}
+                      size={24}
+                      strokeWidth={2}
+                    />
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-white">
+                    Quote Brief Ready
+                  </h3>
+                  <p className="text-sm text-slate-200 max-w-md mx-auto">
+                    Your inquiry for{" "}
+                    <span className="font-semibold text-white">{service}</span>{" "}
+                    is prepared. Open your email client below or modify your
+                    details.
+                  </p>
+                  <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={`mailto:contact@bytesencrypt.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#0B4FF0] hover:bg-[#083EC2] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      <span>Open Email Draft</span>
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        size={15}
+                        strokeWidth={2}
+                      />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/30 text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-white/10 transition-colors cursor-pointer"
+                    >
+                      <span>Edit Inquiry</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-medium text-slate-300 mb-1.5"
+                      >
+                        Name <span className="text-rose-400">*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Your Name"
+                        className="w-full rounded-md bg-white px-4 py-3 text-sm text-[#081C44] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B4FF0]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-medium text-slate-300 mb-1.5"
+                      >
+                        Email <span className="text-rose-400">*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Your Email"
+                        className="w-full rounded-md bg-white px-4 py-3 text-sm text-[#081C44] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B4FF0]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-company"
+                        className="block text-xs font-medium text-slate-300 mb-1.5"
+                      >
+                        Company / Institution
+                      </label>
+                      <input
+                        id="contact-company"
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="Your Organization"
+                        className="w-full rounded-md bg-white px-4 py-3 text-sm text-[#081C44] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B4FF0]"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-service"
+                        className="block text-xs font-medium text-slate-300 mb-1.5"
+                      >
+                        Service Interest
+                      </label>
+                      <select
+                        id="contact-service"
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className="w-full rounded-md bg-white px-4 py-3 text-sm text-[#081C44] focus:outline-none focus:ring-2 focus:ring-[#0B4FF0]"
+                      >
+                        {PILLARS.map((pillar) => (
+                          <optgroup key={pillar.id} label={pillar.label}>
+                            {SERVICES.filter((s) => s.pillar === pillar.id).map(
+                              (item) => (
+                                <option key={item.id} value={item.title}>
+                                  {item.title}
+                                </option>
+                              )
+                            )}
+                          </optgroup>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-medium text-slate-300 mb-1.5"
+                    >
+                      Content <span className="text-rose-400">*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Write your message here"
+                      className="w-full rounded-md bg-white px-4 py-3 text-sm text-[#081C44] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B4FF0] resize-none"
+                    />
+                  </div>
+
+                  <label className="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      required
+                      className="h-4 w-4 rounded border-slate-300 accent-[#0B4FF0]"
+                    />
+                    <span>I agree to share this inquiry with BytesEncrypt</span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-md bg-gradient-to-r from-[#1160FF] to-[#0B4FF0] hover:from-[#0B4FF0] hover:to-[#083EC2] py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all shadow-lg cursor-pointer"
+                  >
+                    Send
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

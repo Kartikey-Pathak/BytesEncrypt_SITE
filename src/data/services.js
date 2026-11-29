@@ -3,24 +3,64 @@ export const PILLARS = [
     id: "cybersecurity",
     number: "01",
     label: "Cyber Security",
+    href: "/services/cyber-security",
     title: "Cyber Security Services",
-    subtitle: "We test, harden, and prepare your systems and people against real attackers.",
+    subtitle:
+      "We test, harden, and prepare your systems and people against real attackers.",
+    shortDesc:
+      "Penetration testing, red teaming, AI security, cloud hardening, ISO 27001, and awareness.",
   },
   {
     id: "development",
     number: "02",
     label: "Software Development",
+    href: "/services/software-development",
     title: "Software Development Services",
     subtitle:
       "Most software gets security added in the final week, if at all. We work the other way round: the people who break applications for a living help design and build yours. Every project starts with a threat model, not just a feature list.",
+    shortDesc:
+      "Secure web apps, mobile apps, APIs, LLM systems, DevSecOps pipelines, and recovery.",
   },
   {
     id: "training",
     number: "03",
-    label: "Live-Lab Training",
+    label: "Training",
+    href: "/services/training",
     title: "Hands-On Security Training",
     subtitle:
       "Nobody learns security by watching slides. Every Bytes Encrypt program is built around live labs where participants attack, defend and investigate real systems, guided by people who do this work for clients.",
+    shortDesc:
+      "Live attack, defense, secure coding, AI security, and digital forensics workshops.",
+  },
+];
+
+export const SERVICE_PATHWAYS = [
+  {
+    id: "cyber-security",
+    pillarId: "cybersecurity",
+    href: "/services/cyber-security",
+    title: "Cyber Security Services",
+    summary:
+      "Penetration testing, red teaming, AI security, cloud hardening, ISO 27001, and human awareness.",
+    strokeColor: "#22D3EE",
+  },
+  {
+    id: "software-development",
+    pillarId: "development",
+    href: "/services/software-development",
+    title: "Software Development",
+    summary:
+      "Threat-modeled web apps, mobile apps, APIs, LLM systems, and automated DevSecOps pipelines.",
+    strokeColor: "#38BDF8",
+  },
+  {
+    id: "training",
+    pillarId: "training",
+    href: "/services/training",
+    title: "Hands-On Security Training",
+    summary:
+      "Live attack, defense, and digital forensics labs for colleges, developers, and corporate teams.",
+    strokeColor: "#34D399",
   },
 ];
 
