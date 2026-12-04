@@ -1,167 +1,242 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Analytics01Icon,
-  BadgeCheckIcon,
-  Shield01Icon,
-  Target01Icon,
-} from "@hugeicons/core-free-icons";
+import { Bug01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const WHY_CARDS = [
+  {
+    id: "attack-proof",
+    icon: Bug01Icon,
+    title: "Attack-Chain Proof",
+    description:
+      "Every penetration test delivers replayable exploit proof, business-impact context, developer PR fixes, and one free retest.",
+  },
+  {
+    id: "built-and-trained",
+    icon: SourceCodeIcon,
+    title: "Built & Taught Live",
+    description:
+      "Software starts with a threat model before sprint one, reinforced by live-lab training and inbox attack demonstrations.",
+  },
+];
 
 export default function ApproachSection() {
+  const sectionRef = useRef(null);
+  const textContentRef = useRef(null);
+  const bgRefs = useRef([]);
+  const statsRowRef = useRef(null);
+  const clientsCountRef = useRef(null);
+  const projectsCountRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      // Text entrance animation
+      if (textContentRef.current) {
+        gsap.from(textContentRef.current.children, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+      }
+
+      // Existing animated counters
+      if (statsRowRef.current) {
+        const counters = { clients: 0, projects: 0 };
+
+        gsap.to(counters, {
+          clients: 98,
+          projects: 6795,
+          duration: 1.8,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: statsRowRef.current,
+            start: "top 90%",
+            once: true,
+          },
+          onUpdate: () => {
+            if (clientsCountRef.current) {
+              clientsCountRef.current.textContent = `${Math.round(
+                counters.clients
+              )}%`;
+            }
+            if (projectsCountRef.current) {
+              projectsCountRef.current.textContent = `${Math.round(
+                counters.projects
+              ).toLocaleString("en-US")}+`;
+            }
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleCardEnter = (index) => {
+    const bg = bgRefs.current[index];
+    if (!bg) return;
+
+    gsap.killTweensOf(bg);
+    gsap.to(bg, {
+      height: "100%",
+      duration: 0.4,
+      ease: "power3.out",
+    });
+  };
+
+  const handleCardLeave = (index) => {
+    const bg = bgRefs.current[index];
+    if (!bg) return;
+
+    gsap.killTweensOf(bg);
+    gsap.to(bg, {
+      height: 0,
+      duration: 0.4,
+      ease: "power3.inOut",
+    });
+  };
+
   return (
     <section
+      ref={sectionRef}
       id="approach"
-      className="bg-white py-20 sm:py-28 overflow-hidden scroll-mt-20"
+      className="relative bg-white py-20 mt-10 sm:py-28 overflow-hidden scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Full-bleed background office image */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        <img
+          src="/why-choose-office.jpg"
+          alt=""
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "/approach-cyber.svg";
+          }}
+          className="h-full w-full object-cover object-left lg:object-center select-none"
+        />
+      </div>
+
+      {/* Smooth mobile + left-to-right desktop white fade behind text */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/75 via-white/92 to-white lg:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] hidden lg:block"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,1) 60%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left Narrative */}
-          <div className="lg:col-span-6">
-            <p className="text-sm font-medium italic text-[#0B4FF0] mb-2">
-              Together, We Conquer
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-tight">
-              Identify &amp; Eliminate Risks
+          {/* Open visual space on desktop so the left office background stays visible */}
+          <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
+
+          {/* Right Side: Why Choose Us Layout + Docx Copy + 2 Hover Cards + Counters */}
+          <div ref={textContentRef} className="lg:col-span-6">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#EBF2FF] text-[#0B4FF0] text-[11px] font-bold uppercase tracking-[0.14em] mb-4">
+              Why Choose Us
+            </span>
+
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+              We break in like attackers and build systems to hold
             </h2>
 
             <p className="mt-5 text-sm sm:text-base text-[#5D687D] leading-relaxed">
-              Navigating today&apos;s threat landscape takes more than automated
-              scans. From application penetration testing and threat-modeled
-              software engineering to cloud hardening and team drills, we help
-              you catch real attack paths before anyone else can.
+              Automated scanners stop at surface checklists while patient
+              attackers chain small flaws together. BytesEncrypt combines human
+              penetration testers, threat-modeled software engineers, and
+              live-lab instructors so security holds on a normal Tuesday—not
+              just audit day.
             </p>
 
-            <div className="mt-8 space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-[#F0F5FF] text-[#0B4FF0] flex items-center justify-center shrink-0">
-                  <HugeiconsIcon
-                    icon={Analytics01Icon}
-                    size={22}
-                    strokeWidth={1.8}
+            {/* Two Side-by-Side Feature Cards with GSAP Bottom-to-Top Fill */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {WHY_CARDS.map((card, index) => (
+                <div
+                  key={card.id}
+                  onMouseEnter={() => handleCardEnter(index)}
+                  onMouseLeave={() => handleCardLeave(index)}
+                  className="group relative overflow-hidden rounded-xl border border-slate-100 bg-white p-5 sm:p-6 shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_20px_45px_-12px_rgba(11,79,240,0.4)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div
+                    ref={(el) => {
+                      bgRefs.current[index] = el;
+                    }}
+                    aria-hidden="true"
+                    className="absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] rounded-xl z-0 pointer-events-none"
                   />
-                </div>
-                <div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
-                    Risk Management
-                  </h3>
-                  <p className="mt-1 text-sm text-[#5D687D] leading-relaxed">
-                    We proactively uncover chained vulnerabilities across web
-                    apps, APIs, cloud permissions, and AI agents with clear
-                    business-impact priorities.
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-[#F0F5FF] text-[#0B4FF0] flex items-center justify-center shrink-0">
-                  <HugeiconsIcon
-                    icon={Target01Icon}
-                    size={22}
-                    strokeWidth={1.8}
-                  />
-                </div>
-                <div>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
-                    Developer &amp; Business-Centric
-                  </h3>
-                  <p className="mt-1 text-sm text-[#5D687D] leading-relaxed">
-                    We work closely with your engineers, delivering line-level
-                    fixes they can paste into pull requests plus one free
-                    retest once patched.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Circular Showcase matching Page 1-2 */}
-          <div className="lg:col-span-6 relative flex justify-center">
-            <div className="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
-              {/* Top-Right Blue X geometric mark */}
-              <span
-                aria-hidden="true"
-                className="absolute top-6 right-8 font-display text-2xl font-black text-[#0B4FF0] select-none"
-              >
-                ×
-              </span>
-
-              {/* Outer Circular Orange + Deep Navy Accent Rings */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-4 rounded-full border-[5px] border-transparent border-t-[#FF8A3D] border-l-[#FF8A3D] -rotate-12"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-2 rounded-full border-[6px] border-transparent border-b-[#081C44] border-r-[#081C44] rotate-12"
-              />
-
-              {/* Circular Content Visual */}
-              <div className="relative w-[82%] h-[82%] rounded-full overflow-hidden bg-gradient-to-br from-[#F1F5F9] via-[#E2E8F0] to-[#CBD5E1] shadow-inner border-4 border-white flex items-center justify-center p-6">
-                <div className="w-full rounded-xl bg-[#081C44] text-white p-4 sm:p-5 shadow-2xl space-y-3">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="text-[11px] font-mono text-sky-300">
-                      THREAT VALIDATION
-                    </span>
-                    <HugeiconsIcon
-                      icon={Shield01Icon}
-                      size={16}
-                      strokeWidth={1.8}
-                      className="text-emerald-400"
-                    />
-                  </div>
-                  {[
-                    "Auth & Access Control Trace",
-                    "API & Business Logic Paths",
-                    "Cloud IAM & Bucket Exposure",
-                    "RAG & Prompt Boundary Checks",
-                  ].map((check) => (
-                    <div
-                      key={check}
-                      className="flex items-center gap-2 text-[11px] sm:text-xs text-slate-200"
-                    >
+                  <div className="relative z-10">
+                    <div className="h-11 w-11 rounded-lg bg-[#F0F5FF] text-[#0B4FF0] group-hover:bg-white/15 group-hover:text-white flex items-center justify-center mb-4 transition-colors duration-300">
                       <HugeiconsIcon
-                        icon={BadgeCheckIcon}
-                        size={14}
-                        strokeWidth={2}
-                        className="text-emerald-400 shrink-0"
+                        icon={card.icon}
+                        size={22}
+                        strokeWidth={1.8}
                       />
-                      <span className="truncate">{check}</span>
                     </div>
-                  ))}
+
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                      {card.title}
+                    </h3>
+
+                    <p className="mt-2 text-xs sm:text-[13px] text-[#5D687D] group-hover:text-blue-100 leading-relaxed transition-colors duration-300">
+                      {card.description}
+                    </p>
+                  </div>
                 </div>
+              ))}
+            </div>
+
+            {/* Animated Metrics Row */}
+            <div
+              ref={statsRowRef}
+              className="mt-8 pt-7 border-t border-slate-100 grid grid-cols-2 gap-6 sm:gap-10"
+            >
+              <div>
+                <p
+                  ref={clientsCountRef}
+                  className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#081C44]"
+                >
+                  98%
+                </p>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-[#5D687D]">
+                  Successful Clients
+                </p>
               </div>
 
-              {/* Dotted Matrix Accent Bottom-Left */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:grid grid-cols-5 gap-2 absolute bottom-4 left-2 opacity-40"
-              >
-                {Array.from({ length: 20 }).map((_, idx) => (
-                  <span
-                    key={idx}
-                    className="h-1 w-1 rounded-full bg-slate-500"
-                  />
-                ))}
-              </div>
-
-              {/* Floating White Goal Card Bottom-Left */}
-              <div className="absolute bottom-8 left-2 sm:left-4 rounded-xl bg-white px-4 py-3 shadow-[0_18px_45px_-10px_rgba(8,28,68,0.2)] border border-slate-100 flex items-center gap-3 z-20">
-                <span className="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <HugeiconsIcon
-                    icon={Analytics01Icon}
-                    size={19}
-                    strokeWidth={2}
-                  />
-                </span>
-                <div>
-                  <p className="font-display text-base font-extrabold text-[#081C44] leading-none">
-                    100%
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#5D687D]">
-                    Replayable Proof
-                  </p>
-                </div>
+              <div>
+                <p
+                  ref={projectsCountRef}
+                  className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#081C44]"
+                >
+                  6,795+
+                </p>
+                <p className="mt-1 text-xs sm:text-sm font-medium text-[#5D687D]">
+                  Completed Projects
+                </p>
               </div>
             </div>
           </div>

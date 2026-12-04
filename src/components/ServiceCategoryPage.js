@@ -6,8 +6,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
-  BadgeCheckIcon,
   Book02Icon,
+  CircleCheckIcon,
   Shield01Icon,
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
@@ -298,10 +298,10 @@ export default function ServiceCategoryPage({ pillarId }) {
                               className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-[#F8FAFF] px-3.5 py-3 text-sm text-[#081C44]"
                             >
                               <HugeiconsIcon
-                                icon={BadgeCheckIcon}
-                                size={16}
-                                strokeWidth={2}
-                                className={`shrink-0 mt-0.5 ${theme.check}`}
+                                icon={CircleCheckIcon}
+                                size={20}
+                                strokeWidth={1.75}
+                                className="text-white bg-gray-600 rounded-full shrink-0"
                               />
                               <span>{highlight}</span>
                             </li>

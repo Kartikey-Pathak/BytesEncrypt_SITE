@@ -3,106 +3,58 @@ export const PILLARS = [
     id: "cybersecurity",
     number: "01",
     label: "Cyber Security",
+    title: "Cyber Security",
     href: "/services/cyber-security",
-    title: "Cyber Security Services",
-    subtitle:
-      "We test, harden, and prepare your systems and people against real attackers.",
+    count: "11",
     shortDesc:
       "Penetration testing, red teaming, AI security, cloud hardening, ISO 27001, and awareness.",
+    summary:
+      "Offensive security testing, cloud hardening, ISO 27001 consulting, vCISO leadership, and live-action awareness.",
   },
   {
     id: "development",
     number: "02",
     label: "Software Development",
+    title: "Software Development",
     href: "/services/software-development",
-    title: "Software Development Services",
-    subtitle:
-      "Most software gets security added in the final week, if at all. We work the other way round: the people who break applications for a living help design and build yours. Every project starts with a threat model, not just a feature list.",
+    count: "06",
     shortDesc:
       "Secure web apps, mobile apps, APIs, LLM systems, DevSecOps pipelines, and recovery.",
+    summary:
+      "Security-first web apps, mobile apps, APIs, AI/LLM systems, and DevSecOps pipelines built with threat modeling from day one.",
   },
   {
     id: "training",
     number: "03",
     label: "Training",
+    title: "Training",
     href: "/services/training",
-    title: "Hands-On Security Training",
-    subtitle:
-      "Nobody learns security by watching slides. Every Bytes Encrypt program is built around live labs where participants attack, defend and investigate real systems, guided by people who do this work for clients.",
+    count: "05",
     shortDesc:
       "Live attack, defense, secure coding, AI security, and digital forensics workshops.",
-  },
-];
-
-export const SERVICE_PATHWAYS = [
-  {
-    id: "cyber-security",
-    pillarId: "cybersecurity",
-    href: "/services/cyber-security",
-    title: "Cyber Security Services",
     summary:
-      "Penetration testing, red teaming, AI security, cloud hardening, ISO 27001, and human awareness.",
-    strokeColor: "#22D3EE",
-  },
-  {
-    id: "software-development",
-    pillarId: "development",
-    href: "/services/software-development",
-    title: "Software Development",
-    summary:
-      "Threat-modeled web apps, mobile apps, APIs, LLM systems, and automated DevSecOps pipelines.",
-    strokeColor: "#38BDF8",
-  },
-  {
-    id: "training",
-    pillarId: "training",
-    href: "/services/training",
-    title: "Hands-On Security Training",
-    summary:
-      "Live attack, defense, and digital forensics labs for colleges, developers, and corporate teams.",
-    strokeColor: "#34D399",
+      "Live-lab security programs where teams and students attack, defend, and investigate real systems.",
   },
 ];
 
 export const CYBER_GROUPS = [
-  {
-    id: "all",
-    label: "All",
-    tagline: "Offensive testing, cloud hardening, strategy, and human defense.",
-  },
-  {
-    id: "offensive",
-    label: "Offensive Security",
-    tagline: "We break in so no one else can",
-  },
-  {
-    id: "cloud",
-    label: "Cloud Security",
-    tagline: "Where one setting decides everything",
-  },
-  {
-    id: "consulting",
-    label: "Security Consulting",
-    tagline: "The strategy behind the controls",
-  },
-  {
-    id: "awareness",
-    label: "Security Awareness",
-    tagline: "Turning people into your strongest layer",
-  },
+  { id: "all", label: "All Services" },
+  { id: "offensive-security", label: "Offensive Security" },
+  { id: "cloud-security", label: "Cloud Security" },
+  { id: "security-consulting", label: "Security Consulting" },
+  { id: "security-awareness", label: "Security Awareness" },
 ];
 
-export const SERVICES = [
-  // 1. CYBER SECURITY — OFFENSIVE SECURITY
+export const CYBER_SERVICES = [
   {
     id: "penetration-testing",
-    pillar: "cybersecurity",
-    group: "offensive",
-    groupLabel: "Offensive Security",
-    icon: "Bug01Icon",
     title: "Penetration Testing",
+    category: "Offensive Security",
+    categoryId: "offensive-security",
     tagline: "Your scanner says green. We say prove it.",
-    story:
+    shortDescription:
+      "We map your applications, APIs, and networks, then attack them the way a motivated stranger would—with replayable proof for every finding.",
+    description:
       "A retail client once passed every automated scan, yet a forgotten staging login and a predictable password reset link gave us admin access in under two hours. That gap, between what tools report and what a patient human can chain together, is where we work. We map your applications, APIs and networks, then attack them the way a motivated stranger would, and show you each step on screen.",
     highlights: [
       "Every finding comes with a replayable proof, not a vague severity label",
@@ -110,16 +62,18 @@ export const SERVICES = [
       "Fix guidance written for the developer who will do the work",
       "One free retest once you have patched",
     ],
+    icon: "bug",
   },
   {
     id: "red-teaming",
-    pillar: "cybersecurity",
-    group: "offensive",
-    groupLabel: "Offensive Security",
-    icon: "IncognitoIcon",
     title: "Red Teaming",
-    tagline: "One goal. No rules for the attacker. Your team gets a real fire drill.",
-    story:
+    category: "Offensive Security",
+    categoryId: "offensive-security",
+    tagline:
+      "One goal. No rules for the attacker. Your team gets a real fire drill.",
+    shortDescription:
+      "Adversarial simulations targeting your crown jewels—followed by an hour-by-hour replay and joint detection workshop.",
+    description:
       'Penetration tests ask "what is vulnerable?". A red team asks "could someone reach your crown jewels without you noticing?". We pick a target such as payroll data, source code or a production database, then use phishing, stolen credentials and quiet lateral movement to get there. Your security team defends as usual, and afterward we sit down together and replay the attack hour by hour.',
     highlights: [
       "A single agreed objective and clear rules of engagement",
@@ -127,16 +81,17 @@ export const SERVICES = [
       "Honest scoring of what your team spotted, missed and how fast they reacted",
       "A joint workshop that turns the exercise into better detection",
     ],
+    icon: "target",
   },
   {
     id: "vulnerability-scanning",
-    pillar: "cybersecurity",
-    group: "offensive",
-    groupLabel: "Offensive Security",
-    icon: "Activity02Icon",
     title: "Vulnerability Scanning",
+    category: "Offensive Security",
+    categoryId: "offensive-security",
     tagline: "Weaknesses don't wait for your annual audit.",
-    story:
+    shortDescription:
+      "Scheduled scans across servers, websites, and cloud assets—manually validated to remove noise and rank what is truly urgent.",
+    description:
       "A server that was safe in January can be exposed by March. We run scheduled scans across your servers, websites and cloud assets, then do what the scanner can't: remove the noise and rank what is truly urgent. You get a short, ordered fix list instead of a 400-page export.",
     highlights: [
       "Weekly, monthly or quarterly rhythm based on how fast you change",
@@ -144,16 +99,18 @@ export const SERVICES = [
       "A simple trend view: are you getting safer or just busier?",
       "Patch priorities explained in plain language",
     ],
+    icon: "radar",
   },
   {
     id: "ai-penetration-testing",
-    pillar: "cybersecurity",
-    group: "offensive",
-    groupLabel: "Offensive Security",
-    icon: "AiScanIcon",
     title: "AI Penetration Testing",
-    tagline: "Your chatbot has access to real data. Let us talk to it first.",
-    story:
+    category: "Offensive Security",
+    categoryId: "offensive-security",
+    tagline:
+      "Your chatbot has access to real data. Let us talk to it first.",
+    shortDescription:
+      "Adversarial testing for AI assistants, RAG pipelines, vector stores, and agent permissions against prompt injection and data leakage.",
+    description:
       "An AI assistant that can read documents, query databases or call tools is a new kind of door into your business. We try to talk it into leaking another customer's data, ignoring its instructions, or using a tool it should never touch. We also test the hidden layers: your document store, retrieval filters and the permissions your agent runs with.",
     highlights: [
       "Prompt injection, jailbreaks and instruction-hijacking attempts",
@@ -161,16 +118,17 @@ export const SERVICES = [
       "Review of RAG pipelines, vector stores and agent permissions",
       "Findings mapped to the OWASP Top 10 for LLM Applications",
     ],
+    icon: "cpu",
   },
   {
     id: "secure-code-review",
-    pillar: "cybersecurity",
-    group: "offensive",
-    groupLabel: "Offensive Security",
-    icon: "FileKeyIcon",
     title: "Secure Code Review",
+    category: "Offensive Security",
+    categoryId: "offensive-security",
     tagline: "Read the code the way an attacker reads it.",
-    story:
+    shortDescription:
+      "Deep manual review of authentication, access control, input handling, and business logic—with line-level fixes for your engineers.",
+    description:
       "Most serious bugs are visible long before launch, if someone reads with an attacker's eyes. We follow how data enters your application, where it is trusted when it shouldn't be, and how secrets and permissions are handled. Static tools give us a head start; human judgment finds the logic flaws they miss.",
     highlights: [
       "Focus on authentication, access control, input handling and cryptography",
@@ -178,18 +136,17 @@ export const SERVICES = [
       "Optional walkthrough call with your engineers",
       "Works on any mainstream language or framework",
     ],
+    icon: "code",
   },
-
-  // 1. CYBER SECURITY — CLOUD SECURITY
   {
     id: "cloud-security",
-    pillar: "cybersecurity",
-    group: "cloud",
-    groupLabel: "Cloud Security",
-    icon: "CloudServerIcon",
     title: "Cloud Security",
+    category: "Cloud Security",
+    categoryId: "cloud-security",
     tagline: "The breach usually starts with a checkbox.",
-    story:
+    shortDescription:
+      "Attacker-perspective reviews of AWS, Azure, and Google Cloud permissions, storage, network exposure, and logging.",
+    description:
       "A storage bucket set to public, an access key left in a repository, a role that can do far more than it should: cloud incidents are rarely clever, they are small and avoidable. We review your AWS, Azure or Google Cloud setup from the attacker's side, find the shortcuts to your data, and give you a hardening plan ordered by how quickly it reduces risk.",
     highlights: [
       "Identity and permission review focused on least privilege",
@@ -197,18 +154,17 @@ export const SERVICES = [
       "Logging and alerting: would you notice if someone got in?",
       "A prioritized roadmap with quick wins first",
     ],
+    icon: "cloud",
   },
-
-  // 1. CYBER SECURITY — SECURITY CONSULTING
   {
     id: "isms-iso-27001",
-    pillar: "cybersecurity",
-    group: "consulting",
-    groupLabel: "Security Consulting",
-    icon: "Certificate01Icon",
     title: "ISMS / ISO 27001",
+    category: "Security Consulting",
+    categoryId: "security-consulting",
     tagline: "Certification without the paperwork maze.",
-    story:
+    shortDescription:
+      "Practical scope definition, risk treatment, and lean policies that prepare your team for ISO 27001 audit day—and work every day after.",
+    description:
       "Customers increasingly ask one question before signing: are you ISO 27001 certified? We take you there in plain steps. We define what is in scope, assess risks, write only the policies you will actually follow, and prepare your team for the auditor. The goal is a management system that works on a normal Tuesday, not just on audit day.",
     highlights: [
       "Gap assessment and honest readiness score",
@@ -216,16 +172,17 @@ export const SERVICES = [
       "Practical policies, procedures and evidence templates",
       "Internal audit and audit-day support",
     ],
+    icon: "fileCheck",
   },
   {
     id: "virtual-ciso",
-    pillar: "cybersecurity",
-    group: "consulting",
-    groupLabel: "Security Consulting",
-    icon: "Compass01Icon",
     title: "Virtual CISO",
+    category: "Security Consulting",
+    categoryId: "security-consulting",
     tagline: "A seasoned security leader, on your schedule.",
-    story:
+    shortDescription:
+      "Monthly executive security leadership covering your roadmap, customer security questionnaires, risk ownership, and incident readiness.",
+    description:
       "Growing companies face enterprise-level security questions long before they can justify a full-time executive. Our vCISO sits with your leadership each month, owns the security roadmap, answers customer questionnaires, and is the calm voice when something goes wrong.",
     highlights: [
       "Security strategy tied to your growth plans",
@@ -233,18 +190,18 @@ export const SERVICES = [
       "Support for vendor reviews and customer security audits",
       "Incident readiness planning and leadership reporting",
     ],
+    icon: "userShield",
   },
-
-  // 1. CYBER SECURITY — SECURITY AWARENESS
   {
     id: "live-attack-demonstration",
-    pillar: "cybersecurity",
-    group: "awareness",
-    groupLabel: "Security Awareness",
-    icon: "LaptopCheckIcon",
     title: "Live Attack Demonstration",
-    tagline: "Watch your own inbox get hacked. Then you'll never forget it.",
-    story:
+    category: "Security Awareness",
+    categoryId: "security-awareness",
+    tagline:
+      "Watch your own inbox get hacked. Then you'll never forget it.",
+    shortDescription:
+      "A 60 to 90 minute live staged attack showing how one click leads to a compromised laptop—leaving staff with memorable habits.",
+    description:
       "Slides don't change habits, but watching a laptop get taken over in five minutes does. In this live session our team stages the attack on stage: a convincing email, one click, and then the attacker's screen is projected for everyone. Staff leave with a few simple habits and a healthy respect for the pause before clicking.",
     highlights: [
       "60 to 90 minute live show, tailored to your industry",
@@ -252,16 +209,17 @@ export const SERVICES = [
       "Takeaways everyone remembers: three habits, not thirty rules",
       "Open Q&A with the people doing the hacking",
     ],
+    icon: "terminal",
   },
   {
     id: "phishing-simulation",
-    pillar: "cybersecurity",
-    group: "awareness",
-    groupLabel: "Security Awareness",
-    icon: "AlertDiamondIcon",
     title: "Phishing Simulation",
+    category: "Security Awareness",
+    categoryId: "security-awareness",
     tagline: "Practice on us, so the real thing feels familiar.",
-    story:
+    shortDescription:
+      "Realistic, harmless phishing campaigns tailored to your company tools and tone, paired with instant friendly micro-lessons.",
+    description:
       "We send your team realistic but harmless phishing messages written around your business: invoices, delivery notices, HR updates. Anyone who clicks lands on a short, friendly lesson instead of a reprimand. Over time you see who reports threats, how fast, and where extra coaching helps.",
     highlights: [
       "Campaigns built around your company, tools and tone",
@@ -269,16 +227,17 @@ export const SERVICES = [
       "Reporting rate tracked alongside click rate",
       "Clear trend reports for management",
     ],
+    icon: "mail",
   },
   {
     id: "interactive-awareness-training",
-    pillar: "cybersecurity",
-    group: "awareness",
-    groupLabel: "Security Awareness",
-    icon: "PuzzleIcon",
     title: "Interactive Awareness Training",
+    category: "Security Awareness",
+    categoryId: "security-awareness",
     tagline: "Learning that feels like a game, and sticks like one.",
-    story:
+    shortDescription:
+      "Short, role-based challenges, spot-the-scam rounds, and scenario choices tailored for finance, developers, and managers.",
+    description:
       "Staff forget lectures within days. Our programs use short challenges, spot-the-scam rounds and scenario choices so people learn by deciding, not by sitting. Content is split by role, so finance sees invoice fraud, developers see secret leaks, and managers see impersonation.",
     highlights: [
       "Short role-based modules instead of one long course",
@@ -286,19 +245,72 @@ export const SERVICES = [
       "Topics include phishing, passwords, safe data sharing, remote work and AI tool use",
       "Completion records for audit and compliance",
     ],
+    icon: "game",
   },
+];
 
-  // 2. SOFTWARE DEVELOPMENT SERVICES
+export const WHY_BYTES_ENCRYPT = [
+  {
+    title: "Replayable proof of findings",
+    description:
+      "Every finding comes with a replayable proof and step-by-step walkthrough—never a vague severity label or raw scanner dump.",
+  },
+  {
+    title: "Business-impact explanations",
+    description:
+      "We translate technical weaknesses into clear business-impact notes: what an attacker could actually reach, take, or change.",
+  },
+  {
+    title: "Developer-friendly remediation",
+    description:
+      "Fix guidance is written for the engineer who will do the work, including line-level pull request suggestions and walkthrough calls.",
+  },
+  {
+    title: "Practical security testing",
+    description:
+      "Human-led testing finds the chained logic flaws, forgotten staging logins, and permission gaps automated tools miss.",
+  },
+  {
+    title: "Strategy aligned with business",
+    description:
+      "From ISO 27001 readiness to vCISO leadership, controls are built to work on a normal Tuesday—not just on audit day.",
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: "01",
+    title: "Understand",
+    description:
+      "Understand the business, systems, crown jewels, and security requirements before touching a tool.",
+  },
+  {
+    step: "02",
+    title: "Assess",
+    description:
+      "Identify weaknesses across applications, cloud setups, code, or human workflows and evaluate real risks.",
+  },
+  {
+    step: "03",
+    title: "Prioritize",
+    description:
+      "Explain the findings in plain language with replayable proof and recommend practical, ordered fixes.",
+  },
+  {
+    step: "04",
+    title: "Improve",
+    description:
+      "Help your team implement improvements, tune detection, and validate remediation with a retest.",
+  },
+];
+
+export const SOFTWARE_SERVICES = [
   {
     id: "secure-web-applications",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "DashboardBrowsingIcon",
     title: "Secure Web Applications",
     tagline: "Built by the people who know how websites get broken.",
-    story:
-      "Customer portals, dashboards, booking platforms, SaaS products: we build them on modern frameworks with login, roles, data protection and logging designed in from the first sprint. Before launch, a separate tester attacks the finished product.",
+    shortDescription:
+      "Customer portals, dashboards, and SaaS products built on modern frameworks with login, roles, and logging designed in from the first sprint.",
     highlights: [
       "Planning, UI/UX design, front end and back end in one team",
       "Safe login, permissions and session handling by default",
@@ -308,14 +320,10 @@ export const SERVICES = [
   },
   {
     id: "mobile-apps",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "SquareLock02Icon",
     title: "Mobile Apps",
     tagline: "Small screen, big attack surface.",
-    story:
-      "Phones are lost, rooted and reverse engineered. We build Android and iOS apps that keep sensitive data safe on the device, talk to your servers over protected channels, and resist tampering.",
+    shortDescription:
+      "Android and iOS apps engineered with secure storage, certificate pinning, tamper checks, and pre-release mobile security testing.",
     highlights: [
       "Native or cross-platform, chosen for your use case",
       "Secure storage, certificate pinning and tamper checks",
@@ -325,14 +333,10 @@ export const SERVICES = [
   },
   {
     id: "apis-and-backend-systems",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "ApiIcon",
     title: "APIs and Backend Systems",
     tagline: "The part users never see is the part attackers go for.",
-    story:
-      "Behind every app sits an API that decides who sees what. We design fast, well-documented backends with strict access rules, input validation, rate limiting and an audit trail, so a clever request can't pull someone else's records.",
+    shortDescription:
+      "Fast, well-documented REST and GraphQL backends with server-enforced access control, input validation, rate limiting, and audit logs.",
     highlights: [
       "REST and GraphQL design with clear documentation",
       "Per-user and per-role access control enforced on the server",
@@ -342,14 +346,10 @@ export const SERVICES = [
   },
   {
     id: "ai-and-llm-applications",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "WorkflowCircle02Icon",
     title: "AI and LLM Applications",
     tagline: "Assistants that help your customers without oversharing.",
-    story:
-      "We build chatbots, knowledge assistants and workflow automations that connect to your real data, and we protect them against prompt injection, data leakage and misuse. Each customer only ever sees their own information.",
+    shortDescription:
+      "Custom chatbots, RAG systems, and automations with per-user permission checks, guardrails, and adversarial testing before launch.",
     highlights: [
       "Custom assistants, document Q&A and process automation",
       "RAG systems with per-user permission checks",
@@ -359,14 +359,10 @@ export const SERVICES = [
   },
   {
     id: "cloud-and-devsecops",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "Layers01Icon",
     title: "Cloud and DevSecOps",
     tagline: "Ship weekly. Sleep nightly.",
-    story:
-      "Fast releases are safe only when checks run automatically. We build deployment pipelines that scan code, dependencies and secrets on every change, and cloud environments defined as code so they are repeatable and hardened.",
+    shortDescription:
+      "AWS, Azure, and Google Cloud setups with CI/CD security gates, infrastructure as code, hardened baselines, and early alerting.",
     highlights: [
       "AWS, Azure and Google Cloud setups",
       "CI/CD with automated security gates",
@@ -376,14 +372,10 @@ export const SERVICES = [
   },
   {
     id: "website-build-repair-hardening",
-    pillar: "development",
-    group: "development",
-    groupLabel: "Software Development",
-    icon: "Database02Icon",
     title: "Website Build, Repair and Hardening",
     tagline: "Beautiful sites that can take a punch.",
-    story:
-      "From business websites and WordPress stores to hacked sites that need rescuing, we design, repair and protect them. We clean malware, fix redirects, close the holes that let attackers in, and set up upkeep so it stays fixed.",
+    shortDescription:
+      "Custom business websites alongside malware removal, compromised site recovery, speed improvements, and ongoing maintenance.",
     highlights: [
       "Custom design, build and content setup",
       "Malware removal and recovery for compromised sites",
@@ -391,18 +383,15 @@ export const SERVICES = [
       "Monthly maintenance and monitoring plans",
     ],
   },
+];
 
-  // 3. TRAINING
+export const TRAINING_PROGRAMS = [
   {
     id: "cybersecurity-digital-forensics",
-    pillar: "training",
-    group: "training",
-    groupLabel: "Training",
-    icon: "FingerPrintScanIcon",
     title: "Cybersecurity and Digital Forensics Program",
     tagline: "From curious to capable, one lab at a time.",
-    story:
-      "A structured, hands-on course for colleges and career starters. Learners build a small network, attack it, detect the intrusion, and then investigate the evidence like a forensic analyst. By the end they have worked through a complete incident from both sides.",
+    shortDescription:
+      "A structured, hands-on course where learners build a small network, attack it, detect the intrusion, and investigate the evidence.",
     highlights: [
       "Networking, threats and tooling fundamentals",
       "Attack and defense labs in a private practice environment",
@@ -412,14 +401,10 @@ export const SERVICES = [
   },
   {
     id: "ethical-hacking-bootcamp",
-    pillar: "training",
-    group: "training",
-    groupLabel: "Training",
-    icon: "ShieldKeyIcon",
     title: "Ethical Hacking Bootcamp",
     tagline: "Learn to think like the person you're defending against.",
-    story:
-      "An intensive, practical bootcamp covering reconnaissance, exploitation and reporting. Participants work through capture-the-flag challenges that mirror real vulnerabilities, then learn how to write findings that get fixed.",
+    shortDescription:
+      "Intensive practical bootcamp covering reconnaissance, exploitation, capture-the-flag challenges, and professional report writing.",
     highlights: [
       "Web, network and Active Directory attack basics",
       "Challenge-style labs with increasing difficulty",
@@ -429,14 +414,11 @@ export const SERVICES = [
   },
   {
     id: "secure-coding-sdlc",
-    pillar: "training",
-    group: "training",
-    groupLabel: "Training",
-    icon: "CubeIcon",
     title: "Secure Coding and Secure SDLC for Developers",
-    tagline: "Fewer bugs reach production when developers know how they're exploited.",
-    story:
-      "Developers first exploit a deliberately vulnerable application, then fix it. That swap of seats teaches more than any checklist. The program also walks through security activities in every phase of the lifecycle, from requirements to release.",
+    tagline:
+      "Fewer bugs reach production when developers know how they're exploited.",
+    shortDescription:
+      "Developers exploit a deliberately vulnerable application first, then fix it—learning threat modeling, OWASP Top 10, and pipeline security.",
     highlights: [
       "Threat modeling and secure design workshops",
       "OWASP Top 10 hands-on exploitation and fixing",
@@ -446,14 +428,10 @@ export const SERVICES = [
   },
   {
     id: "ai-llm-security-workshop",
-    pillar: "training",
-    group: "training",
-    groupLabel: "Training",
-    icon: "AiBookIcon",
     title: "AI and LLM Security Workshop",
     tagline: "Break an AI model before it breaks your reputation.",
-    story:
-      "Participants attack a purpose-built AI assistant to see prompt injection, data leakage and tool abuse first-hand, then apply defenses and test again. A clear starting point for any team deploying AI.",
+    shortDescription:
+      "Hands-on lab where teams attack a purpose-built AI assistant for prompt injection and data leakage, then apply defenses.",
     highlights: [
       "How AI systems are attacked, explained through live demos",
       "Hands-on lab with a vulnerable assistant and a hardened one",
@@ -462,14 +440,10 @@ export const SERVICES = [
   },
   {
     id: "corporate-security-programs",
-    pillar: "training",
-    group: "training",
-    groupLabel: "Training",
-    icon: "GroupLayersIcon",
     title: "Corporate Security Programs",
     tagline: "One program, tuned for each audience in your company.",
-    story:
-      "We design sessions for executives, IT teams, developers and general staff, so each group gets what it needs and nothing it doesn't. Delivered at your office or online.",
+    shortDescription:
+      "Tailored onsite or virtual sessions for executives, IT teams, developers, and general staff based on a short needs assessment.",
     highlights: [
       "Short needs assessment before we build the curriculum",
       "Onsite and virtual options",
@@ -478,33 +452,20 @@ export const SERVICES = [
   },
 ];
 
-export const CONTRAST_INDUSTRIES = [
-  {
-    id: "saas",
-    tag: "SaaS & AI Products",
-    title: "Multi-tenant portals & LLM apps",
-    summary:
-      "Threat-modeled web apps, per-user RAG permissions, and pre-launch pen testing so one tenant never sees another's data.",
-  },
-  {
-    id: "retail",
-    tag: "Retail & eCommerce",
-    title: "Storefronts, payments & admin paths",
-    summary:
-      "Eliminating forgotten staging logins, payment logic flaws, and WordPress compromises before attackers chain them together.",
-  },
-  {
-    id: "cloud",
-    tag: "Cloud & Engineering",
-    title: "AWS, Azure, GCP & CI/CD pipelines",
-    summary:
-      "Closing permissive checkboxes, hardcoded secrets, and lateral movement paths while giving developers fixes they can paste into PRs.",
-  },
-  {
-    id: "enterprise",
-    tag: "Growing Teams & Campuses",
-    title: "ISO 27001, vCISO & live-lab training",
-    summary:
-      "Audit-ready security programs, live inbox attack demos, and hands-on forensics bootcamps built by active security practitioners.",
-  },
+export const SERVICES = [
+  ...CYBER_SERVICES.map((item) => ({
+    ...item,
+    pillar: "cybersecurity",
+    story: item.description || item.shortDescription,
+  })),
+  ...SOFTWARE_SERVICES.map((item) => ({
+    ...item,
+    pillar: "development",
+    story: item.shortDescription,
+  })),
+  ...TRAINING_PROGRAMS.map((item) => ({
+    ...item,
+    pillar: "training",
+    story: item.shortDescription,
+  })),
 ];

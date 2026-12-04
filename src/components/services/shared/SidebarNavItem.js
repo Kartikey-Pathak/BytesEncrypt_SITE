@@ -1,0 +1,84 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { prefersReducedMotion } from "@/lib/animations";
+
+export default function SidebarNavItem({ label, isActive, onClick }) {
+  const btnRef = useRef(null);
+  const bgLayerRef = useRef(null);
+  const ctxRef = useRef(null);
+
+  useEffect(() => {
+    if (!btnRef.current) return;
+    ctxRef.current = gsap.context(() => {
+      gsap.set(bgLayerRef.current, { height: "0%" });
+    }, btnRef);
+
+    return () => {
+      if (ctxRef.current) ctxRef.current.revert();
+    };
+  }, []);
+
+  const animateIn = () => {
+    if (prefersReducedMotion() || !btnRef.current) return;
+    ctxRef.current?.add(() => {
+      gsap.to(bgLayerRef.current, {
+        height: "100%",
+        duration: 0.38,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    });
+  };
+
+  const animateOut = () => {
+    if (prefersReducedMotion() || !btnRef.current) return;
+    ctxRef.current?.add(() => {
+      gsap.to(bgLayerRef.current, {
+        height: "0%",
+        duration: 0.35,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    });
+  };
+
+  return (
+    <button
+      ref={btnRef}
+      type="button"
+      onClick={onClick}
+      onMouseEnter={animateIn}
+      onMouseLeave={animateOut}
+      onFocus={animateIn}
+      onBlur={animateOut}
+      className={`group relative overflow-hidden w-full flex items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 cursor-pointer hover:border-[#0B4FF0] hover:shadow-[0_14px_30px_-10px_rgba(11,79,240,0.4)] ${
+        isActive
+          ? "border-[#0B4FF0] bg-[#EEF4FE] text-[#0B4FF0]"
+          : "border-[#E6ECF5] bg-white text-[#081C44]"
+      }`}
+    >
+      <div
+        ref={bgLayerRef}
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] pointer-events-none"
+      />
+
+      <span className="relative z-10 truncate pr-2 group-hover:text-white transition-colors duration-300">
+        {label}
+      </span>
+
+      <HugeiconsIcon
+        icon={ArrowRight01Icon}
+        size={16}
+        strokeWidth={1.75}
+        className={`relative z-10 shrink-0 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 ${
+          isActive ? "text-[#0B4FF0]" : "text-[#5D687D]"
+        }`}
+      />
+    </button>
+  );
+}

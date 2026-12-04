@@ -1,179 +1,163 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  BadgeCheckIcon,
-} from "@hugeicons/core-free-icons";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const PRACTICE_SPOTLIGHTS = [
+gsap.registerPlugin(ScrollTrigger);
+
+const CLIENT_REVIEWS = [
   {
-    division: "Offensive Security",
-    service: "Penetration Testing",
-    href: "/services/cyber-security#penetration-testing",
+    id: "retail-pentest",
+    initial: "R",
+    name: "Product Engineering",
+    location: "Retail & eCommerce",
+    serviceTag: "Penetration Testing",
+    stars: 5,
     quote:
-      "We map your applications, APIs, and networks, then attack them the way a patient human stranger would—showing you every exploit chain step-by-step on screen.",
-    author: "Penetration Testing Practice",
-    subtitle: "Replayable Proof · Developer Fix Notes · Free Retest",
+      "Every automated scan showed green until BytesEncrypt demonstrated the staging login and reset chain on screen, with fixes ready for our developers.",
   },
   {
-    division: "AI & LLM Defense",
-    service: "AI Penetration Testing",
-    href: "/services/cyber-security#ai-penetration-testing",
+    id: "saas-web-api",
+    initial: "S",
+    name: "Platform Team",
+    location: "SaaS & Cloud",
+    serviceTag: "Secure Web & API Build",
+    stars: 5,
     quote:
-      "An AI assistant with document and tool access is a new door into your business. We test prompt injection, tenant boundaries, RAG filters, and agent permissions first.",
-    author: "AI Security Practice",
-    subtitle: "OWASP Top 10 for LLM Applications",
+      "Having offensive testers beside our engineers from sprint one meant login, roles, and per-tenant access control shipped verified before launch.",
   },
   {
-    division: "Threat-Modeled Builds",
-    service: "Secure Web Applications",
-    href: "/services/software-development#secure-web-applications",
+    id: "campus-forensics",
+    initial: "L",
+    name: "Engineering Cohort",
+    location: "Campus Live Labs",
+    serviceTag: "Digital Forensics Training",
+    stars: 5,
     quote:
-      "Most software adds security in the final week. With BytesEncrypt, the people who break applications help design and build yours—with a pre-launch security test included.",
-    author: "Software Engineering Practice",
-    subtitle: "Full-Stack Product Delivery · Threat Modeled",
+      "We loved the live labs—building a private network, running real attacks, and investigating the forensic trace beat every static slide course.",
   },
   {
-    division: "Hands-On Instruction",
-    service: "Live Attack & Forensics Labs",
-    href: "/services/training#cybersecurity-digital-forensics",
+    id: "corporate-awareness",
+    initial: "O",
+    name: "Operations & Finance",
+    location: "Corporate Security",
+    serviceTag: "Live Attack & Phishing",
+    stars: 5,
     quote:
-      "Nobody learns security from static slides. Participants attack a controlled network, detect the intrusion, and investigate forensic evidence from both sides.",
-    author: "BytesEncrypt Lab Training",
-    subtitle: "Colleges · Developers · Corporate Teams",
+      "Watching an inbox takeover happen live in five minutes left every department pausing before clicking unexpected links or invoice approvals.",
   },
 ];
 
+function StarRow({ count }) {
+  return (
+    <div
+      className="flex items-center gap-1"
+      aria-label={`${count} out of 5 stars`}
+    >
+      {Array.from({ length: count }).map((_, idx) => (
+        <svg
+          key={idx}
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          className="h-4 w-4 text-amber-400 fill-amber-400"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.175 3.617a1 1 0 00.95.69h3.803c.969 0 1.371 1.24.588 1.81l-3.077 2.235a1 1 0 00-.364 1.118l1.175 3.617c.3.921-.755 1.688-1.538 1.118l-3.077-2.235a1 1 0 00-1.176 0l-3.077 2.235c-.783.57-1.838-.197-1.539-1.118l1.176-3.617a1 1 0 00-.364-1.118L2.533 9.044c-.783-.57-.38-1.81.588-1.81h3.803a1 1 0 00.95-.69l1.175-3.617z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function SpotlightCarousel() {
-  const [index, setIndex] = useState(0);
-  const current = PRACTICE_SPOTLIGHTS[index];
+  const sectionRef = useRef(null);
+  const headerRef = useRef(null);
 
-  const handlePrev = () => {
-    setIndex((prev) =>
-      prev === 0 ? PRACTICE_SPOTLIGHTS.length - 1 : prev - 1
-    );
-  };
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
 
-  const handleNext = () => {
-    setIndex((prev) =>
-      prev === PRACTICE_SPOTLIGHTS.length - 1 ? 0 : prev + 1
-    );
-  };
+    const ctx = gsap.context(() => {
+      if (headerRef.current) {
+        gsap.from(headerRef.current.children, {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="industries"
-      className="bg-white py-20 sm:py-24 scroll-mt-20"
+      className="bg-white py-20 sm:py-24 overflow-hidden scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-xl bg-white shadow-[0_24px_65px_-15px_rgba(8,28,68,0.12)] border border-slate-100 overflow-hidden grid grid-cols-1 md:grid-cols-12">
-          {/* Left Visual Workspace Panel */}
-          <div className="md:col-span-5 bg-gradient-to-br from-[#EEF4FF] via-[#E5EEFF] to-[#DBEAFE] p-8 flex flex-col justify-between min-h-[260px]">
-            <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full bg-white text-[11px] font-semibold text-[#0B4FF0] shadow-xs">
-                {current.division}
-              </span>
-              <span className="text-xs font-mono text-[#081C44]/60">
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(PRACTICE_SPOTLIGHTS.length).padStart(2, "0")}
-              </span>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Header styled identically to ApproachSection */}
+        <div ref={headerRef} className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#EBF2FF] text-[#0B4FF0] text-[11px] font-bold uppercase tracking-[0.14em] mb-4">
+            Client Reviews
+          </span>
 
-            <div className="my-6 rounded-xl bg-white/95 border border-white p-5 shadow-md">
-              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#0B4FF0]">
-                Featured Scenario
-              </p>
-              <p className="mt-1.5 font-display text-lg font-bold text-[#081C44]">
-                {current.service}
-              </p>
-              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-[#5D687D]">
-                <HugeiconsIcon
-                  icon={BadgeCheckIcon}
-                  size={15}
-                  strokeWidth={2}
-                  className="text-emerald-600 shrink-0"
-                />
-                <span>{current.subtitle}</span>
-              </div>
-            </div>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+            What Our Clients Say
+          </h2>
 
-            <Link
-              href={current.href}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B4FF0] hover:text-[#083EC2] transition-colors w-fit"
+          <p className="mt-5 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+            Hear how engineering, operations, and training teams work with
+            BytesEncrypt across offensive testing, secure builds, and live labs.
+          </p>
+        </div>
+
+        {/* 4-Column Review Cards matching uploaded reference */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {CLIENT_REVIEWS.map((review) => (
+            <article
+              key={review.id}
+              className="rounded-xl border border-slate-100 bg-white p-6 shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0]/35 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              <span>Inspect this engagement</span>
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                size={14}
-                strokeWidth={2}
-              />
-            </Link>
-          </div>
-
-          {/* Right Quote & Navigation Arrows matching Page 2 Keith Morris Card */}
-          <div className="md:col-span-7 bg-[#FAFCFF] p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              {/* 5 Amber Accent Badges */}
-              <div
-                aria-hidden="true"
-                className="flex items-center gap-1.5 mb-5"
-              >
-                {Array.from({ length: 5 }).map((_, starIdx) => (
-                  <span
-                    key={starIdx}
-                    className="h-2.5 w-2.5 rounded-xs bg-amber-400 rotate-45 inline-block"
-                  />
-                ))}
-              </div>
-
-              <p className="text-sm sm:text-base italic text-[#081C44] leading-relaxed">
-                &ldquo;{current.quote}&rdquo;
-              </p>
-            </div>
-
-            <div className="mt-8 flex items-end justify-between gap-4">
               <div>
-                <p className="font-display text-sm sm:text-base font-bold text-[#081C44]">
-                  {current.author}
+                <StarRow count={review.stars} />
+
+                <p className="mt-4 text-sm text-[#5D687D] leading-relaxed">
+                  &ldquo;{review.quote}&rdquo;
                 </p>
-                <p className="text-xs text-[#5D687D] mt-0.5">
-                  BytesEncrypt Practice Team
-                </p>
-                <span className="mt-2.5 block h-0.5 w-8 bg-[#0B4FF0] rounded-full" />
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous practice spotlight"
-                  className="h-9 w-9 rounded-full bg-[#081C44] hover:bg-[#0B4FF0] text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <HugeiconsIcon
-                    icon={ArrowLeft01Icon}
-                    size={15}
-                    strokeWidth={2}
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next practice spotlight"
-                  className="h-9 w-9 rounded-full bg-[#081C44] hover:bg-[#0B4FF0] text-white flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <HugeiconsIcon
-                    icon={ArrowRight01Icon}
-                    size={15}
-                    strokeWidth={2}
-                  />
-                </button>
+              <div>
+                <div className="mt-6 flex items-center gap-3">
+                  <span className="h-10 w-10 rounded-full bg-[#0B4FF0] text-white font-display text-sm font-bold flex items-center justify-center shrink-0">
+                    {review.initial}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-sm font-bold text-[#081C44] truncate">
+                      {review.name}
+                    </p>
+                    <p className="text-xs text-[#5D687D] truncate">
+                      {review.location}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400">
+                  {review.serviceTag}
+                </div>
               </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

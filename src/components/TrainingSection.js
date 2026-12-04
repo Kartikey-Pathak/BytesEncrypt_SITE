@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
-  BadgeCheckIcon,
+  CircleCheckIcon,
 } from "@hugeicons/core-free-icons";
 import { SERVICES } from "@/data/services";
 import IconBadge from "./IconBadge";
@@ -116,10 +116,10 @@ export default function TrainingSection({ onDiscussService }) {
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
                     <HugeiconsIcon
-                      icon={BadgeCheckIcon}
-                      size={16}
-                      strokeWidth={1.8}
-                      className="text-indigo-600 shrink-0 mt-0.5"
+                      icon={CircleCheckIcon}
+                      size={18}
+                      strokeWidth={1.75}
+                      className="text-white bg-gray-600 rounded-full shrink-0"
                     />
                     <span>{bullet}</span>
                   </li>

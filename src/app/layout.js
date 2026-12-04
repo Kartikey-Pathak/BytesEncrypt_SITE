@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#081C44] font-sans selection:bg-[#0B4FF0] selection:text-white">
         <SmoothScroll />

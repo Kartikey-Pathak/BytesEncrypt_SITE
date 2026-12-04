@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -9,31 +10,10 @@ import {
   AiMail01Icon,
   ArrowDown01Icon,
   ArrowRight01Icon,
-  Book02Icon,
   Cancel01Icon,
   Menu01Icon,
-  Shield01Icon,
-  SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
 import { PILLARS } from "@/data/services";
-
-const DIVISION_META = {
-  cybersecurity: {
-    icon: Shield01Icon,
-    badgeClass: "bg-[#EFF4FF] text-[#0B4FF0]",
-    count: "11 Services",
-  },
-  development: {
-    icon: SourceCodeIcon,
-    badgeClass: "bg-[#EFF4FF] text-[#0B4FF0]",
-    count: "6 Services",
-  },
-  training: {
-    icon: Book02Icon,
-    badgeClass: "bg-[#ECFDF5] text-[#059669]",
-    count: "5 Programs",
-  },
-};
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -83,6 +63,7 @@ export default function Navbar() {
     gsap.killTweensOf([backdrop, drawer]);
 
     if (mobileOpen) {
+      window.__lenis?.stop();
       gsap.set(overlay, { visibility: "visible", pointerEvents: "auto" });
       gsap.to(backdrop, { opacity: 1, duration: 0.22, ease: "power2.out" });
       gsap.to(drawer, {
@@ -92,6 +73,7 @@ export default function Navbar() {
         force3D: true,
       });
     } else {
+      window.__lenis?.start();
       gsap.to(backdrop, { opacity: 0, duration: 0.18, ease: "power2.out" });
       gsap.to(drawer, {
         xPercent: 100,
@@ -138,10 +120,20 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 shrink-0 group focus:outline-none"
+            className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
           >
-            <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-[-0.04em] text-[#081C44] group-hover:text-[#0B4FF0] transition-colors">
-              bytes<span className="text-[#0B4FF0]">encrypt</span>
+            <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
+              <Image
+                src="/bytesencrypt_logo.jpg"
+                alt="BytesEncrypt Logo"
+                width={32}
+                height={32}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
+            <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-[-0.04em] text-black">
+              BytesEncrypt
             </span>
           </Link>
 
@@ -149,16 +141,15 @@ export default function Navbar() {
           <nav className="hidden lg:flex items-center gap-8 text-[14px] font-medium text-[#081C44]">
             <Link
               href="/"
-              className={`transition-colors hover:text-[#0B4FF0] ${
-                pathname === "/" ? "text-[#0B4FF0] font-semibold" : ""
-              }`}
+              className={`transition-colors text-[1rem] hover:text-[#0B4FF0] ${pathname === "/" ? "text-[#0B4FF0]" : ""
+                }`}
             >
               Home
             </Link>
 
             <Link
               href="/#about"
-              className="transition-colors hover:text-[#0B4FF0]"
+              className="transition-colors text-[1rem] hover:text-[#0B4FF0]"
             >
               About Us
             </Link>
@@ -175,92 +166,54 @@ export default function Navbar() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
-                  servicesOpen || isServicesRoute
-                    ? "text-[#0B4FF0] font-semibold"
-                    : "text-[#081C44] hover:text-[#0B4FF0]"
-                }`}
+                className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${servicesOpen || isServicesRoute
+                  ? "text-[#0B4FF0] font-semibold"
+                  : "text-[#081C44] hover:text-[#0B4FF0]"
+                  }`}
               >
-                <span>Services</span>
+                <span className="text-[1rem]">Services</span>
                 <HugeiconsIcon
                   icon={ArrowDown01Icon}
                   size={13}
                   strokeWidth={2}
-                  className={`transition-transform duration-200 ${
-                    servicesOpen ? "rotate-180 text-[#0B4FF0]" : "text-slate-500"
-                  }`}
+                  className={`transition-transform duration-200 ${servicesOpen ? "rotate-180 text-[#0B4FF0]" : "text-slate-500"
+                    }`}
                 />
               </button>
 
               {servicesOpen && (
                 <div
-                  role="dialog"
-                  aria-label="BytesEncrypt Services"
-                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[650px]"
+                  role="menu"
+                  aria-label="Services"
+                  className="absolute left-0 top-full pt-3 w-56"
                 >
-                  <div className="rounded-2xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-15px_rgba(8,28,68,0.18)] p-5">
-                    <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B4FF0]">
-                        Choose a Service Practice
-                      </span>
-                      <span className="text-xs text-slate-400">
-                        Opens dedicated route page
-                      </span>
-                    </div>
+                  <div className="rounded-xl border border-slate-100 bg-white shadow-[0_18px_45px_-12px_rgba(8,28,68,0.16)] py-2 px-2 flex flex-col">
+                    {[
+                      { label: "Cyber Security", href: "/services/cyber-security" },
+                      {
+                        label: "Development",
+                        href: "/services/software-development",
+                      },
+                      { label: "Training", href: "/services/training" },
+                    ].map((item) => {
+                      const active = pathname === item.href;
 
-                    <div className="grid grid-cols-3 gap-3.5">
-                      {PILLARS.map((pillar) => {
-                        const meta =
-                          DIVISION_META[pillar.id] || DIVISION_META.cybersecurity;
-                        const active = pathname === pillar.href;
-
-                        return (
-                          <Link
-                            key={pillar.id}
-                            href={pillar.href}
-                            onClick={() => setServicesOpen(false)}
-                            className={`group/card rounded-xl border p-4 flex flex-col justify-between transition-all ${
-                              active
-                                ? "border-[#0B4FF0] bg-[#F4F8FF]"
-                                : "border-slate-100 bg-[#FAFCFF] hover:border-[#0B4FF0]/40 hover:bg-white hover:shadow-md"
-                            }`}
-                          >
-                            <div>
-                              <div className="flex items-center justify-between mb-3">
-                                <span
-                                  className={`h-9 w-9 rounded-lg flex items-center justify-center ${meta.badgeClass}`}
-                                >
-                                  <HugeiconsIcon
-                                    icon={meta.icon}
-                                    size={18}
-                                    strokeWidth={1.8}
-                                  />
-                                </span>
-                                <span className="text-[11px] font-mono text-slate-400">
-                                  {pillar.number}
-                                </span>
-                              </div>
-                              <p className="font-display text-sm font-bold text-[#081C44] group-hover/card:text-[#0B4FF0] transition-colors">
-                                {pillar.label}
-                              </p>
-                              <p className="mt-1.5 text-xs text-[#5D687D] leading-relaxed">
-                                {pillar.shortDesc}
-                              </p>
-                            </div>
-
-                            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0B4FF0]">
-                              <span>{meta.count}</span>
-                              <HugeiconsIcon
-                                icon={ArrowRight01Icon}
-                                size={14}
-                                strokeWidth={2}
-                                className="transition-transform group-hover/card:translate-x-0.5"
-                              />
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          role="menuitem"
+                          onClick={() => setServicesOpen(false)}
+                          className={`rounded-lg px-4 py-2.5 text-[14px] font-medium transition-colors ${
+                            active
+                              ? "bg-[#F4F8FF] text-[#0B4FF0] font-semibold"
+                              : "text-[#081C44] hover:bg-[#F8FAFF] hover:text-[#0B4FF0]"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -275,7 +228,7 @@ export default function Navbar() {
 
             <Link
               href="/#contact"
-              className="transition-colors hover:text-[#0B4FF0]"
+              className="transition-colors text-[1rem] hover:text-[#0B4FF0]"
             >
               Contact
             </Link>
@@ -337,9 +290,20 @@ export default function Navbar() {
         >
           <div>
             <div className="flex items-center justify-between pb-5 border-b border-slate-100">
-              <span className="font-display text-lg font-extrabold text-[#081C44]">
-                bytes<span className="text-[#0B4FF0]">encrypt</span>
-              </span>
+              <div className="flex items-center gap-2.5">
+                <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
+                  <Image
+                    src="/bytesencrypt_logo.jpg"
+                    alt="BytesEncrypt Logo"
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <span className="font-display text-lg font-extrabold text-black">
+                  bytesencrypt
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

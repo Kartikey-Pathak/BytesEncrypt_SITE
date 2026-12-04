@@ -1,39 +1,85 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SmoothScroll() {
+export default function SmoothScroll({ children }) {
+  const pathname = usePathname();
+  const lenisRef = useRef(null);
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+
+    if (prefersReducedMotion) {
+      return;
+    }
 
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
-      anchors: true,
+      autoRaf: false,
+      anchors: { offset: -80 },
     });
+
+    lenisRef.current = lenis;
+    window.__lenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    const update = (time) => {
+    const updateLenis = (time) => {
       lenis.raf(time * 1000);
     };
 
-    gsap.ticker.add(update);
+    gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
+    let resizeRaf = 0;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            cancelAnimationFrame(resizeRaf);
+            resizeRaf = requestAnimationFrame(() => {
+              lenis.resize();
+              ScrollTrigger.refresh();
+            });
+          })
+        : null;
+
+    if (resizeObserver) {
+      resizeObserver.observe(document.body);
+    }
+
     return () => {
-      gsap.ticker.remove(update);
+      cancelAnimationFrame(resizeRaf);
+      resizeObserver?.disconnect();
+      gsap.ticker.remove(updateLenis);
       lenis.destroy();
+      lenisRef.current = null;
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
     };
   }, []);
 
-  return null;
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+
+    const rafId = requestAnimationFrame(() => {
+      lenis.start();
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname]);
+
+  return children ?? null;
 }

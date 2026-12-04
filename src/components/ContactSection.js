@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AiMail01Icon,
   ArrowRight01Icon,
-  BadgeCheckIcon,
+  CircleCheckIcon,
 } from "@hugeicons/core-free-icons";
 import { PILLARS, SERVICES } from "@/data/services";
 
@@ -58,7 +58,7 @@ export default function ContactSection({ preselectedService }) {
     <div className="relative bg-white">
       {/* Floating Cobalt Blue Banner matching Page 3 Top */}
       <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mb-14">
-        <div className="rounded-md bg-gradient-to-r from-[#1160FF] via-[#0B4FF0] to-[#003CC9] text-white px-6 sm:px-10 py-8 shadow-[0_24px_60px_-15px_rgba(11,79,240,0.5)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="rounded-4xl bg-gradient-to-r from-[#1160FF] via-[#0B4FF0] to-[#003CC9] text-white px-6 sm:px-10 py-8 shadow-[0_24px_60px_-15px_rgba(11,79,240,0.5)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <span className="h-12 w-12 rounded-full border border-white/40 flex items-center justify-center shrink-0">
               <HugeiconsIcon
@@ -152,9 +152,10 @@ export default function ContactSection({ preselectedService }) {
                 <div className="rounded-lg bg-white/10 border border-white/15 p-8 text-center space-y-4">
                   <div className="mx-auto h-12 w-12 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
                     <HugeiconsIcon
-                      icon={BadgeCheckIcon}
-                      size={24}
-                      strokeWidth={2}
+                      icon={CircleCheckIcon}
+                      size={25}
+                      strokeWidth={1.75}
+                      className="text-white bg-gray-600 rounded-full shrink-0"
                     />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-white">
