@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { prefersReducedMotion } from "@/lib/animations";
 import {
@@ -133,9 +134,9 @@ export default function ServiceCard({ service, onSelect }) {
   };
 
   return (
-    <a
+    <Link
       ref={cardRef}
-      href={`#${service.id}`}
+      href={`/services/cyber-security/${service.id}`}
       data-service-card
       onClick={() => onSelect?.(service)}
       onMouseEnter={animateIn}
@@ -202,6 +203,6 @@ export default function ServiceCard({ service, onSelect }) {
           <LogoComponent className="h-6 w-6" strokeWidth={1.5} />
         </span>
       </div>
-    </a>
+    </Link>
   );
 }

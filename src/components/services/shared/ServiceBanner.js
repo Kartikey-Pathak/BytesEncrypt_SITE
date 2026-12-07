@@ -8,6 +8,7 @@ import { prefersReducedMotion } from "@/lib/animations";
 export default function ServiceBanner({
   title,
   breadcrumbLabel,
+  parentBreadcrumb = null,
   imageSrc = "/why-choose-office.jpg",
   imageAlt = "Bytes Encrypt engineering workspace",
 }) {
@@ -72,6 +73,19 @@ export default function ServiceBanner({
           >
             Home
           </Link>
+          {parentBreadcrumb && (
+            <>
+              <span aria-hidden="true" className="text-blue-100/70">
+                &gt;
+              </span>
+              <Link
+                href={parentBreadcrumb.href}
+                className="text-blue-100 hover:text-white transition-colors"
+              >
+                {parentBreadcrumb.label}
+              </Link>
+            </>
+          )}
           <span aria-hidden="true" className="text-blue-100/70">
             &gt;
           </span>

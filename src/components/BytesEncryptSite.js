@@ -7,6 +7,7 @@ import ApproachSection from "./ApproachSection";
 import AboutSection from "./AboutSection";
 import StatsBand from "./StatsBand";
 import SpotlightCarousel from "./SpotlightCarousel";
+import FaqSection from "./FaqSection";
 import ContactSection from "./ContactSection";
 import Footer from "./Footer";
 
@@ -21,6 +22,7 @@ export default function BytesEncryptSite() {
         <AboutSection />
         <StatsBand />
         <SpotlightCarousel />
+        <FaqSection />
         <ContactSection />
       </main>
       <Footer />

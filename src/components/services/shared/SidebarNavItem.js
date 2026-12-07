@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { prefersReducedMotion } from "@/lib/animations";
 
-export default function SidebarNavItem({ label, isActive, onClick }) {
+export default function SidebarNavItem({ label, isActive, onClick, href }) {
   const btnRef = useRef(null);
   const bgLayerRef = useRef(null);
   const ctxRef = useRef(null);
@@ -46,21 +47,14 @@ export default function SidebarNavItem({ label, isActive, onClick }) {
     });
   };
 
-  return (
-    <button
-      ref={btnRef}
-      type="button"
-      onClick={onClick}
-      onMouseEnter={animateIn}
-      onMouseLeave={animateOut}
-      onFocus={animateIn}
-      onBlur={animateOut}
-      className={`group relative overflow-hidden w-full flex items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 cursor-pointer hover:border-[#0B4FF0] hover:shadow-[0_14px_30px_-10px_rgba(11,79,240,0.4)] ${
-        isActive
-          ? "border-[#0B4FF0] bg-[#EEF4FE] text-[#0B4FF0]"
-          : "border-[#E6ECF5] bg-white text-[#081C44]"
-      }`}
-    >
+  const className = `group relative overflow-hidden w-full flex items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm font-medium transition-all duration-300 cursor-pointer hover:border-[#0B4FF0] hover:shadow-[0_14px_30px_-10px_rgba(11,79,240,0.4)] ${
+    isActive
+      ? "border-[#0B4FF0] bg-[#EEF4FE] text-[#0B4FF0]"
+      : "border-[#E6ECF5] bg-white text-[#081C44]"
+  }`;
+
+  const content = (
+    <>
       <div
         ref={bgLayerRef}
         aria-hidden="true"
@@ -79,6 +73,37 @@ export default function SidebarNavItem({ label, isActive, onClick }) {
           isActive ? "text-[#0B4FF0]" : "text-[#5D687D]"
         }`}
       />
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link
+        ref={btnRef}
+        href={href}
+        onMouseEnter={animateIn}
+        onMouseLeave={animateOut}
+        onFocus={animateIn}
+        onBlur={animateOut}
+        className={className}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      ref={btnRef}
+      type="button"
+      onClick={onClick}
+      onMouseEnter={animateIn}
+      onMouseLeave={animateOut}
+      onFocus={animateIn}
+      onBlur={animateOut}
+      className={className}
+    >
+      {content}
     </button>
   );
 }
