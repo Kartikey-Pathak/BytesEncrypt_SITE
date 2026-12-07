@@ -123,7 +123,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white pt-10 sm:pt-16 pb-16 sm:pb-20"
+      className="relative overflow-hidden bg-white pt-1 sm:pt-16 pb-16 sm:pb-20"
     >
       {/* Ambient Background Glows */}
 
