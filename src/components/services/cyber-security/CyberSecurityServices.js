@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AiMail01Icon,
@@ -12,6 +12,7 @@ import {
   CircleCheckIcon,
 } from "@hugeicons/core-free-icons";
 import { CYBER_GROUPS, CYBER_SERVICES } from "@/data/services";
+import { prefersReducedMotion } from "@/lib/animations";
 import CategoryCard from "./CategoryCard";
 import ServiceCard from "./ServiceCard";
 import ServiceFilters from "./ServiceFilters";
@@ -69,22 +70,44 @@ export default function CyberSecurityServices() {
   const [quoteMessage, setQuoteMessage] = useState("");
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
 
+  const filteredCardsRef = useRef(null);
+  const scrollRafRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      cancelAnimationFrame(scrollRafRef.current);
+    };
+  }, []);
+
+  const scrollToElement = (el, offset = -84) => {
+    if (!el) return;
+    cancelAnimationFrame(scrollRafRef.current);
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = requestAnimationFrame(() => {
+        const reduced = prefersReducedMotion();
+        if (window.__lenis && !reduced) {
+          window.__lenis.resize();
+          window.__lenis.scrollTo(el, { offset });
+        } else {
+          el.scrollIntoView({
+            behavior: reduced ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      });
+    });
+  };
+
   const handleSelectCategory = (id) => {
     setSelectedCategory((prev) => (prev === id ? "all" : id));
     setOpenAccordion(id);
+    scrollToElement(filteredCardsRef.current, -84);
   };
 
   const handleSidebarNav = (id) => {
     setSelectedCategory(id);
     setOpenAccordion(id);
-    const el = document.getElementById("service-directory");
-    if (el) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(el, { offset: -84 });
-      } else {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    scrollToElement(document.getElementById("service-directory"), -84);
   };
 
   const filteredServices =
@@ -417,7 +440,11 @@ export default function CyberSecurityServices() {
           </div>
 
           {/* All 11 Cyber Security Service Cards */}
-          <div className="mt-12 pt-10 border-t border-[#E6ECF5]">
+          <div
+            ref={filteredCardsRef}
+            id="filtered-services"
+            className="mt-12 pt-10 border-t border-[#E6ECF5] scroll-mt-24"
+          >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
               <p className="font-display text-lg sm:text-xl font-bold text-[#081C44]">
                 Showing {filteredServices.length}{" "}
