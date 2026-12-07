@@ -11,7 +11,7 @@ export default function ServiceCategoryCard({ item, isSelected, onSelect }) {
   const arrowWrapRef = useRef(null);
   const ctxRef = useRef(null);
 
-  const LogoComponent = getServiceLogo(item.icon);
+  const LogoComponent = getServiceLogo(item.id, item.icon);
 
   useEffect(() => {
     if (!cardRef.current) return;

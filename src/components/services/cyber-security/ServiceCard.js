@@ -18,7 +18,9 @@ export default function ServiceCard({ service, onSelect }) {
   const arrowWrapRef = useRef(null);
   const ctxRef = useRef(null);
 
-  const LogoComponent = getServiceLogo(service.icon);
+  const logoKey =
+    service.id === "cloud-security" ? "cloud-security-service" : service.id;
+  const LogoComponent = getServiceLogo(logoKey, service.icon);
 
   useEffect(() => {
     const cardEl = cardRef.current;
