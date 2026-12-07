@@ -301,7 +301,7 @@ export default function Navbar() {
                   />
                 </div>
                 <span className="font-display text-lg font-extrabold text-black">
-                  bytesencrypt
+                  BytesEncrypt
                 </span>
               </div>
               <button
