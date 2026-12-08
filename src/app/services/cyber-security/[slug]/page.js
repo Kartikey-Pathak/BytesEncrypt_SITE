@@ -19,9 +19,28 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const canonicalUrl = `https://bytes-encrypt-site.vercel.app/services/cyber-security/${slug}`;
+  const ogImageUrl = `https://bytes-encrypt-site.vercel.app${detail.heroImage}`;
+
   return {
     title: detail.metaTitle,
     description: detail.metaDescription,
+    keywords: detail.keywords,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: detail.metaTitle,
+      description: detail.metaDescription,
+      url: canonicalUrl,
+      type: "website",
+      images: [
+        {
+          url: ogImageUrl,
+          alt: detail.heroImageAlt || `${detail.title} — ${detail.category}`,
+        },
+      ],
+    },
   };
 }
 

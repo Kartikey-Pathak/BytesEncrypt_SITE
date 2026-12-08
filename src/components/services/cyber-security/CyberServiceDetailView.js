@@ -14,6 +14,7 @@ export default function CyberServiceDetailView({ detail }) {
         href: "/services/cyber-security",
       }}
       backLinkLabel="All Cyber Security Services"
+      enhancedLayout
     />
   );
 }
