@@ -110,7 +110,10 @@ export default function Navbar() {
     };
   }, []);
 
-  const isServicesRoute = pathname?.startsWith("/services");
+  const isServicesRoute =
+    pathname?.startsWith("/services") ||
+    pathname?.startsWith("/software-development") ||
+    pathname?.startsWith("/training");
 
   return (
     <>
@@ -191,12 +194,14 @@ export default function Navbar() {
                     {[
                       { label: "Cyber Security", href: "/services/cyber-security" },
                       {
-                        label: "Development",
-                        href: "/services/software-development",
+                        label: "Software Development",
+                        href: "/software-development",
                       },
-                      { label: "Training", href: "/services/training" },
+                      { label: "Training", href: "/training" },
                     ].map((item) => {
-                      const active = pathname === item.href;
+                      const active =
+                        pathname === item.href ||
+                        pathname?.startsWith(`${item.href}/`);
 
                       return (
                         <Link

@@ -9,7 +9,11 @@ import {
   getServiceLogo,
 } from "@/components/services/shared/ServiceLogos";
 
-export default function ServiceCard({ service, onSelect }) {
+export default function ServiceCard({
+  service,
+  onSelect,
+  basePath = "/services/cyber-security",
+}) {
   const cardRef = useRef(null);
   const bgLayerRef = useRef(null);
   const iconBoxRef = useRef(null);
@@ -136,7 +140,7 @@ export default function ServiceCard({ service, onSelect }) {
   return (
     <Link
       ref={cardRef}
-      href={`/services/cyber-security/${service.id}`}
+      href={`${basePath}/${service.id}`}
       data-service-card
       onClick={() => onSelect?.(service)}
       onMouseEnter={animateIn}

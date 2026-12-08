@@ -140,7 +140,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/software-development"
+                  href="/software-development"
                   className="hover:text-white transition-colors"
                 >
                   Software Development
@@ -148,7 +148,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/training"
+                  href="/training"
                   className="hover:text-white transition-colors"
                 >
                   Training

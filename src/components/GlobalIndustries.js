@@ -6,10 +6,10 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { CONTRAST_INDUSTRIES } from "@/data/services";
 
 const INDUSTRY_ROUTES = {
-  saas: "/services/software-development",
+  saas: "/software-development",
   retail: "/services/cyber-security",
   cloud: "/services/cyber-security",
-  enterprise: "/services/training",
+  enterprise: "/training",
 };
 
 export function GlobalIndustries() {

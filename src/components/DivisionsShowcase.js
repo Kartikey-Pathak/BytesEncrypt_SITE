@@ -38,7 +38,7 @@ const FEATURED_CARDS = [
     title: "Secure Software Development",
     description:
       "Build secure web and mobile applications, APIs, backend systems, and AI-powered solutions with security built in.",
-    href: "/services/software-development",
+    href: "/software-development",
     icon: SourceCodeIcon,
   },
   {
@@ -46,7 +46,7 @@ const FEATURED_CARDS = [
     title: "Cybersecurity Training & Labs",
     description:
       "Develop practical security skills through ethical hacking, digital forensics, secure coding, and AI security workshops.",
-    href: "/services/training",
+    href: "/training",
     icon: Book02Icon,
   },
 ];
