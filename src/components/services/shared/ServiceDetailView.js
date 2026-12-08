@@ -1,0 +1,497 @@
+"use client";
+
+import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  AiMail01Icon,
+  ArrowLeft01Icon,
+  CircleCheckIcon,
+} from "@hugeicons/core-free-icons";
+import Navbar from "@/components/Navbar";
+import ServiceBanner from "@/components/services/shared/ServiceBanner";
+import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
+import FaqSection from "@/components/FaqSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
+import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
+import ProcessSteps from "@/components/services/shared/ProcessSteps";
+
+export default function ServiceDetailView({
+  detail,
+  sidebarItems,
+  basePath,
+  parentBreadcrumb,
+  backLinkLabel,
+  highlightsHeading = "Why teams choose this engagement",
+  comparisonOtherLabel = "Automated Scanners & Typical Vendors",
+  calloutDescription = "Speak directly with a Bytes Encrypt security engineer.",
+  enhancedLayout = false,
+}) {
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#081C44]">
+      <Navbar />
+
+      <main className="flex-1">
+        <ServiceBanner
+          title={detail.title}
+          breadcrumbLabel={detail.title}
+          parentBreadcrumb={parentBreadcrumb}
+          imageSrc={detail.heroImage}
+          imageAlt={`${detail.title} — ${detail.category}`}
+        />
+
+        {/* Overview & Two-Column Service Breakdown */}
+        <section className="bg-white py-14 sm:py-20 border-b border-[#E6ECF5]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left Sidebar */}
+              <aside className="lg:col-span-4 space-y-6">
+                <div className="space-y-2.5">
+                  {sidebarItems.map((item) => (
+                    <SidebarNavItem
+                      key={item.id}
+                      label={item.title}
+                      isActive={item.id === detail.slug}
+                      href={`${basePath}/${item.id}`}
+                    />
+                  ))}
+                </div>
+
+                {/* Dark Navy Callout Card */}
+                <div className="rounded-2xl bg-[#001F54] p-7 text-center text-white">
+                  <p className="font-display text-lg font-bold leading-snug">
+                    If You Need Any Help
+                    <br />
+                    Contact Us
+                  </p>
+                  <p className="mt-2 text-xs text-slate-300">
+                    {calloutDescription}
+                  </p>
+                  <a
+                    href="mailto:contact@bytesencrypt.com"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F6FE5] hover:bg-[#1A5FCB] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-white transition-colors w-full"
+                  >
+                    <HugeiconsIcon
+                      icon={AiMail01Icon}
+                      size={15}
+                      strokeWidth={1.75}
+                    />
+                    <span>contact@bytesencrypt.com</span>
+                  </a>
+                </div>
+              </aside>
+
+              {/* Right Main Editorial Column */}
+              <div className="lg:col-span-8 space-y-11">
+                <div>
+                  <p className="text-xs sm:text-[13px] font-semibold text-[#1F6FE5] mb-3">
+                    {detail.category} — {detail.tagline}
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                    {detail.overviewHeading}
+                  </h2>
+                  <div className="mt-5 space-y-4">
+                    {detail.overviewParagraphs.map((paragraph, idx) => (
+                      <p
+                        key={idx}
+                        className="text-sm sm:text-base text-[#5D687D] leading-relaxed"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Highlights + Service Photo */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+                  <div className="md:col-span-6 space-y-3">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
+                      {highlightsHeading}
+                    </h3>
+                    <ul className="space-y-3 pt-1">
+                      {detail.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex items-start gap-2.5 text-sm text-[#081C44] leading-relaxed"
+                        >
+                          <HugeiconsIcon
+                            icon={CircleCheckIcon}
+                            size={20}
+                            strokeWidth={1.75}
+                            className="text-white bg-gray-600 rounded-full shrink-0 mt-0.5"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="md:col-span-6">
+                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
+                      <img
+                        src={detail.heroImage}
+                        alt={`${detail.title} assessment environment`}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/about-practice.jpg";
+                        }}
+                        className="w-full h-auto object-cover aspect-[4/3]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Deliverables + Service Visual Blueprint */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center pt-2">
+                  <div className="md:col-span-6 order-2 md:order-1">
+                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12]">
+                      <img
+                        src={detail.secondaryImage}
+                        alt={`${detail.title} technical overview`}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/approach-cyber.svg";
+                        }}
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-6 order-1 md:order-2 space-y-3">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
+                      {detail.deliverablesHeading}
+                    </h3>
+                    <ul className="space-y-3 pt-1">
+                      {detail.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-sm text-[#5D687D] leading-relaxed"
+                        >
+                          <HugeiconsIcon
+                            icon={CircleCheckIcon}
+                            size={20}
+                            strokeWidth={1.75}
+                            className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Focus Areas Grid */}
+        <section className="bg-[#F5F8FD] py-16 sm:py-20 border-b border-[#E6ECF5]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                {detail.focusHeading}
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                {detail.focusDescription}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {detail.focusAreas.map((area, index) => (
+                <article
+                  key={area.title}
+                  className="rounded-2xl border border-[#E6ECF5] bg-white p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <p className="font-mono text-xs font-semibold text-[#1F6FE5] mb-3">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-display text-lg font-bold text-[#081C44] leading-snug">
+                      {area.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#5D687D] leading-relaxed">
+                      {area.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Staggered Feature Cards (Software Development & Training) */}
+        {enhancedLayout && detail.advantagesSection && (
+          <StaggeredFeatureCards
+            heading={detail.advantagesSection.heading}
+            intro={detail.advantagesSection.intro}
+            items={detail.advantagesSection.items}
+            image={detail.advantagesSection.image}
+            imageAlt={detail.advantagesSection.imageAlt}
+          />
+        )}
+
+        {/* Engagement Methodology */}
+        {enhancedLayout ? (
+          <ProcessSteps
+            heading={detail.methodologyHeading}
+            description={detail.methodologyDescription}
+            steps={detail.processSteps}
+            backHref={basePath}
+            backLinkLabel={backLinkLabel}
+          />
+        ) : (
+          <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="max-w-2xl">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                    {detail.methodologyHeading}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                    {detail.methodologyDescription}
+                  </p>
+                </div>
+
+                <Link
+                  href={basePath}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FE5] hover:underline shrink-0"
+                >
+                  <HugeiconsIcon
+                    icon={ArrowLeft01Icon}
+                    size={16}
+                    strokeWidth={1.75}
+                  />
+                  <span>{backLinkLabel}</span>
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {detail.processSteps.map((step) => (
+                  <article
+                    key={step.step}
+                    className="rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] p-6"
+                  >
+                    <p className="font-mono text-xs font-semibold text-[#1F6FE5]">
+                      Step {step.step}
+                    </p>
+                    <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-[#081C44] leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-[#5D687D] leading-relaxed">
+                      {step.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* How Are We Different */}
+        {detail.differenceSection &&
+          (enhancedLayout ? (
+            <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Image Left */}
+                  <div className="lg:col-span-5">
+                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
+                      <img
+                        src={detail.differenceSection.image}
+                        alt={detail.differenceSection.imageAlt}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/about-practice.jpg";
+                        }}
+                        className="w-full h-full object-cover aspect-[4/3]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Text & Points Right */}
+                  <div className="lg:col-span-7">
+                    <h2 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                      {detail.differenceSection.heading}
+                    </h2>
+                    <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                      {detail.differenceSection.intro}
+                    </p>
+
+                    <ul className="mt-6 space-y-3.5">
+                      {detail.differenceSection.comparisons.map((item) => (
+                        <li
+                          key={item.label}
+                          className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
+                        >
+                          <HugeiconsIcon
+                            icon={CircleCheckIcon}
+                            size={20}
+                            strokeWidth={1.8}
+                            className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
+                          />
+                          <div>
+                            <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
+                              {item.label}
+                            </h3>
+                            <p className="mt-1 text-xs sm:text-sm text-[#5D687D] leading-relaxed">
+                              {item.bytesEncrypt}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section className="relative bg-white py-16 sm:py-24 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0"
+              >
+                <img
+                  src={detail.differenceSection.image}
+                  alt={detail.differenceSection.imageAlt}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/about-practice.jpg";
+                  }}
+                  className="h-full w-full object-cover object-right lg:object-center select-none"
+                />
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white via-white/92 to-white/80 lg:hidden"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-[1] hidden lg:block"
+                style={{
+                  background:
+                    "linear-gradient(270deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.34) 28%, rgba(255,255,255,0.94) 48%, rgba(255,255,255,1) 60%)",
+                }}
+              />
+
+              <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-7">
+                    <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                      {detail.differenceSection.heading}
+                    </h2>
+                    <p className="mt-5 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                      {detail.differenceSection.intro}
+                    </p>
+
+                    <div className="mt-8 space-y-4">
+                      {detail.differenceSection.comparisons.map((item) => (
+                        <article
+                          key={item.label}
+                          className="rounded-2xl border border-[#E6ECF5] bg-white/95 p-5 shadow-[0_14px_35px_-15px_rgba(15,23,42,0.08)]"
+                        >
+                          <h3 className="font-display text-base font-bold text-[#081C44]">
+                            {item.label}
+                          </h3>
+                          <div className="mt-3 pt-3 border-t border-[#E6ECF5] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <p className="text-xs font-semibold text-[#5D687D] mb-1">
+                                {comparisonOtherLabel}
+                              </p>
+                              <p className="text-xs sm:text-[13px] text-[#5D687D] leading-relaxed">
+                                {item.other}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-[#1F6FE5] mb-1">
+                                Bytes Encrypt
+                              </p>
+                              <p className="text-xs sm:text-[13px] text-[#081C44] leading-relaxed">
+                                {item.bytesEncrypt}
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
+                </div>
+              </div>
+            </section>
+          ))}
+
+        {/* Timeline & Investment Transparency */}
+        {detail.investmentSection && (
+          <section className="bg-[#F5F8FD] border-t border-[#E6ECF5] py-16 sm:py-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-2xl">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                  {detail.investmentSection.heading}
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                  {detail.investmentSection.intro}
+                </p>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article className="rounded-2xl border border-[#E6ECF5] bg-white p-7">
+                  <p className="font-mono text-xs font-semibold text-[#1F6FE5]">
+                    01 — Timeline
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#081C44]">
+                    Predictable Schedule
+                  </h3>
+                  <p className="mt-3 text-sm text-[#5D687D] leading-relaxed">
+                    {detail.investmentSection.timeline}
+                  </p>
+                </article>
+
+                <article className="rounded-2xl border border-[#E6ECF5] bg-white p-7">
+                  <p className="font-mono text-xs font-semibold text-[#1F6FE5]">
+                    02 — Pricing
+                  </p>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#081C44]">
+                    Tailored Scope
+                  </h3>
+                  <p className="mt-3 text-sm text-[#5D687D] leading-relaxed">
+                    {detail.investmentSection.pricing}
+                  </p>
+                </article>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#E6ECF5] bg-white p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="max-w-2xl">
+                  <p className="text-sm sm:text-base text-[#081C44] font-medium leading-relaxed">
+                    {detail.investmentSection.valueNote}
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-[#1F6FE5]">
+                    {detail.investmentSection.pricingModel}
+                  </p>
+                </div>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#1F6FE5] hover:bg-[#1A5FCB] px-6 py-3 text-[13px] font-medium text-white transition-colors shrink-0"
+                >
+                  Request a Transparent Quote
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Consistent End Sections: FAQ -> Contact -> Footer */}
+        <FaqSection
+          items={detail.faqs}
+          description={`Direct answers on scope, deliverables, and how ${detail.title} works at Bytes Encrypt.`}
+        />
+        <ContactSection preselectedService={detail.title} />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

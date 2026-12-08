@@ -1,18 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AiMail01Icon,
   ArrowDown01Icon,
+  ArrowRight01Icon,
   CircleCheckIcon,
 } from "@hugeicons/core-free-icons";
+import ServiceCard from "@/components/services/cyber-security/ServiceCard";
 import ServiceCategoryCard from "./ServiceCategoryCard";
 import SidebarNavItem from "./SidebarNavItem";
 
 export default function ServicePillarView({
   services,
   cards,
+  basePath = "",
+  detailLinkLabel = "View Details",
   introHeading,
   introParagraph,
   splitHeading,
@@ -314,6 +319,21 @@ export default function ServicePillarView({
                               ))}
                             </ul>
                           )}
+                          {basePath && (
+                            <div className="mt-4 pt-3 border-t border-[#E6ECF5]">
+                              <Link
+                                href={`${basePath}/${item.id}`}
+                                className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#1F6FE5] hover:underline"
+                              >
+                                <span>{detailLinkLabel}</span>
+                                <HugeiconsIcon
+                                  icon={ArrowRight01Icon}
+                                  size={14}
+                                  strokeWidth={2}
+                                />
+                              </Link>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -345,14 +365,23 @@ export default function ServicePillarView({
               cards.length >= 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"
             }`}
           >
-            {cards.map((item) => (
-              <ServiceCategoryCard
-                key={item.id}
-                item={item}
-                isSelected={selectedId === item.id}
-                onSelect={handleCardSelect}
-              />
-            ))}
+            {basePath
+              ? cards.map((item) => (
+                  <ServiceCard
+                    key={item.id}
+                    service={item}
+                    basePath={basePath}
+                    onSelect={() => handleCardSelect(item.id)}
+                  />
+                ))
+              : cards.map((item) => (
+                  <ServiceCategoryCard
+                    key={item.id}
+                    item={item}
+                    isSelected={selectedId === item.id}
+                    onSelect={handleCardSelect}
+                  />
+                ))}
           </div>
         </div>
       </section>
