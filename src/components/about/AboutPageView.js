@@ -175,8 +175,15 @@ export default function AboutPageView() {
           </div>
         </section>
 
+        <CertificationsSection
+          heading={ABOUT_DATA.certificationsSection.heading}
+          intro={ABOUT_DATA.certificationsSection.intro}
+          items={ABOUT_DATA.certificationsSection.items}
+          footnote={ABOUT_DATA.certificationsSection.footnote}
+        />
+
         {/* Three Disciplines Grid */}
-        <section className="bg-[#F5F8FD] py-16 sm:py-20 border-b border-[#E6ECF5]">
+        <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
@@ -191,7 +198,7 @@ export default function AboutPageView() {
               {ABOUT_DATA.pillars.map((pillar, index) => (
                 <article
                   key={pillar.title}
-                  className="rounded-2xl border border-[#E6ECF5] bg-white p-7 flex flex-col justify-between"
+                  className="rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] p-7 flex flex-col justify-between"
                 >
                   <div>
                     <p className="font-mono text-xs font-semibold text-[#1F6FE5] mb-3">
@@ -239,7 +246,7 @@ export default function AboutPageView() {
         />
 
         {/* Practical Engineering Comparison */}
-        <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
+        <section className="bg-white py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5">
@@ -292,13 +299,6 @@ export default function AboutPageView() {
             </div>
           </div>
         </section>
-
-        <CertificationsSection
-          heading={ABOUT_DATA.certificationsSection.heading}
-          intro={ABOUT_DATA.certificationsSection.intro}
-          items={ABOUT_DATA.certificationsSection.items}
-          footnote={ABOUT_DATA.certificationsSection.footnote}
-        />
 
         <ContactSection />
       </main>
