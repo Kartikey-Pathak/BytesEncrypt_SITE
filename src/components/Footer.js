@@ -200,7 +200,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-xs text-slate-300">
               <li>
                 <Link
-                  href="/#about"
+                  href="/about"
                   className="hover:text-white transition-colors"
                 >
                   About Us
