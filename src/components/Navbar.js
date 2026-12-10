@@ -226,10 +226,11 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/#approach"
-              className="transition-colors hover:text-[#0B4FF0]"
+              href="/blogs"
+              className={`transition-colors text-[1rem] hover:text-[#0B4FF0] ${pathname === "/blogs" ? "text-[#0B4FF0] font-semibold" : ""
+                }`}
             >
-              Approach
+              Blogs
             </Link>
 
             <Link
@@ -348,7 +349,7 @@ export default function Navbar() {
                 {[
                   { label: "Home", href: "/" },
                   { label: "About Us", href: "/about" },
-                  { label: "Approach", href: "/#approach" },
+                  { label: "Blogs", href: "/blogs" },
                   { label: "Contact", href: "/#contact" },
                 ].map((link) => (
                   <Link
