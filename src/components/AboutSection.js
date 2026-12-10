@@ -115,7 +115,7 @@ export default function AboutSection() {
           {/* Left Narrative + Progress Bars */}
           <div ref={textContentRef} className="lg:col-span-6">
             <span className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#EBF2FF] text-[#0B4FF0] text-[11px] font-bold uppercase tracking-[0.14em] mb-4">
-              What We&apos;re About
+              Our Approach
             </span>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">

@@ -10,7 +10,6 @@ import {
 import Navbar from "@/components/Navbar";
 import ServiceBanner from "@/components/services/shared/ServiceBanner";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
-import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
@@ -483,11 +482,7 @@ export default function ServiceDetailView({
           </section>
         )}
 
-        {/* Consistent End Sections: FAQ -> Contact -> Footer */}
-        <FaqSection
-          items={detail.faqs}
-          description={`Direct answers on scope, deliverables, and how ${detail.title} works at Bytes Encrypt.`}
-        />
+        {/* Consistent End Sections: Contact -> Footer */}
         <ContactSection preselectedService={detail.title} />
       </main>
 

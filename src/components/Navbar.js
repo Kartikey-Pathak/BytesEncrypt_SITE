@@ -174,7 +174,7 @@ export default function Navbar() {
                   : "text-[#081C44] hover:text-[#0B4FF0]"
                   }`}
               >
-                <span className="text-[1rem]">Services</span>
+                <span className="text-[1rem]">Our Offerings</span>
                 <HugeiconsIcon
                   icon={ArrowDown01Icon}
                   size={13}
@@ -304,7 +304,7 @@ export default function Navbar() {
                     height={32}
                     className="h-full w-full object-cover"
                   />
-                </div>
+                </div> 
                 <span className="font-display text-lg font-extrabold text-black">
                   BytesEncrypt
                 </span>
@@ -322,7 +322,7 @@ export default function Navbar() {
             <div className="mt-6 space-y-5">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B4FF0] mb-3">
-                  Services
+                 Our Offerings
                 </p>
                 <div className="space-y-2">
                   {PILLARS.map((pillar) => (

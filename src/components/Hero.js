@@ -9,7 +9,7 @@ import { Activity02Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 const STACK_MARKS = [
   "PENETRATION TESTING",
-  "SECURE SOFTWARE",
+  "SOFTWARE DEVELOPMENT ",
   "AI SECURITY",
   "CLOUD & DEVSECOPS",
   "CYBER TRAINING",
@@ -336,16 +336,16 @@ export default function Hero() {
         {/* Expertise Coverage Bar */}
 
         <div className="mt-16 pt-8 border-t border-slate-100 text-center">
-          <p className="text-xs text-[#5D687D] font-medium mb-6">
+          {/* <p className="text-xs text-[#5D687D] font-medium mb-6">
             From identifying vulnerabilities to building secure
             technology and developing real-world security skills.
-          </p>
+          </p> */}
 
           <div className="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-4">
             {STACK_MARKS.map((mark) => (
               <span
                 key={mark}
-                className="font-display text-xs sm:text-sm font-extrabold tracking-[0.12em] text-slate-400 select-none"
+                className="font-display text-xs sm:text-sm font-extrabold tracking-[0.12em] shadow-blue-500 shadow-2xl text-[#0B4FF0] select-none"
               >
                 {mark}
               </span>

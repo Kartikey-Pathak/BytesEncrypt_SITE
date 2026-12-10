@@ -9,7 +9,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
   Book02Icon,
-  CloudServerIcon,
   Shield01Icon,
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
@@ -18,34 +17,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FEATURED_CARDS = [
   {
-    id: "cyber-offensive",
-    title: "Penetration Testing & Red Teaming",
+    id: "cyber-security",
+    title: "Cyber Security",
     description:
-      "Uncover exploitable weaknesses through manual security testing, realistic attack simulations, and AI penetration testing.",
+      "Uncover exploitable weaknesses through penetration testing, red teaming, AI security, cloud hardening, ISO 27001 consulting, and awareness.",
     href: "/services/cyber-security",
     icon: Shield01Icon,
   },
   {
-    id: "cyber-cloud",
-    title: "Cloud Security & Compliance",
-    description:
-      "Strengthen AWS, Azure, and GCP environments with security assessments, ISO 27001 readiness, and security consulting.",
-    href: "/services/cyber-security#cloud-security",
-    icon: CloudServerIcon,
-  },
-  {
     id: "software-development",
-    title: "Secure Software Development",
+    title: "Software Development",
     description:
-      "Build secure web and mobile applications, APIs, backend systems, and AI-powered solutions with security built in.",
+      "Build secure web and mobile applications, APIs, backend systems, AI/LLM solutions, and DevSecOps pipelines with security built in.",
     href: "/software-development",
     icon: SourceCodeIcon,
   },
   {
     id: "training",
-    title: "Cybersecurity Training & Labs",
+    title: "Training",
     description:
-      "Develop practical security skills through ethical hacking, digital forensics, secure coding, and AI security workshops.",
+      "Develop practical security skills through live-lab digital forensics, ethical hacking bootcamps, secure coding, and AI security workshops.",
     href: "/training",
     icon: Book02Icon,
   },
@@ -135,15 +126,15 @@ export default function DivisionsShowcase() {
           </p>
         </div>
 
-        {/* 4-Card Row with bottom-to-top GSAP cobalt fill on hover */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        {/* 3-Card Row with bottom-to-top GSAP cobalt fill on hover */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {FEATURED_CARDS.map((card, index) => (
             <Link
               key={card.id}
               href={card.href}
               onMouseEnter={() => handleEnter(index)}
               onMouseLeave={() => handleLeave(index)}
-              className="group relative overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] border border-slate-100 shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"
+              className="group relative border border-[#0B4FF0]/60 overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"
             >
               <div
                 ref={(el) => {
@@ -178,7 +169,7 @@ export default function DivisionsShowcase() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-xs font-semibold text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
-                  <span>Open Route</span>
+                  <span>Explore Services</span>
                   <HugeiconsIcon
                     icon={ArrowRight01Icon}
                     size={14}
