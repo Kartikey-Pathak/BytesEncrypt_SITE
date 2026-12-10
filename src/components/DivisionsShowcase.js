@@ -12,6 +12,7 @@ import {
   Shield01Icon,
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
+import { useHoverResetOnNavigate } from "@/lib/animations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,6 +67,23 @@ export default function DivisionsShowcase() {
 
     return () => ctx.revert();
   }, []);
+
+  const resetCard = (index) => {
+    const bg = bgRefs.current[index];
+    const content = contentRefs.current[index];
+    if (bg) {
+      gsap.killTweensOf(bg);
+      gsap.set(bg, { height: 0 });
+    }
+    if (content) {
+      gsap.killTweensOf(content);
+      gsap.set(content, { clearProps: "color" });
+    }
+  };
+
+  useHoverResetOnNavigate(() => {
+    FEATURED_CARDS.forEach((_, idx) => resetCard(idx));
+  });
 
   const handleEnter = (index) => {
     const bg = bgRefs.current[index];
@@ -132,6 +150,10 @@ export default function DivisionsShowcase() {
             <Link
               key={card.id}
               href={card.href}
+              onClick={(e) => {
+                resetCard(index);
+                e.currentTarget.blur();
+              }}
               onMouseEnter={() => handleEnter(index)}
               onMouseLeave={() => handleLeave(index)}
               className="group relative border border-[#0B4FF0]/60 overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"

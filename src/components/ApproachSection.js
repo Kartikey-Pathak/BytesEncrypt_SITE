@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Bug01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
+import { useHoverResetOnNavigate } from "@/lib/animations";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,6 +89,14 @@ export default function ApproachSection() {
 
     return () => ctx.revert();
   }, []);
+
+  useHoverResetOnNavigate(() => {
+    bgRefs.current.forEach((bg) => {
+      if (!bg) return;
+      gsap.killTweensOf(bg);
+      gsap.set(bg, { height: 0 });
+    });
+  });
 
   const handleCardEnter = (index) => {
     const bg = bgRefs.current[index];

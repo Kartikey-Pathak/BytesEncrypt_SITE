@@ -3,7 +3,7 @@
 import { useRef, useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { prefersReducedMotion } from "@/lib/animations";
+import { prefersReducedMotion, useHoverResetOnNavigate } from "@/lib/animations";
 import {
   CardArrowUpRight,
   getServiceLogo,
@@ -39,6 +39,35 @@ export default function ServiceCard({
       if (ctxRef.current) ctxRef.current.revert();
     };
   }, []);
+
+  const resetImmediate = () => {
+    const targets = [
+      bgLayerRef.current,
+      titleRef.current,
+      categoryRef.current,
+      descRef.current,
+      iconBoxRef.current,
+      arrowWrapRef.current,
+    ].filter(Boolean);
+
+    gsap.killTweensOf(targets);
+
+    if (bgLayerRef.current) {
+      gsap.set(bgLayerRef.current, { height: "0%" });
+    }
+    gsap.set(
+      [
+        titleRef.current,
+        categoryRef.current,
+        descRef.current,
+        iconBoxRef.current,
+        arrowWrapRef.current,
+      ].filter(Boolean),
+      { clearProps: "color,backgroundColor,borderColor,transform" }
+    );
+  };
+
+  useHoverResetOnNavigate(resetImmediate);
 
   const animateIn = () => {
     if (prefersReducedMotion() || !cardRef.current) return;
@@ -142,10 +171,16 @@ export default function ServiceCard({
       ref={cardRef}
       href={`${basePath}/${service.id}`}
       data-service-card
-      onClick={() => onSelect?.(service)}
+      onClick={(e) => {
+        resetImmediate();
+        e.currentTarget.blur();
+        onSelect?.(service);
+      }}
       onMouseEnter={animateIn}
       onMouseLeave={animateOut}
-      onFocus={animateIn}
+      onFocus={(e) => {
+        if (e.currentTarget.matches?.(":focus-visible")) animateIn();
+      }}
       onBlur={animateOut}
       className="group relative flex flex-col justify-between min-h-[280px] h-full rounded-2xl bg-white border border-[#E6ECF5] p-7 overflow-hidden shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4FF0]"
     >

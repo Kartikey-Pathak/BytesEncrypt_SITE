@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Certificate01Icon } from "@hugeicons/core-free-icons";
-import { prefersReducedMotion } from "@/lib/animations";
+import { prefersReducedMotion, useHoverResetOnNavigate } from "@/lib/animations";
 
 function CertificationCard({ item }) {
   const cardRef = useRef(null);
@@ -21,6 +21,14 @@ function CertificationCard({ item }) {
       if (ctxRef.current) ctxRef.current.revert();
     };
   }, []);
+
+  const resetImmediate = () => {
+    if (!bgLayerRef.current) return;
+    gsap.killTweensOf(bgLayerRef.current);
+    gsap.set(bgLayerRef.current, { height: "0%" });
+  };
+
+  useHoverResetOnNavigate(resetImmediate);
 
   const animateIn = () => {
     if (prefersReducedMotion() || !cardRef.current) return;

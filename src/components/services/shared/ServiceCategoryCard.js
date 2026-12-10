@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
-import { prefersReducedMotion } from "@/lib/animations";
+import { prefersReducedMotion, useHoverResetOnNavigate } from "@/lib/animations";
 import { CardArrowUpRight, getServiceLogo } from "./ServiceLogos";
 
 export default function ServiceCategoryCard({ item, isSelected, onSelect }) {
@@ -23,6 +23,19 @@ export default function ServiceCategoryCard({ item, isSelected, onSelect }) {
       if (ctxRef.current) ctxRef.current.revert();
     };
   }, []);
+
+  const resetImmediate = () => {
+    if (bgLayerRef.current) {
+      gsap.killTweensOf(bgLayerRef.current);
+      gsap.set(bgLayerRef.current, { height: "0%" });
+    }
+    if (arrowWrapRef.current) {
+      gsap.killTweensOf(arrowWrapRef.current);
+      gsap.set(arrowWrapRef.current, { clearProps: "transform" });
+    }
+  };
+
+  useHoverResetOnNavigate(resetImmediate);
 
   const animateIn = () => {
     if (prefersReducedMotion() || !cardRef.current) return;
@@ -71,7 +84,9 @@ export default function ServiceCategoryCard({ item, isSelected, onSelect }) {
       onClick={() => onSelect(item.id)}
       onMouseEnter={animateIn}
       onMouseLeave={animateOut}
-      onFocus={animateIn}
+      onFocus={(e) => {
+        if (e.currentTarget.matches?.(":focus-visible")) animateIn();
+      }}
       onBlur={animateOut}
       aria-pressed={isSelected}
       className={`group relative flex flex-col justify-between min-h-[280px] h-full w-full text-left rounded-2xl bg-white p-7 overflow-hidden cursor-pointer shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4FF0] ${

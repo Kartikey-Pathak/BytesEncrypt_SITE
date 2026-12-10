@@ -5,7 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { prefersReducedMotion } from "@/lib/animations";
+import { prefersReducedMotion, useHoverResetOnNavigate } from "@/lib/animations";
 
 export default function SidebarNavItem({ label, isActive, onClick, href }) {
   const btnRef = useRef(null);
@@ -22,6 +22,14 @@ export default function SidebarNavItem({ label, isActive, onClick, href }) {
       if (ctxRef.current) ctxRef.current.revert();
     };
   }, []);
+
+  const resetImmediate = () => {
+    if (!bgLayerRef.current) return;
+    gsap.killTweensOf(bgLayerRef.current);
+    gsap.set(bgLayerRef.current, { height: "0%" });
+  };
+
+  useHoverResetOnNavigate(resetImmediate);
 
   const animateIn = () => {
     if (prefersReducedMotion() || !btnRef.current) return;
@@ -81,9 +89,15 @@ export default function SidebarNavItem({ label, isActive, onClick, href }) {
       <Link
         ref={btnRef}
         href={href}
+        onClick={(e) => {
+          resetImmediate();
+          e.currentTarget.blur();
+        }}
         onMouseEnter={animateIn}
         onMouseLeave={animateOut}
-        onFocus={animateIn}
+        onFocus={(e) => {
+          if (e.currentTarget.matches?.(":focus-visible")) animateIn();
+        }}
         onBlur={animateOut}
         className={className}
       >
@@ -99,7 +113,9 @@ export default function SidebarNavItem({ label, isActive, onClick, href }) {
       onClick={onClick}
       onMouseEnter={animateIn}
       onMouseLeave={animateOut}
-      onFocus={animateIn}
+      onFocus={(e) => {
+        if (e.currentTarget.matches?.(":focus-visible")) animateIn();
+      }}
       onBlur={animateOut}
       className={className}
     >
