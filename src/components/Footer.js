@@ -6,7 +6,7 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowUp01Icon,
-  Github01Icon,
+  InstagramIcon,
   Linkedin01Icon,
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
@@ -90,7 +90,7 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-2.5">
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/bytesencrypt/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -103,7 +103,7 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://x.com"
+                href="https://x.com/Bytes_Encrypt"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
@@ -116,13 +116,17 @@ export default function Footer() {
                 />
               </a>
               <a
-                href="https://github.com"
+                href="https://www.instagram.com/bytesencryptofficial?hvrq=Y2hqc205YzhhMmk="
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub"
+                aria-label="Instagram"
                 className="h-10 w-10 rounded-lg bg-[#0E2F6B] flex items-center justify-center text-slate-200 hover:bg-[#1F6FE5] hover:text-white transition-colors"
               >
-                <HugeiconsIcon icon={Github01Icon} size={16} strokeWidth={1.6} />
+                <HugeiconsIcon
+                  icon={InstagramIcon}
+                  size={16}
+                  strokeWidth={1.6}
+                />
               </a>
             </div>
           </div>
