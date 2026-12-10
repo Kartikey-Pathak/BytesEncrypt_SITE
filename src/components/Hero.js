@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Activity02Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 const STACK_MARKS = [
   "PENETRATION TESTING",
@@ -23,10 +23,6 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const textRef = useRef(null);
   const terminalRef = useRef(null);
-
-  const divisionsCardRef = useRef(null);
-  const pillarsCardRef = useRef(null);
-  const arrowRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -61,37 +57,6 @@ export default function Hero() {
           "-=0.5"
         );
 
-      // Existing floating animations
-      if (divisionsCardRef.current) {
-        gsap.to(divisionsCardRef.current, {
-          y: -8,
-          duration: 2.8,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      }
-
-      if (pillarsCardRef.current) {
-        gsap.to(pillarsCardRef.current, {
-          y: 8,
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      }
-
-      if (arrowRef.current) {
-        gsap.to(arrowRef.current, {
-          y: -6,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      }
-
       gsap.to(".hero-float-dot", {
         y: -7,
         duration: 2.6,
@@ -111,13 +76,32 @@ export default function Hero() {
   const handleHeroEmailSubmit = (e) => {
     e.preventDefault();
 
-    const query = heroEmail.trim()
-      ? `/?email=${encodeURIComponent(
-        heroEmail.trim()
-      )}#contact`
+    const trimmedEmail = heroEmail.trim();
+    const query = trimmedEmail
+      ? `/?email=${encodeURIComponent(trimmedEmail)}#contact`
       : "/#contact";
 
-    router.push(query);
+    if (trimmedEmail) {
+      window.dispatchEvent(
+        new CustomEvent("bytesencrypt:prefill-email", {
+          detail: trimmedEmail,
+        })
+      );
+    }
+
+    router.push(query, { scroll: false });
+
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      requestAnimationFrame(() => {
+        if (window.__lenis) {
+          window.__lenis.start();
+          window.__lenis.scrollTo(contactEl, { offset: -80 });
+        } else {
+          contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
   };
 
   return (
@@ -145,7 +129,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 bottom-24 sm:bottom-28 lg:left-auto lg:right-0 lg:w-[68%] z-0 overflow-hidden"
       >
         <img
-          src="/hero-growth.jpg"
+          src="/Gemini_Generated_Image_x52xgx52xgx52xgx.png"
           alt=""
           onError={(e) => {
             e.currentTarget.onerror = null;
@@ -242,94 +226,10 @@ export default function Hero() {
             </form>
           </div>
 
-          {/* Right Visual Section */}
+          {/* Right Visual Space */}
 
           <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[480px] min-h-[340px] sm:min-h-[420px] py-6">
-              {/* Top Right Floating Card */}
-
-              <div
-                ref={divisionsCardRef}
-                className="absolute top-14 -right-1 sm:-right-4 rounded-xl bg-white px-4 py-3 shadow-[0_18px_40px_-10px_rgba(8,28,68,0.18)] border border-slate-100 z-20 will-change-transform"
-              >
-                <p className="text-[11px] font-semibold text-[#081C44] text-center mb-2">
-                  Our Expertise
-                </p>
-
-                <div className="flex items-center gap-1.5">
-                  <span className="h-7 w-7 rounded-full bg-[#081C44] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
-                    CS
-                  </span>
-
-                  <span className="h-7 w-7 -ml-2 rounded-full bg-sky-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
-                    SD
-                  </span>
-
-                  <span className="h-7 w-7 -ml-2 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
-                    TR
-                  </span>
-
-                  <span className="h-7 px-2.5 -ml-1 rounded-full bg-[#0B4FF0] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">
-                    03
-                  </span>
-                </div>
-              </div>
-
-              {/* Decorative Arrow */}
-
-              <svg
-                ref={arrowRef}
-                aria-hidden="true"
-                viewBox="0 0 80 56"
-                className="hidden sm:block absolute left-2 top-32 w-16 h-12 text-cyan-400 z-20 will-change-transform"
-                fill="none"
-              >
-                <path
-                  d="M4 6 C14 2, 16 14, 10 22 C4 30, 18 34, 24 24 C30 14, 22 46, 54 44"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-
-                <path
-                  d="M47 38 L56 44 L48 50"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              {/* Bottom Left Floating Card */}
-
-              <div
-                ref={pillarsCardRef}
-                className="absolute bottom-10 left-0 sm:left-2 rounded-xl bg-white px-4 py-3 shadow-[0_18px_40px_-10px_rgba(8,28,68,0.18)] border border-slate-100 flex items-center gap-3 z-20 will-change-transform"
-              >
-                <span className="h-10 w-10 rounded-lg bg-purple-100 text-purple-700 font-display text-sm font-bold flex items-center justify-center shrink-0">
-                  03
-                </span>
-
-                <div>
-                  <p className="text-xs font-bold text-[#081C44]">
-                    Security-First Approach
-                  </p>
-
-                  <div className="mt-1.5 flex items-center gap-1.5">
-                    <span className="h-1.5 w-16 rounded-full bg-slate-200 overflow-hidden block">
-                      <span className="block h-full w-4/5 rounded-full bg-purple-500" />
-                    </span>
-
-                    <HugeiconsIcon
-                      icon={Activity02Icon}
-                      size={13}
-                      strokeWidth={2}
-                      className="text-[#0B4FF0]"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div className="relative w-full max-w-[480px] min-h-[340px] sm:min-h-[420px] py-6" />
           </div>
         </div>
 

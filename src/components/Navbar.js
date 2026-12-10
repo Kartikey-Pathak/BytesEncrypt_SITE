@@ -115,6 +115,28 @@ export default function Navbar() {
     pathname?.startsWith("/software-development") ||
     pathname?.startsWith("/training");
 
+  const handleHashNavigation = (e, href) => {
+    setServicesOpen(false);
+    setMobileOpen(false);
+
+    if (pathname === "/" && href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        window.history.replaceState(null, "", href);
+        requestAnimationFrame(() => {
+          if (window.__lenis) {
+            window.__lenis.start();
+            window.__lenis.scrollTo(targetEl, { offset: -80 });
+          } else {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+    }
+  };
+
   return (
     <>
       <header className="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-100">
@@ -235,6 +257,7 @@ export default function Navbar() {
 
             <Link
               href="/#contact"
+              onClick={(e) => handleHashNavigation(e, "/#contact")}
               className="transition-colors text-[1rem] hover:text-[#0B4FF0]"
             >
               Contact
@@ -245,6 +268,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <Link
               href="/#contact"
+              onClick={(e) => handleHashNavigation(e, "/#contact")}
               className="hidden sm:flex items-center gap-3 group"
             >
               <span className="h-10 w-10 rounded-full bg-[#0B4FF0] text-white flex items-center justify-center shadow-[0_10px_24px_-8px_rgba(11,79,240,0.65)] group-hover:bg-[#083EC2] transition-colors shrink-0">
@@ -355,7 +379,7 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleHashNavigation(e, link.href)}
                     className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#081C44] hover:bg-[#F8FAFF] hover:text-[#0B4FF0] transition-colors"
                   >
                     {link.label}
@@ -367,7 +391,7 @@ export default function Navbar() {
 
           <Link
             href="/#contact"
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => handleHashNavigation(e, "/#contact")}
             className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold bg-[#0B4FF0] text-white hover:bg-[#083EC2] transition-colors shadow-lg"
           >
             <span>Get a Quote</span>
