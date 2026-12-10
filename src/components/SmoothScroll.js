@@ -76,6 +76,17 @@ export default function SmoothScroll({ children }) {
       lenis.start();
       lenis.resize();
       ScrollTrigger.refresh();
+
+      const hash = window.location.hash;
+      if (hash && hash.length > 1) {
+        const targetId = hash.slice(1).split("?")[0];
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          requestAnimationFrame(() => {
+            lenis.scrollTo(targetEl, { offset: -80 });
+          });
+        }
+      }
     });
 
     return () => cancelAnimationFrame(rafId);

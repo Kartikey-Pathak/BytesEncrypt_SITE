@@ -134,7 +134,7 @@ export default function ApproachSection() {
         className="pointer-events-none absolute inset-0 z-0"
       >
         <img
-          src="/why-choose-office.jpg"
+          src="/why choose us.png"
           alt=""
           onError={(e) => {
             e.currentTarget.onerror = null;

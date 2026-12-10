@@ -19,6 +19,7 @@ export default function ContactSection({ preselectedService }) {
   const [message, setMessage] = useState("");
   const [agreed, setAgreed] = useState(true);
   const [submitted, setSubmitted] = useState(false);
+  const [submitChannel, setSubmitChannel] = useState("mail");
 
   useEffect(() => {
     if (preselectedService) {
@@ -26,33 +27,71 @@ export default function ContactSection({ preselectedService }) {
       setSubmitted(false);
     }
 
-    const hashQueryIndex = window.location.hash.indexOf("?");
-    const hashSearch =
-      hashQueryIndex !== -1 ? window.location.hash.slice(hashQueryIndex + 1) : "";
-    const params = new URLSearchParams(window.location.search || hashSearch);
+    const syncFromLocation = () => {
+      const hashQueryIndex = window.location.hash.indexOf("?");
+      const hashSearch =
+        hashQueryIndex !== -1 ? window.location.hash.slice(hashQueryIndex + 1) : "";
+      const params = new URLSearchParams(window.location.search || hashSearch);
 
-    const paramService = params.get("service");
-    if (paramService && SERVICES.some((item) => item.title === paramService)) {
-      setService(paramService);
-    }
+      const paramService = params.get("service");
+      if (paramService && SERVICES.some((item) => item.title === paramService)) {
+        setService(paramService);
+      }
 
-    const paramEmail = params.get("email");
-    if (paramEmail) {
-      setEmail(paramEmail);
-    }
+      const paramEmail = params.get("email");
+      if (paramEmail) {
+        setEmail(paramEmail);
+        setSubmitted(false);
+      }
+    };
+
+    const handlePrefillEmail = (e) => {
+      if (typeof e.detail === "string" && e.detail.trim()) {
+        setEmail(e.detail.trim());
+        setSubmitted(false);
+      }
+    };
+
+    syncFromLocation();
+    window.addEventListener("bytesencrypt:prefill-email", handlePrefillEmail);
+    window.addEventListener("popstate", syncFromLocation);
+    window.addEventListener("hashchange", syncFromLocation);
+
+    return () => {
+      window.removeEventListener("bytesencrypt:prefill-email", handlePrefillEmail);
+      window.removeEventListener("popstate", syncFromLocation);
+      window.removeEventListener("hashchange", syncFromLocation);
+    };
   }, [preselectedService]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   const mailtoSubject = encodeURIComponent(
     `BytesEncrypt Quote Inquiry — ${service}`
   );
-  const mailtoBody = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nCompany / Institution: ${company || "N/A"}\nService: ${service}\n\nScope / Notes:\n${message}`
-  );
+  const inquirySummary = `Name: ${name}\nEmail: ${email}\nCompany / Institution: ${company || "N/A"}\nService: ${service}\n\nScope / Notes:\n${message}`;
+  const mailtoBody = encodeURIComponent(inquirySummary);
+  const mailtoUrl = `mailto:contact@bytesencrypt.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+  const whatsappUrl = `https://wa.me/919113962011?text=${encodeURIComponent(
+    `BytesEncrypt Quote Inquiry — ${service}\n\n${inquirySummary}`
+  )}`;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitChannel("mail");
+    setSubmitted(true);
+    window.location.href = mailtoUrl;
+  };
+
+  const handleChannelClick = (channel, e) => {
+    const form = e.currentTarget.form;
+    if (form && !form.reportValidity()) return;
+    setSubmitChannel(channel);
+    setSubmitted(true);
+    if (channel === "whatsapp") {
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = mailtoUrl;
+    }
+  };
 
   return (
     <div className="relative bg-white">
@@ -164,15 +203,33 @@ export default function ContactSection({ preselectedService }) {
                   <p className="text-sm text-slate-200 max-w-md mx-auto">
                     Your inquiry for{" "}
                     <span className="font-semibold text-white">{service}</span>{" "}
-                    is prepared. Open your email client below or modify your
-                    details.
+                    is ready via{" "}
+                    <span className="font-semibold text-white">
+                      {submitChannel === "whatsapp"
+                        ? "WhatsApp (+91 91139 62011)"
+                        : "Email (contact@bytesencrypt.com)"}
+                    </span>
+                    . Open a draft below or modify your details.
                   </p>
                   <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                     <a
-                      href={`mailto:contact@bytesencrypt.com?subject=${mailtoSubject}&body=${mailtoBody}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#0B4FF0] hover:bg-[#083EC2] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                      href={mailtoUrl}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#0B4FF0] hover:bg-[#083EC2] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                     >
-                      <span>Open Email Draft</span>
+                      <HugeiconsIcon
+                        icon={AiMail01Icon}
+                        size={15}
+                        strokeWidth={2}
+                      />
+                      <span>Send Mail</span>
+                    </a>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#128C7E] hover:bg-[#0F766E] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      <span>Send WhatsApp</span>
                       <HugeiconsIcon
                         icon={ArrowRight01Icon}
                         size={15}
@@ -182,7 +239,7 @@ export default function ContactSection({ preselectedService }) {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-white/30 text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-white/10 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-white/30 text-white text-xs font-bold uppercase tracking-[0.14em] hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <span>Edit Inquiry</span>
                     </button>
@@ -303,12 +360,39 @@ export default function ContactSection({ preselectedService }) {
                     <span>I agree to share this inquiry with BytesEncrypt</span>
                   </label>
 
-                  <button
-                    type="submit"
-                    className="w-full rounded-md bg-gradient-to-r from-[#1160FF] to-[#0B4FF0] hover:from-[#0B4FF0] hover:to-[#083EC2] py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white transition-all shadow-lg cursor-pointer"
-                  >
-                    Send
-                  </button>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => handleChannelClick("mail", e)}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#1160FF] to-[#0B4FF0] hover:from-[#0B4FF0] hover:to-[#083EC2] py-3.5 px-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all shadow-lg cursor-pointer"
+                    >
+                      <HugeiconsIcon
+                        icon={AiMail01Icon}
+                        size={16}
+                        strokeWidth={2}
+                      />
+                      <span>Send Mail</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => handleChannelClick("whatsapp", e)}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#128C7E] hover:bg-[#0F766E] py-3.5 px-4 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all shadow-lg cursor-pointer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.89 9.9Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <span>Send WhatsApp</span>
+                    </button>
+                  </div>
                 </form>
               )}
             </div>
