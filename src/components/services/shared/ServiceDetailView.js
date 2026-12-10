@@ -14,6 +14,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
+import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
 
 export default function ServiceDetailView({
   detail,
@@ -481,6 +482,8 @@ export default function ServiceDetailView({
             </div>
           </section>
         )}
+
+        <OfferingsQuoteBand />
 
         {/* Consistent End Sections: Contact -> Footer */}
         <ContactSection preselectedService={detail.title} />

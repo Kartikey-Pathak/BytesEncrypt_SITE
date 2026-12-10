@@ -12,6 +12,7 @@ import {
 import ServiceCard from "@/components/services/cyber-security/ServiceCard";
 import ServiceCategoryCard from "./ServiceCategoryCard";
 import SidebarNavItem from "./SidebarNavItem";
+import OfferingsQuoteBand from "./OfferingsQuoteBand";
 
 export default function ServicePillarView({
   services,
@@ -385,6 +386,8 @@ export default function ServicePillarView({
           </div>
         </div>
       </section>
+
+      <OfferingsQuoteBand />
     </>
   );
 }

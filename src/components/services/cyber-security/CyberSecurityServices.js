@@ -17,6 +17,7 @@ import CategoryCard from "./CategoryCard";
 import ServiceCard from "./ServiceCard";
 import ServiceFilters from "./ServiceFilters";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
+import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
 
 const CATEGORIES = [
   {
@@ -476,6 +477,8 @@ export default function CyberSecurityServices() {
           </div>
         </div>
       </section>
+
+      <OfferingsQuoteBand />
     </>
   );
 }
