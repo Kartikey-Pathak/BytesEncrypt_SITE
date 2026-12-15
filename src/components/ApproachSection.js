@@ -140,21 +140,21 @@ export default function ApproachSection() {
             e.currentTarget.onerror = null;
             e.currentTarget.src = "/approach-cyber.svg";
           }}
-          className="h-full w-full object-cover object-left lg:object-center select-none"
+          className="h-full w-full object-cover object-left lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
         />
       </div>
 
       {/* Smooth mobile + left-to-right desktop white fade behind text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/75 via-white/92 to-white lg:hidden"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/60 via-white/82 to-white/95 lg:hidden"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] hidden lg:block"
         style={{
           background:
-            "linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,1) 60%)",
+            "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 32%, rgba(255,255,255,0.85) 48%, rgba(255,255,255,0.98) 58%)",
         }}
       />
 

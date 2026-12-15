@@ -77,6 +77,31 @@ export default function SmoothScroll({ children }) {
       lenis.resize();
       ScrollTrigger.refresh();
 
+      try {
+        const rawReturn = sessionStorage.getItem("bytesencrypt:legal-return");
+        const shouldRestore =
+          sessionStorage.getItem("bytesencrypt:restore-scroll") === "1";
+        const currentFull = window.location.pathname + window.location.search;
+
+        if (rawReturn && pathname !== "/terms" && pathname !== "/privacy") {
+          const parsed = JSON.parse(rawReturn);
+          if (parsed?.path === currentFull && typeof parsed.scrollY === "number") {
+            sessionStorage.removeItem("bytesencrypt:legal-return");
+            sessionStorage.removeItem("bytesencrypt:restore-scroll");
+            requestAnimationFrame(() => {
+              lenis.scrollTo(parsed.scrollY, { immediate: true });
+              window.scrollTo(0, parsed.scrollY);
+            });
+            return;
+          }
+        }
+        if (shouldRestore && pathname !== "/terms" && pathname !== "/privacy") {
+          sessionStorage.removeItem("bytesencrypt:restore-scroll");
+        }
+      } catch {
+        // Ignore storage parse errors
+      }
+
       const hash = window.location.hash;
       if (hash && hash.length > 1) {
         const targetId = hash.slice(1).split("?")[0];

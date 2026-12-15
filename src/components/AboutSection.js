@@ -92,21 +92,21 @@ export default function AboutSection() {
             e.currentTarget.onerror = null;
             e.currentTarget.src = "/approach-cyber.svg";
           }}
-          className="h-full w-full object-cover object-right lg:object-center select-none"
+          className="h-full w-full object-cover object-right lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
         />
       </div>
 
       {/* Smooth mobile + right-to-left desktop white fade behind static text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white via-white/92 to-white/75 lg:hidden"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/90 via-white/80 to-white/55 lg:hidden"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1] hidden lg:block"
         style={{
           background:
-            "linear-gradient(270deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.28) 30%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,1) 60%)",
+            "linear-gradient(270deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 32%, rgba(255,255,255,0.85) 48%, rgba(255,255,255,0.98) 58%)",
         }}
       />
 

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
@@ -33,7 +34,9 @@ export default function RootLayout({ children }) {
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#081C44] font-sans selection:bg-[#0B4FF0] selection:text-white">
-        <SmoothScroll />
+        <Suspense fallback={null}>
+          <SmoothScroll />
+        </Suspense>
         {children}
       </body>
     </html>

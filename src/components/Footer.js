@@ -23,6 +23,20 @@ export default function Footer() {
     setNewsletterEmail("");
   };
 
+  const saveReturnScroll = () => {
+    try {
+      sessionStorage.setItem(
+        "bytesencrypt:legal-return",
+        JSON.stringify({
+          path: window.location.pathname + window.location.search,
+          scrollY: window.scrollY,
+        })
+      );
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  };
+
   const scrollToTop = () => {
     if (window.__lenis) {
       window.__lenis.scrollTo(0);
@@ -257,16 +271,18 @@ export default function Footer() {
           <p>&copy; 2026 Bytes Encrypt. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
-              href="/#contact"
+              href="/terms"
+              onClick={saveReturnScroll}
               className="hover:text-white transition-colors"
             >
-              Terms
+              Terms &amp; Conditions
             </Link>
             <Link
-              href="/#contact"
+              href="/privacy"
+              onClick={saveReturnScroll}
               className="hover:text-white transition-colors"
             >
-              Privacy
+              Privacy Policy
             </Link>
             <button
               type="button"
