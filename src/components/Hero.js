@@ -135,12 +135,12 @@ export default function Hero() {
             e.currentTarget.onerror = null;
             e.currentTarget.src = "/approach-cyber.svg";
           }}
-          className="h-full w-full object-cover object-center select-none"
+          className="h-full w-full object-cover object-center brightness-110 contrast-[1.04] saturate-105 select-none"
         />
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-white via-white/90 to-white/45 lg:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/60 to-white/20 lg:hidden"
         />
 
         <div
@@ -148,13 +148,13 @@ export default function Hero() {
           className="hidden lg:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.92) 22%, rgba(255,255,255,0.45) 45%, rgba(255,255,255,0) 68%)",
+              "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.72) 16%, rgba(255,255,255,0.2) 34%, rgba(255,255,255,0) 52%)",
           }}
         />
 
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"
+          className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent"
         />
       </div>
 
