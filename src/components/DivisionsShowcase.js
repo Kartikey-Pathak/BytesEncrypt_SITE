@@ -1,20 +1,226 @@
 
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useId, useRef, useEffect } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight01Icon,
-  Book02Icon,
-  Shield01Icon,
-  SourceCodeIcon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useHoverResetOnNavigate } from "@/lib/animations";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function CyberSecurityGraphicIcon({ className = "h-12 w-12" }) {
+  const clipId = useId();
+
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <clipPath id={clipId}>
+          <path d="M23 5L9 10.8V22.4C9 31.5 15 38.8 23 42V5Z" />
+        </clipPath>
+      </defs>
+
+      {/* Left-half tint & diagonal hatch shading */}
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d="M23 5L9 10.8V22.4C9 31.5 15 38.8 23 42V5Z"
+          fill="currentColor"
+          fillOpacity="0.1"
+        />
+        <path
+          d="M7 13L25 -5M7 18L25 0M7 23L25 5M7 28L25 10M7 33L25 15M7 38L25 20M7 43L25 25M11 45L25 31"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </g>
+
+      {/* Shield outline & center spine */}
+      <path
+        d="M23 5L37 10.8V22.4C37 31.5 31 38.8 23 42C15 38.8 9 31.5 9 22.4V10.8L23 5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M23 5V42" stroke="currentColor" strokeWidth="1.75" />
+
+      {/* Solid accent verification badge */}
+      <circle
+        cx="34.5"
+        cy="34.5"
+        r="8.5"
+        fill="currentColor"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M31 34.7L33.4 37.1L38.2 32.1"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function SoftwareDevGraphicIcon({ className = "h-12 w-12" }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      {/* Header soft tint */}
+      <path
+        d="M5 11.5C5 9.6 6.6 8 8.5 8H34.5C36.4 8 38 9.6 38 11.5V15H5V11.5Z"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
+
+      {/* Code window frame */}
+      <rect
+        x="5"
+        y="8"
+        width="33"
+        height="25"
+        rx="3.5"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M5 15H38" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="9.5" cy="11.5" r="1.1" fill="currentColor" />
+      <circle cx="13.2" cy="11.5" r="1.1" fill="currentColor" />
+      <circle cx="16.9" cy="11.5" r="1.1" fill="currentColor" />
+
+      {/* Code brackets </> */}
+      <path
+        d="M14.5 20.5L10.8 24L14.5 27.5M23.5 20.5L27.2 24L23.5 27.5M20.2 19.5L17.8 28.5"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Padlock shackle halo & stroke */}
+      <path
+        d="M31.5 26.5V23.2C31.5 20.4 33.7 18.2 36.5 18.2C39.3 18.2 41.5 20.4 41.5 23.2V26.5"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M31.5 26.5V23.2C31.5 20.4 33.7 18.2 36.5 18.2C39.3 18.2 41.5 20.4 41.5 23.2V26.5"
+        stroke="currentColor"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+      />
+
+      {/* Solid security padlock with cutout keyhole */}
+      <rect
+        x="28.5"
+        y="26"
+        width="16"
+        height="13"
+        rx="3"
+        fill="currentColor"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2.5"
+      />
+      <circle
+        cx="36.5"
+        cy="31.3"
+        r="1.6"
+        className="fill-white group-hover:fill-[#0B4FF0] transition-colors duration-300"
+      />
+      <path
+        d="M36.5 32.5V35.2"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function TrainingGraphicIcon({ className = "h-12 w-12" }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden="true">
+      {/* Inner lab screen soft tint */}
+      <rect
+        x="10.5"
+        y="10.5"
+        width="25"
+        height="16"
+        rx="1.5"
+        fill="currentColor"
+        fillOpacity="0.1"
+      />
+
+      {/* Dual-bezel lab laptop */}
+      <rect
+        x="7.5"
+        y="7.5"
+        width="31"
+        height="22"
+        rx="3"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <rect
+        x="10.5"
+        y="10.5"
+        width="25"
+        height="16"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M4.5 29.5H41.5L39.7 33.8C39.3 34.8 38.3 35.5 37.2 35.5H8.8C7.7 35.5 6.7 34.8 6.3 33.8L4.5 29.5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M19.5 32.5H26.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+
+      {/* Live terminal prompt >_ */}
+      <path
+        d="M14 13.5H21.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeOpacity="0.55"
+      />
+      <path
+        d="M14 16.5L17.5 19.5L14 22.5M19.5 22.5H24.5"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Solid completion badge */}
+      <circle
+        cx="37"
+        cy="31"
+        r="8"
+        fill="currentColor"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M33.6 31.2L35.9 33.5L40.5 28.7"
+        className="stroke-white group-hover:stroke-[#0B4FF0] transition-colors duration-300"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 const FEATURED_CARDS = [
   {
@@ -23,7 +229,7 @@ const FEATURED_CARDS = [
     description:
       "Uncover exploitable weaknesses through penetration testing, red teaming, AI security, cloud hardening, ISO 27001 consulting, and awareness.",
     href: "/services/cyber-security",
-    icon: Shield01Icon,
+    Icon: CyberSecurityGraphicIcon,
   },
   {
     id: "software-development",
@@ -31,7 +237,7 @@ const FEATURED_CARDS = [
     description:
       "Build secure web and mobile applications, APIs, backend systems, AI/LLM solutions, and DevSecOps pipelines with security built in.",
     href: "/software-development",
-    icon: SourceCodeIcon,
+    Icon: SoftwareDevGraphicIcon,
   },
   {
     id: "training",
@@ -39,7 +245,7 @@ const FEATURED_CARDS = [
     description:
       "Develop practical security skills through live-lab digital forensics, ethical hacking bootcamps, secure coding, and AI security workshops.",
     href: "/training",
-    icon: Book02Icon,
+    Icon: TrainingGraphicIcon,
   },
 ];
 
@@ -146,62 +352,61 @@ export default function DivisionsShowcase() {
 
         {/* 3-Card Row with bottom-to-top GSAP cobalt fill on hover */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {FEATURED_CARDS.map((card, index) => (
-            <Link
-              key={card.id}
-              href={card.href}
-              onClick={(e) => {
-                resetCard(index);
-                e.currentTarget.blur();
-              }}
-              onMouseEnter={() => handleEnter(index)}
-              onMouseLeave={() => handleLeave(index)}
-              className="group relative border border-[#0B4FF0]/60 overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"
-            >
-              <div
-                ref={(el) => {
-                  bgRefs.current[index] = el;
+          {FEATURED_CARDS.map((card, index) => {
+            const CardGraphic = card.Icon;
+            return (
+              <Link
+                key={card.id}
+                href={card.href}
+                onClick={(e) => {
+                  resetCard(index);
+                  e.currentTarget.blur();
                 }}
-                aria-hidden="true"
-                className="absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] rounded-xl z-0 pointer-events-none"
-              />
-
-              <div
-                ref={(el) => {
-                  contentRefs.current[index] = el;
-                }}
-                className="relative z-10 flex flex-col justify-between flex-1"
+                onMouseEnter={() => handleEnter(index)}
+                onMouseLeave={() => handleLeave(index)}
+                className="group relative border border-[#0B4FF0]/60 overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"
               >
-                <div>
-                  <div className="h-11 w-11 rounded-lg flex items-center justify-center mb-6 bg-[#F0F5FF] text-[#0B4FF0] group-hover:bg-white/15 group-hover:text-white transition-colors duration-300">
-                    <HugeiconsIcon
-                      icon={card.icon}
-                      size={22}
-                      strokeWidth={1.8}
-                    />
+                <div
+                  ref={(el) => {
+                    bgRefs.current[index] = el;
+                  }}
+                  aria-hidden="true"
+                  className="absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] rounded-xl z-0 pointer-events-none"
+                />
+
+                <div
+                  ref={(el) => {
+                    contentRefs.current[index] = el;
+                  }}
+                  className="relative z-10 flex flex-col justify-between flex-1"
+                >
+                  <div>
+                    <div className="mb-5 inline-flex items-center justify-start text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
+                      <CardGraphic className="h-12 w-12" />
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                      {card.title}
+                    </h3>
+
+                    <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5D687D] group-hover:text-blue-100 transition-colors duration-300">
+                      {card.description}
+                    </p>
                   </div>
 
-                  <h3 className="font-display text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
-                    {card.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5D687D] group-hover:text-blue-100 transition-colors duration-300">
-                    {card.description}
-                  </p>
+                  <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-xs font-semibold text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
+                    <span>Explore Services</span>
+                    <HugeiconsIcon
+                      icon={ArrowRight01Icon}
+                      size={14}
+                      strokeWidth={2}
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
+                  </div>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-xs font-semibold text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
-                  <span>Explore Services</span>
-                  <HugeiconsIcon
-                    icon={ArrowRight01Icon}
-                    size={14}
-                    strokeWidth={2}
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

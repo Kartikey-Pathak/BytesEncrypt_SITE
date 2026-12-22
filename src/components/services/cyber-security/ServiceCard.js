@@ -95,7 +95,6 @@ export default function ServiceCard({
       });
 
       gsap.to(iconBoxRef.current, {
-        backgroundColor: "rgba(255, 255, 255, 0.2)",
         color: "#FFFFFF",
         duration: 0.3,
         ease: "power2.out",
@@ -147,8 +146,7 @@ export default function ServiceCard({
       });
 
       gsap.to(iconBoxRef.current, {
-        backgroundColor: "#2F6BFF",
-        color: "#FFFFFF",
+        color: "#0B4FF0",
         duration: 0.3,
         ease: "power2.out",
         overwrite: "auto",
@@ -196,7 +194,7 @@ export default function ServiceCard({
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-5 -right-5 text-[#081C44]/[0.06] group-hover:text-white/[0.14] transition-colors duration-300"
       >
-        <LogoComponent className="h-28 w-28" strokeWidth={1.15} />
+        <LogoComponent className="h-28 w-28" strokeWidth={1.15} watermark />
       </div>
 
       {/* Top header + description */}
@@ -233,13 +231,13 @@ export default function ServiceCard({
         </p>
       </div>
 
-      {/* Bottom circular emblem badge */}
+      {/* Bottom graphic icon */}
       <div className="relative z-10 w-full mt-8 flex items-center justify-between">
         <span
           ref={iconBoxRef}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#2F6BFF] text-white shadow-[0_10px_24px_-6px_rgba(47,107,255,0.45)] group-hover:shadow-none transition-shadow duration-300"
+          className="inline-flex items-center justify-center text-[#0B4FF0] transition-colors duration-300"
         >
-          <LogoComponent className="h-6 w-6" strokeWidth={1.5} />
+          <LogoComponent className="h-12 w-12" />
         </span>
       </div>
     </Link>

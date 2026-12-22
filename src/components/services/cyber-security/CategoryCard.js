@@ -108,7 +108,7 @@ export default function CategoryCard({ category, isSelected, onSelect }) {
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-5 -right-5 text-[#081C44]/[0.06] group-hover:text-white/[0.14] transition-colors duration-300"
       >
-        <LogoComponent className="h-28 w-28" strokeWidth={1.15} />
+        <LogoComponent className="h-28 w-28" strokeWidth={1.15} watermark />
       </div>
 
       {/* Top header + description */}
@@ -135,10 +135,10 @@ export default function CategoryCard({ category, isSelected, onSelect }) {
         </p>
       </div>
 
-      {/* Bottom circular emblem badge */}
+      {/* Bottom graphic icon */}
       <div className="relative z-10 w-full mt-8 flex items-center justify-between">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#2F6BFF] text-white shadow-[0_10px_24px_-6px_rgba(47,107,255,0.45)] group-hover:bg-white/20 group-hover:shadow-none transition-all duration-300">
-          <LogoComponent className="h-6 w-6" strokeWidth={1.5} />
+        <span className="inline-flex items-center justify-center text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
+          <LogoComponent className="h-12 w-12" />
         </span>
       </div>
     </button>
