@@ -102,9 +102,22 @@ export default function ServiceDetailView({
                   </div>
                 </div>
 
-                {/* Highlights + Service Photo */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
-                  <div className="md:col-span-6 space-y-3">
+                {/* Featured Service Photo */}
+                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
+                  <img
+                    src={detail.heroImage}
+                    alt={`${detail.title} assessment environment`}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/about-practice.jpg";
+                    }}
+                    className="w-full h-auto object-cover object-center aspect-[16/10]"
+                  />
+                </div>
+
+                {/* Highlights + Deliverables */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-1">
+                  <div className="space-y-3">
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
                       {highlightsHeading}
                     </h3>
@@ -126,38 +139,7 @@ export default function ServiceDetailView({
                     </ul>
                   </div>
 
-                  <div className="md:col-span-6">
-                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
-                      <img
-                        src={detail.heroImage}
-                        alt={`${detail.title} assessment environment`}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = "/about-practice.jpg";
-                        }}
-                        className="w-full h-auto object-cover object-center aspect-[4/3]"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Deliverables + Service Visual Blueprint */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-center pt-2">
-                  <div className="md:col-span-6 order-2 md:order-1">
-                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12]">
-                      <img
-                        src={detail.secondaryImage}
-                        alt={`${detail.title} technical overview`}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = "/approach-cyber.svg";
-                        }}
-                        className="w-full h-auto object-contain aspect-[4/3]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-6 order-1 md:order-2 space-y-3">
+                  <div className="space-y-3">
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
                       {detail.deliverablesHeading}
                     </h3>
@@ -179,6 +161,19 @@ export default function ServiceDetailView({
                     </ul>
                   </div>
                 </div>
+
+                {/* Service Visual Blueprint */}
+                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.1)]">
+                  <img
+                    src={detail.secondaryImage}
+                    alt={`${detail.title} technical overview`}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/approach-cyber.svg";
+                    }}
+                    className="w-full h-auto object-contain aspect-[97/70]"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -187,14 +182,44 @@ export default function ServiceDetailView({
         {/* Focus Areas Grid */}
         <section className="bg-[#F5F8FD] py-16 sm:py-20 border-b border-[#E6ECF5]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
-                {detail.focusHeading}
-              </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
-                {detail.focusDescription}
-              </p>
-            </div>
+            {detail.focusImage ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="lg:col-span-6">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                    {detail.focusHeading}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                    {detail.focusDescription}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-6">
+                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
+                    <img
+                      src={detail.focusImage}
+                      alt={detail.focusImageAlt || `${detail.title} operational environment`}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/about-practice.jpg";
+                      }}
+                      className={`w-full h-auto object-cover object-center ${
+                        detail.focusImageAspect || "aspect-[16/10]"
+                      }`}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="max-w-2xl">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                  {detail.focusHeading}
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                  {detail.focusDescription}
+                </p>
+              </div>
+            )}
 
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {detail.focusAreas.map((area, index) => (
@@ -287,14 +312,84 @@ export default function ServiceDetailView({
           </section>
         )}
 
+        {/* Service Real-World Story & Visual (Cyber Security sub-routes) */}
+        {detail.serviceStorySection && (
+          <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                  {detail.serviceStorySection.heading}
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                  {detail.serviceStorySection.intro}
+                </p>
+              </div>
+
+              <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div className="lg:col-span-7">
+                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
+                    <img
+                      src={detail.serviceStorySection.image}
+                      alt={detail.serviceStorySection.imageAlt}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/about-practice.jpg";
+                      }}
+                      className={`w-full h-auto object-cover object-center ${
+                        detail.serviceStorySection.aspectClass || "aspect-[4/3]"
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <ul className="space-y-4">
+                    {detail.serviceStorySection.points.map((item) => (
+                      <li
+                        key={item.title}
+                        className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
+                      >
+                        <HugeiconsIcon
+                          icon={CircleCheckIcon}
+                          size={20}
+                          strokeWidth={1.8}
+                          className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
+                        />
+                        <div>
+                          <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-xs sm:text-sm text-[#5D687D] leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* How Are We Different */}
         {detail.differenceSection &&
           (enhancedLayout ? (
             <section className="bg-white py-16 sm:py-20 border-b border-[#E6ECF5]">
               <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="max-w-3xl">
+                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
+                    {detail.differenceSection.heading}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
+                    {detail.differenceSection.intro}
+                  </p>
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Image Left */}
-                  <div className="lg:col-span-5">
+                  <div className="lg:col-span-7">
                     <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
                       <img
                         src={detail.differenceSection.image}
@@ -304,21 +399,14 @@ export default function ServiceDetailView({
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = "/about-practice.jpg";
                         }}
-                        className="w-full h-full object-cover object-center aspect-[4/3]"
+                        className="w-full h-auto object-cover object-center aspect-[16/10]"
                       />
                     </div>
                   </div>
 
                   {/* Text & Points Right */}
-                  <div className="lg:col-span-7">
-                    <h2 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
-                      {detail.differenceSection.heading}
-                    </h2>
-                    <p className="mt-4 text-sm sm:text-base text-[#5D687D] leading-relaxed">
-                      {detail.differenceSection.intro}
-                    </p>
-
-                    <ul className="mt-6 space-y-3.5">
+                  <div className="lg:col-span-5">
+                    <ul className="space-y-4">
                       {detail.differenceSection.comparisons.map((item) => (
                         <li
                           key={item.label}

@@ -101,29 +101,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. We routinely map and test web applications, REST/GraphQL APIs, and underlying network infrastructure together so cross-layer attack paths are caught."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Automated tools stop at isolated signatures, and checklist vendors hand over generic PDF dumps. We work the way a patient human attacker works—chaining real weaknesses and giving your engineers proof they can act on immediately.",
-      "image": "/cyber-security-audit.jpg",
-      "imageAlt": "Security engineers validating chained exploit paths manually",
-      "comparisons": [
-        {
-          "label": "Manual Attack Chaining vs. Surface Scans",
-          "other": "Scanners check single endpoints against known signatures and still miss forgotten staging logins or reset-link flaws.",
-          "bytesEncrypt": "Testers chain multi-step authentication, role, and business-logic gaps together just like a motivated attacker."
-        },
-        {
-          "label": "Replayable Proof vs. Raw Severity Exports",
-          "other": "Many vendors hand over inflated severity tables with minimal reproduction context.",
-          "bytesEncrypt": "Every finding includes exact replayable proof on screen, business-impact notes, and developer-ready fix steps."
-        },
-        {
-          "label": "Free Verification Retest Included",
-          "other": "Re-verifying patched fixes often triggers a fresh scoping fee or delays sign-off.",
-          "bytesEncrypt": "One free retest is built into every penetration test so you know every fix holds."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -196,7 +173,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "REST and GraphQL schema abuse, mass assignment, rate-limit gaps, webhook verification, and third-party callbacks."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "What Automated Scans Miss in Real Environments",
+      "intro": "A retail client once passed every automated scan, yet a forgotten staging login and a predictable password reset link gave us admin access in under two hours. We map your applications, APIs, and networks, attack them like a motivated stranger, and show you each step on screen.",
+      "image": "/Penetration-testing.webp",
+      "imageAlt": "Penetration testing across applications, APIs, and networks",
+      "aspectClass": "aspect-[2/1]",
+      "points": [
+        {
+          "title": "Replayable Proof for Every Finding",
+          "description": "Every issue comes with replayable proof on screen rather than a vague severity label."
+        },
+        {
+          "title": "Clear Business-Impact Notes",
+          "description": "Explains what an attacker could actually reach, take, or change across your systems."
+        },
+        {
+          "title": "Developer Fixes & Free Retest",
+          "description": "Guidance written for the engineer doing the work, plus one free verification retest once patched."
+        }
+      ]
+    },
+    "focusImage": "/cyber-security-audit.jpg",
+    "focusImageAlt": "Security analyst auditing web application and network traffic",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "red-teaming": {
     "slug": "red-teaming",
@@ -295,29 +296,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "We walk through the entire operation hour by hour with your leadership and defenders, scoring what was spotted or missed and running a joint workshop to improve detection."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Scanners cannot phish staff, move quietly across identity boundaries, or test how fast your defenders respond. And unlike vendors who vanish after dropping a report, we stay for an hour-by-hour replay and joint detection workshop.",
-      "image": "/training-forensics-lab.jpg",
-      "imageAlt": "Security analysts conducting an adversarial replay and detection workshop",
-      "comparisons": [
-        {
-          "label": "Goal-Driven Adversary Simulation vs. Noisy Scans",
-          "other": "Automated tools and scripted checks trigger loud alerts on surface ports without testing real detection resilience.",
-          "bytesEncrypt": "We target an agreed crown jewel—payroll, source code, or production data—using quiet phishing and lateral movement."
-        },
-        {
-          "label": "Hour-by-Hour Attack Story vs. Generic Findings",
-          "other": "Typical reports list isolated technical weaknesses without showing how defenders reacted.",
-          "bytesEncrypt": "Leadership gets a minute-by-minute narrative and honest scoring of what your team spotted, missed, and how fast they acted."
-        },
-        {
-          "label": "Joint Detection Workshop Included",
-          "other": "Traditional engagements stop once the PDF is emailed.",
-          "bytesEncrypt": "We sit down together with your defenders afterward to turn every blind spot into tuned alerts."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -365,7 +343,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Actionable detection engineering and response improvements from the joint workshop"
         ],
         "featureColumns": 1,
-        "image": "/training-forensics-lab.jpg",
+        "image": "/services/threat-workstation.png",
         "imageAlt": "Red Teaming review and reporting"
       }
     ],
@@ -390,7 +368,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Tracing delegated permissions, service accounts, and trust relationships that turn one foothold into domain control."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Simulating an Adversary After Your Crown Jewels",
+      "intro": "Penetration tests ask what is vulnerable; a red team asks whether someone could reach your crown jewels—such as payroll data, source code, or a production database—without you noticing. We use phishing, stolen credentials, and quiet lateral movement while your security team defends as usual.",
+      "image": "/RedTeaming.jpg",
+      "imageAlt": "Adversarial red teaming simulation targeting critical assets",
+      "aspectClass": "aspect-[3/2]",
+      "points": [
+        {
+          "title": "Single Objective & Clear Boundaries",
+          "description": "A focused crown-jewel goal with strict rules of engagement agreed with leadership upfront."
+        },
+        {
+          "title": "Minute-by-Minute Attack Story",
+          "description": "An hour-by-hour replay showing leadership and defenders how the operation unfolded."
+        },
+        {
+          "title": "Honest Scoring & Joint Workshop",
+          "description": "Scores what your team spotted, missed, and response speed—turning the drill into better detection."
+        }
+      ]
+    },
+    "focusImage": "/services/threat-workstation.png",
+    "focusImageAlt": "Adversary operations workstation monitoring live network attack paths",
+    "focusImageAspect": "aspect-[16/9]"
   },
   "vulnerability-scanning": {
     "slug": "vulnerability-scanning",
@@ -489,29 +491,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "No—scanning catches newly exposed software, ports, and known CVEs between releases, while manual penetration testing uncovers deeper chained logic and authentication flaws."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Self-service scanners dump hundreds of unverified alerts onto your engineering backlog. We pair scheduled scanning with manual validation so your team only fixes what actually matters.",
-      "image": "/devsecops-pipeline.jpg",
-      "imageAlt": "Security engineer reviewing prioritized infrastructure scan trends",
-      "comparisons": [
-        {
-          "label": "Curated Fix List vs. 400-Page PDF Exports",
-          "other": "Raw scanners flood teams with duplicate CVEs and low-impact noise that slows sprints.",
-          "bytesEncrypt": "You get a short, ordered fix list ranked by real urgency and plain-language patch priorities."
-        },
-        {
-          "label": "Manual False-Positive Validation",
-          "other": "Automated dashboards force developers to waste hours investigating dead-end alerts.",
-          "bytesEncrypt": "Our engineers manually verify flagged exposures before they ever reach your queue."
-        },
-        {
-          "label": "Clear Trend Visibility Over Time",
-          "other": "Point-in-time exports leave leadership guessing whether posture is improving.",
-          "bytesEncrypt": "Every cycle shows a clean trend view: are you getting safer, or just busier?"
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -584,7 +563,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Security engineers validate flagged items before reporting so developers never waste sprints on dead ends."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Closing Exposures Between Annual Audits",
+      "intro": "A server that was safe in January can be exposed by March. We run scheduled scans across your servers, websites, and cloud assets, then do what scanners cannot: remove the noise and rank what is truly urgent into a short, ordered fix list instead of a 400-page export.",
+      "image": "/vulnerability.png",
+      "imageAlt": "Vulnerability scanning and manual prioritization across assets",
+      "aspectClass": "aspect-[16/9]",
+      "points": [
+        {
+          "title": "Rhythm Matched to Your Change Rate",
+          "description": "Weekly, monthly, or quarterly scanning schedules tailored to how quickly your team ships."
+        },
+        {
+          "title": "Manual False-Alarm Filtering",
+          "description": "Human validation ensures your engineers never waste sprints chasing false positives."
+        },
+        {
+          "title": "Plain-Language Priorities & Trend View",
+          "description": "Clear patch priorities alongside a simple trend view showing whether risk is dropping."
+        }
+      ]
+    },
+    "focusImage": "/devsecops-pipeline.jpg",
+    "focusImageAlt": "Automated vulnerability scanning workflow integrated with infrastructure pipelines",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "ai-penetration-testing": {
     "slug": "ai-penetration-testing",
@@ -683,29 +686,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "All findings are mapped to the OWASP Top 10 for LLM Applications with practical engineering fixes and a verification retest."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Traditional web scanners cannot reason about natural-language prompts, RAG document permissions, or autonomous tool calls—and basic AI red-team scripts ignore your backend data isolation.",
-      "image": "/training-ai-lab.jpg",
-      "imageAlt": "Researcher testing LLM guardrails and RAG vector store permissions",
-      "comparisons": [
-        {
-          "label": "Adversarial Conversation + Backend RAG Inspection",
-          "other": "Web scanners see a single chat API endpoint and miss prompt hijacking or cross-tenant document leaks.",
-          "bytesEncrypt": "We probe both conversational jailbreaks and the hidden layers: vector stores, retrieval filters, and agent permissions."
-        },
-        {
-          "label": "Cross-User Data Isolation Proof",
-          "other": "Generic model benchmarks only test public safety refusals, not your tenant boundaries.",
-          "bytesEncrypt": "We verify that one customer can never coax your assistant into revealing another customer's records or calling restricted tools."
-        },
-        {
-          "label": "Mapped to OWASP Top 10 for LLM Applications",
-          "other": "Ad-hoc prompt testing leaves compliance and engineering teams without structured remediation.",
-          "bytesEncrypt": "Every finding maps cleanly to OWASP LLM risks with concrete server-side guardrail fixes."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -778,7 +758,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Inspecting embedding access controls, document ingestion boundaries, and metadata filtering logic."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Testing AI Assistants & Hidden Retrieval Layers",
+      "intro": "An AI assistant that can read documents, query databases, or call tools is a new kind of door into your business. We try to talk it into leaking another customer's data, ignoring its instructions, or calling restricted tools while inspecting your document store, retrieval filters, and agent permissions.",
+      "image": "/ai-penetration-testing.jpg",
+      "imageAlt": "AI penetration testing for assistants, RAG pipelines, and permissions",
+      "aspectClass": "aspect-[16/9]",
+      "points": [
+        {
+          "title": "Prompt Injection & Instruction Hijacking",
+          "description": "Adversarial attempts targeting jailbreaks, instruction overrides, and unauthorized tool actions."
+        },
+        {
+          "title": "Cross-Tenant Data Isolation",
+          "description": "Verification across RAG pipelines and vector stores so one user can never see another user's data."
+        },
+        {
+          "title": "Mapped to OWASP LLM Top 10",
+          "description": "Findings organized against the OWASP Top 10 for LLM Applications with practical guardrail fixes."
+        }
+      ]
+    },
+    "focusImage": "/training-ai-lab.jpg",
+    "focusImageAlt": "Engineers testing large language model prompts and RAG safety boundaries",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "secure-code-review": {
     "slug": "secure-code-review",
@@ -877,29 +881,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Every finding includes exact file/line locations, line-level fix examples ready for a pull request, and an optional walkthrough call with your developers."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Static code scanners check syntax rules in isolation; human reviewers follow how untrusted data flows through your authentication, authorization, and business logic.",
-      "image": "/dev-api-security.jpg",
-      "imageAlt": "Senior engineer inspecting source code access controls and PR fixes",
-      "comparisons": [
-        {
-          "label": "Human Logic Analysis vs. SAST Pattern Noise",
-          "other": "Automated SAST tools flood pull requests with style warnings while missing subtle authorization bypasses.",
-          "bytesEncrypt": "We use static tools only as a head start—human judgment traces trust boundaries to uncover real business-logic flaws."
-        },
-        {
-          "label": "Pull-Request Ready Line Fixes",
-          "other": "Many audit firms describe problems abstractly without touching your codebase context.",
-          "bytesEncrypt": "Your engineers receive line-level fixes they can paste into a pull request, plus an optional live walkthrough call."
-        },
-        {
-          "label": "Language & Framework Agnostic",
-          "other": "Tool-locked vendors struggle outside one or two supported ecosystems.",
-          "bytesEncrypt": "Our reviewers work seamlessly across any mainstream backend, web, or mobile framework."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -972,7 +953,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Hashing algorithms, key storage, random number generation, hardcoded credentials, and encryption modes."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Reading Source Code Through an Attacker's Eyes",
+      "intro": "Most serious bugs are visible long before launch when someone reads with an attacker's eyes. We trace how data enters your application, where it is trusted when it should not be, and how secrets and permissions are handled—using static tools as a head start and human judgment to catch logic flaws.",
+      "image": "/secure-code-review.jpg",
+      "imageAlt": "Manual secure code review across authentication and business logic",
+      "aspectClass": "aspect-[4/3]",
+      "points": [
+        {
+          "title": "Authentication, Access & Logic Focus",
+          "description": "Deep manual review of authentication, access control, input handling, and cryptography."
+        },
+        {
+          "title": "Pull-Request Ready Line Fixes",
+          "description": "Line-level fixes your developers can paste directly into a pull request."
+        },
+        {
+          "title": "Any Mainstream Language or Stack",
+          "description": "Works across modern frameworks with an optional walkthrough call for your engineering team."
+        }
+      ]
+    },
+    "focusImage": "/dev-api-security.jpg",
+    "focusImageAlt": "Software security engineer inspecting authentication and API access control code",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "cloud-security": {
     "slug": "cloud-security",
@@ -1071,29 +1076,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Instead of an unranked list of minor best practices, we order your hardening plan by how quickly each fix closes real attacker paths to your data."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Automated CSPM tools generate thousands of low-context compliance alerts. We inspect your AWS, Azure, or Google Cloud setup from the attacker's side to trace real shortcuts to sensitive data.",
-      "image": "/dev-cloud-hardening.jpg",
-      "imageAlt": "Cloud architect inspecting multi-cloud IAM paths and hardening baselines",
-      "comparisons": [
-        {
-          "label": "Attacker-Side Path Analysis vs. CSPM Alert Fatigue",
-          "other": "Cloud posture tools flag every minor setting equally without showing what actually chains to a breach.",
-          "bytesEncrypt": "We connect IAM roles, public storage, secrets, and network rules to expose the exact shortcuts to your data."
-        },
-        {
-          "label": "Real Detection & Alerting Verification",
-          "other": "Checklist reviews confirm logging is enabled without checking if anyone would notice an intrusion.",
-          "bytesEncrypt": "We verify your logging and alerting coverage so suspicious access actually reaches your team."
-        },
-        {
-          "label": "Quick-Win Hardening Roadmap",
-          "other": "Unordered recommendations stall DevOps teams under competing priorities.",
-          "bytesEncrypt": "You receive a prioritized roadmap putting fast, high-risk reductions first."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -1141,7 +1123,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Prioritized cloud hardening roadmap organized with quick wins first"
         ],
         "featureColumns": 1,
-        "image": "/cyber-security-cloud.jpg",
+        "image": "/services/cloud-server-room.jpg",
         "imageAlt": "Cloud Security review and reporting"
       }
     ],
@@ -1166,7 +1148,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Long-lived access keys, environment variable leaks, KMS key policies, and CI/CD deployment credentials."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Where One Cloud Setting Decides Everything",
+      "intro": "A storage bucket set to public, an access key left in a repository, or a role that can do far more than it should—cloud incidents are rarely clever, they are small and avoidable. We review AWS, Azure, and Google Cloud from the attacker's side to find shortcuts to your data.",
+      "image": "/cloud-security.avif",
+      "imageAlt": "Cloud security review across AWS, Azure, and Google Cloud",
+      "aspectClass": "aspect-[4/3]",
+      "points": [
+        {
+          "title": "Least-Privilege Identity Review",
+          "description": "Inspecting IAM roles, access keys, and permissions to eliminate excessive privileges."
+        },
+        {
+          "title": "Exposure, Storage & Secrets Checks",
+          "description": "Reviewing network rules, storage buckets, databases, and secrets across your cloud estate."
+        },
+        {
+          "title": "Logging Coverage & Quick-Win Plan",
+          "description": "Checking alerting so intrusions get noticed, with a hardening roadmap ordered by risk reduction."
+        }
+      ]
+    },
+    "focusImage": "/services/cloud-server-room.jpg",
+    "focusImageAlt": "Cloud infrastructure server aisle supporting hardened AWS, Azure, and GCP workloads",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "isms-iso-27001": {
     "slug": "isms-iso-27001",
@@ -1265,29 +1271,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "We start with a clear gap assessment and honest readiness score so leadership has realistic timelines and control priorities from day one."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Automated compliance platforms and template-heavy consultants hand you hundreds of pages of generic paperwork that break down the day after audit day. We build a lean ISMS shaped around how your team actually works.",
-      "image": "/why-choose-office.jpg",
-      "imageAlt": "Security consultants aligning ISO 27001 scope and operational controls",
-      "comparisons": [
-        {
-          "label": "Lean Real-World Policies vs. Template Bloat",
-          "other": "Many vendors hand over dense copy-paste policy binders nobody on your team reads.",
-          "bytesEncrypt": "We write only the practical policies and evidence workflows your team will genuinely follow on a normal Tuesday."
-        },
-        {
-          "label": "Honest Readiness Score & Smart Scoping",
-          "other": "Automated checklists often push teams into an oversized scope that inflates cost and timeline.",
-          "bytesEncrypt": "We define a focused scope and give leadership an honest gap assessment before you schedule an external auditor."
-        },
-        {
-          "label": "End-to-End Through Audit Day",
-          "other": "Some advisors stop after delivering documents, leaving your team alone during auditor interviews.",
-          "bytesEncrypt": "We stay with you through risk treatment, internal audit, and live audit-day support."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -1360,7 +1343,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Clear, plain-English policies and procedures built around your real tools instead of copy-paste bureaucracy."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "ISO 27001 Readiness Without the Paperwork Maze",
+      "intro": "Customers increasingly ask one question before signing: are you ISO 27001 certified? We guide you there in plain steps—defining what is in scope, assessing risks, writing only the policies you will actually follow, and preparing your team so the system works on a normal Tuesday, not just audit day.",
+      "image": "/ISO.jpg",
+      "imageAlt": "ISO 27001 ISMS readiness, scope definition, and compliance audit",
+      "aspectClass": "aspect-[16/9]",
+      "points": [
+        {
+          "title": "Gap Assessment & Readiness Score",
+          "description": "Honest readiness baseline alongside practical scope definition and a living risk treatment plan."
+        },
+        {
+          "title": "Lean Policies & Evidence Templates",
+          "description": "Clear policies and procedures tailored around how your team actually operates."
+        },
+        {
+          "title": "Internal Audit & Audit-Day Support",
+          "description": "Hands-on support through internal audit checks and certification audit day."
+        }
+      ]
+    },
+    "focusImage": "/why-choose-office.jpg",
+    "focusImageAlt": "Governance and compliance team aligning ISMS controls for ISO 27001 audit readiness",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "virtual-ciso": {
     "slug": "virtual-ciso",
@@ -1370,7 +1377,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Virtual CISO (vCISO) | Security Consulting | Bytes Encrypt",
     "metaDescription": "Monthly executive security leadership covering your security roadmap, customer questionnaires, risk ownership, and incident readiness.",
     "tagline": "A seasoned security leader, on your schedule.",
-    "heroImage": "/why-choose-office.jpg",
+    "heroImage": "/services/executive-advisory.jpg",
     "secondaryImage": "/services/virtual-ciso.svg",
     "overviewHeading": "Enterprise security leadership without a full-time hire.",
     "overviewParagraphs": [
@@ -1459,29 +1466,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes—we build incident readiness plans, run leadership reporting, and act as a calm experienced advisor whenever an unexpected security issue arises."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Tools cannot answer an enterprise buyer's security call or own executive risk decisions—and disconnected advisors rarely understand how engineering actually ships. Our vCISO combines offensive realism with leadership accountability.",
-      "image": "/about-practice.jpg",
-      "imageAlt": "Virtual CISO advising company leadership on security roadmap and customer trust",
-      "comparisons": [
-        {
-          "label": "Practitioner-Led Strategy vs. Theoretical Checklists",
-          "other": "Many fractional advisors offer generic governance slides detached from real attacker threats.",
-          "bytesEncrypt": "Your vCISO draws directly on our offensive testing and engineering practice to prioritize controls that actually block risk."
-        },
-        {
-          "label": "Hands-On Customer Deal Enablement",
-          "other": "Advisory firms leave sales and engineering teams struggling through lengthy enterprise questionnaires alone.",
-          "bytesEncrypt": "We help answer customer security questionnaires, run vendor reviews, and support prospect security audits."
-        },
-        {
-          "label": "Calm Ownership During Incidents",
-          "other": "Automated dashboards go silent when real decisions matter most.",
-          "bytesEncrypt": "We build practical incident readiness plans and stay on call as a calm executive voice when something goes wrong."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -1512,7 +1496,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Executive & Board Reporting"
         ],
         "featureColumns": 2,
-        "image": "/why-choose-office.jpg",
+        "image": "/services/executive-advisory.jpg",
         "imageAlt": "Virtual CISO operational environment",
         "ctaLabel": "Request Virtual CISO",
         "ctaHref": "#contact"
@@ -1554,7 +1538,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Evaluating SaaS tools, AI integrations, and critical suppliers before sensitive data is shared."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Executive Security Ownership on Your Schedule",
+      "intro": "Growing companies face enterprise-level security questions long before they can justify a full-time executive. Our vCISO sits with your leadership each month, owns the security roadmap, answers customer questionnaires, and serves as the calm voice when something goes wrong.",
+      "image": "/Virtual-CISO-CSO.webp",
+      "imageAlt": "Virtual CISO executive security strategy and governance",
+      "aspectClass": "aspect-[3/2]",
+      "points": [
+        {
+          "title": "Strategy Tied to Growth Plans",
+          "description": "Owning your security roadmap, policies, risk register, and compliance priorities."
+        },
+        {
+          "title": "Customer Audits & Vendor Reviews",
+          "description": "Direct support for enterprise security questionnaires and vendor risk assessments."
+        },
+        {
+          "title": "Incident Readiness & Reporting",
+          "description": "Clear leadership reporting and practical incident planning before emergencies happen."
+        }
+      ]
+    },
+    "focusImage": "/about-practice.jpg",
+    "focusImageAlt": "Security leadership reviewing enterprise risk posture and vendor questionnaires",
+    "focusImageAspect": "aspect-[16/9]"
   },
   "live-attack-demonstration": {
     "slug": "live-attack-demonstration",
@@ -1653,29 +1661,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. We run the live demonstration both in person at company town halls and live over virtual video sessions."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Pre-recorded slide decks and generic compliance videos are tuned out within minutes. Watching our engineers take over a laptop live in five minutes creates a lasting habit shift across the whole company.",
-      "image": "/about-practice.jpg",
-      "imageAlt": "Offensive security engineers running a live staged attack demonstration",
-      "comparisons": [
-        {
-          "label": "Live Staged Attack vs. Passive Slide Decks",
-          "other": "Standard awareness vendors deliver static slides and thirty forgettable rules once a year.",
-          "bytesEncrypt": "Staff watch a convincing email and one click lead to a live laptop takeover—leaving three habits everyone remembers."
-        },
-        {
-          "label": "Run by Real Offensive Engineers",
-          "other": "Pre-recorded courses offer zero opportunity to ask practical questions about real-world scams.",
-          "bytesEncrypt": "Your team finishes with candid Q&A directly with the practitioners who perform penetration tests every day."
-        },
-        {
-          "label": "Tailored to Your Industry & Workflows",
-          "other": "Off-the-shelf videos rarely reflect the tools or messages your employees actually use.",
-          "bytesEncrypt": "Every demonstration scenario is customized safely to your industry and everyday business tools."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -1748,7 +1733,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Distilling defense down to three memorable pauses and verification habits rather than thirty dry rules."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Why Watching a Live Compromise Changes Habits",
+      "intro": "Slides do not change habits, but watching a laptop get taken over in five minutes does. In this 60 to 90 minute live session, our team stages a convincing email and one click on stage, projecting the attacker's screen so staff leave with simple everyday habits.",
+      "image": "/live-demo.jpg",
+      "imageAlt": "Live staged cybersecurity attack demonstration for staff",
+      "aspectClass": "aspect-[3/2]",
+      "points": [
+        {
+          "title": "60 to 90 Minute Tailored Live Show",
+          "description": "Real attack techniques executed safely in a controlled setup customized to your industry."
+        },
+        {
+          "title": "Three Habits, Not Thirty Rules",
+          "description": "Practical takeaways everyone remembers, building a natural pause before clicking."
+        },
+        {
+          "title": "Open Q&A With Ethical Hackers",
+          "description": "Candid Q&A directly with the practitioners performing the live demonstration."
+        }
+      ]
+    },
+    "focusImage": "/training-forensics-lab.jpg",
+    "focusImageAlt": "Live security demonstration workstation illustrating realistic attack execution",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "phishing-simulation": {
     "slug": "phishing-simulation",
@@ -1758,7 +1767,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Phishing Simulation | Security Awareness | Bytes Encrypt",
     "metaDescription": "Realistic, harmless phishing campaigns tailored to your company tools and tone, paired with instant friendly micro-lessons and trend reporting.",
     "tagline": "Practice on us, so the real thing feels familiar.",
-    "heroImage": "/cyber-security-audit.jpg",
+    "heroImage": "/services/threat-workstation.png",
     "secondaryImage": "/services/phishing-simulation.svg",
     "overviewHeading": "Friendly practice that builds a fast-reporting culture.",
     "overviewParagraphs": [
@@ -1847,29 +1856,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "You receive clear trend reports tracking click rates alongside reporting rates and response speed over time."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Automated email filters still miss tailored social engineering, and punitive phishing tools create fear instead of vigilance. We craft realistic company-specific tests paired with friendly micro-lessons.",
-      "image": "/training-secure-coding.jpg",
-      "imageAlt": "Corporate team building confident phishing reporting habits",
-      "comparisons": [
-        {
-          "label": "Tailored to Your Tools & Tone vs. Obvious Templates",
-          "other": "Automated phishing platforms blast generic lures employees spot only because they look fake.",
-          "bytesEncrypt": "We write harmless scenarios around your actual invoices, delivery notices, HR updates, and internal tools."
-        },
-        {
-          "label": "Friendly Micro-Lessons vs. Punitive Gotchas",
-          "other": "Many programs punish staff who click, discouraging employees from reporting real suspicious emails.",
-          "bytesEncrypt": "Anyone who clicks lands on a short, friendly lesson showing exact warning signs—building trust and fast reporting."
-        },
-        {
-          "label": "Reporting Rate Tracked Alongside Clicks",
-          "other": "Basic dashboards only count mistakes without measuring active team defense.",
-          "bytesEncrypt": "Management sees who reports threats, how fast, and clear trend reports showing where coaching helps."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -1900,7 +1886,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Targeted Coaching Signals"
         ],
         "featureColumns": 2,
-        "image": "/cyber-security-audit.jpg",
+        "image": "/services/threat-workstation.png",
         "imageAlt": "Phishing Simulation operational environment",
         "ctaLabel": "Request Phishing Simulation",
         "ctaHref": "#contact"
@@ -1917,7 +1903,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Clear management trend reports suitable for leadership and compliance reviews"
         ],
         "featureColumns": 1,
-        "image": "/training-secure-coding.jpg",
+        "image": "/cyber-security-audit.jpg",
         "imageAlt": "Phishing Simulation review and reporting"
       }
     ],
@@ -1942,7 +1928,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Calibrating scenarios across departments so finance, operations, and engineering see relevant lures."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Friendly Practice That Makes Real Phishing Familiar",
+      "intro": "We send your team realistic but harmless phishing messages tailored around your business—invoices, delivery notices, and HR updates. Anyone who clicks lands on a short, friendly micro-lesson instead of a reprimand, while leadership tracks who reports threats and how fast.",
+      "image": "/Phishing.jpg",
+      "imageAlt": "Phishing simulation campaign and threat reporting readiness",
+      "aspectClass": "aspect-[4/3]",
+      "points": [
+        {
+          "title": "Built Around Your Tools & Tone",
+          "description": "Realistic harmless scenarios reflecting emails and workflows your team sees every week."
+        },
+        {
+          "title": "Instant Friendly Micro-Lessons",
+          "description": "Short, constructive guidance for anyone who clicks—encouraging vigilance without blame."
+        },
+        {
+          "title": "Reporting Speed & Trend Reports",
+          "description": "Tracks reporting rate alongside click rate so management sees where extra coaching helps."
+        }
+      ]
+    },
+    "focusImage": "/cyber-security-audit.jpg",
+    "focusImageAlt": "Staff phishing simulation campaign telemetry and reporting review",
+    "focusImageAspect": "aspect-[16/10]"
   },
   "interactive-awareness-training": {
     "slug": "interactive-awareness-training",
@@ -1952,7 +1962,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Interactive Awareness Training | Security Awareness | Bytes Encrypt",
     "metaDescription": "Short, role-based security challenges, spot-the-scam rounds, and scenario choices tailored for finance, developers, and managers.",
     "tagline": "Learning that feels like a game, and sticks like one.",
-    "heroImage": "/training-secure-coding.jpg",
+    "heroImage": "/services/security-workshop.jpg",
     "secondaryImage": "/services/interactive-awareness-training.svg",
     "overviewHeading": "People learn by deciding, not by sitting through lectures.",
     "overviewParagraphs": [
@@ -2041,29 +2051,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. Every cohort includes clean completion logs and summary reporting ready for compliance and audit verification."
       }
     ],
-    "differenceSection": {
-      "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
-      "intro": "Technical scanners cannot train human judgment, and one-size-fits-all compliance videos are forgotten within days. Our short, role-based challenges let staff practice real decisions that stick.",
-      "image": "/training-ai-lab.jpg",
-      "imageAlt": "Cross-functional teams completing interactive role-based security challenges",
-      "comparisons": [
-        {
-          "label": "Role-Specific Tracks vs. One Long Generic Course",
-          "other": "Legacy training platforms force finance, developers, and managers through the exact same slide deck.",
-          "bytesEncrypt": "Finance tackles invoice fraud, developers tackle secret leaks, and managers tackle impersonation scenarios."
-        },
-        {
-          "label": "Decision Challenges vs. Passive Watching",
-          "other": "Staff click 'next' through lengthy videos without practicing real-world choices.",
-          "bytesEncrypt": "Short spot-the-scam rounds, quizzes, and team leaderboards make security habits stick."
-        },
-        {
-          "label": "Modern AI & Remote Risks Included",
-          "other": "Outdated modules ignore how staff actually use AI assistants and cloud sharing today.",
-          "bytesEncrypt": "Covers phishing, passwords, safe data sharing, remote work, and safe AI tool use—with audit completion records."
-        }
-      ]
-    },
     "investmentSection": {
       "heading": "What's the Timeline and Investment for True Security?",
       "intro": "We believe in transparency, so you know exactly what to expect.",
@@ -2094,7 +2081,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Audit-Ready Completion Tracking"
         ],
         "featureColumns": 2,
-        "image": "/training-secure-coding.jpg",
+        "image": "/services/security-workshop.jpg",
         "imageAlt": "Interactive Awareness Training operational environment",
         "ctaLabel": "Request Interactive Awareness Training",
         "ctaHref": "#contact"
@@ -2111,7 +2098,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Audit-ready completion records for compliance frameworks like ISO 27001"
         ],
         "featureColumns": 1,
-        "image": "/training-ai-lab.jpg",
+        "image": "/training-secure-coding.jpg",
         "imageAlt": "Interactive Awareness Training review and reporting"
       }
     ],
@@ -2136,7 +2123,31 @@ export const CYBER_SUBROUTE_DETAILS = {
           "description": "Practical rules for what customer or internal data belongs—and does not belong—in public AI tools."
         }
       ]
-    }
+    },
+    "serviceStorySection": {
+      "heading": "Role-Based Challenges That Stick Beyond Training Day",
+      "intro": "Staff forget lectures within days. Our programs use short challenges, spot-the-scam rounds, and scenario choices so people learn by deciding—split by role so finance sees invoice fraud, developers see secret leaks, and managers see impersonation.",
+      "image": "/Interactive-Awareness-Training.avif",
+      "imageAlt": "Interactive role-based cybersecurity awareness training",
+      "aspectClass": "aspect-[3/2]",
+      "points": [
+        {
+          "title": "Short Role-Based Modules",
+          "description": "Scenarios, quizzes, and team leaderboards replacing one long generic compliance course."
+        },
+        {
+          "title": "Modern Everyday Security Topics",
+          "description": "Covers phishing, passwords, safe data sharing, remote work, and safe AI tool use."
+        },
+        {
+          "title": "Audit & Compliance Records",
+          "description": "Clean participation and completion records ready for audit and customer reviews."
+        }
+      ]
+    },
+    "focusImage": "/training-secure-coding.jpg",
+    "focusImageAlt": "Interactive role-based security training session for technical and business teams",
+    "focusImageAspect": "aspect-[16/10]"
   }
 };
 
