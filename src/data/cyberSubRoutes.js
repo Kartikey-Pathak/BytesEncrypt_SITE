@@ -7,7 +7,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Penetration Testing | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Manual web, API, and network penetration testing with replayable proof, business-impact notes, developer-ready fixes, and one free retest.",
     "tagline": "Your scanner says green. We say prove it.",
-    "heroImage": "/cyber-security-audit.jpg",
+    "heroImage": "/services/penetration-testing.jpg",
     "secondaryImage": "/marquee/pentest.svg",
     "overviewHeading": "Beyond automated green checkmarks.",
     "overviewParagraphs": [
@@ -104,7 +104,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Automated tools stop at isolated signatures, and checklist vendors hand over generic PDF dumps. We work the way a patient human attacker works—chaining real weaknesses and giving your engineers proof they can act on immediately.",
-      "image": "/spotlight-devsecops.jpg",
+      "image": "/cyber-security-audit.jpg",
       "imageAlt": "Security engineers validating chained exploit paths manually",
       "comparisons": [
         {
@@ -154,7 +154,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Network & Exposed Services"
         ],
         "featureColumns": 2,
-        "image": "/cyber-security-audit.jpg",
+        "image": "/services/penetration-testing.jpg",
         "imageAlt": "Penetration Testing operational environment",
         "ctaLabel": "Request Penetration Testing",
         "ctaHref": "#contact"
@@ -171,7 +171,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Complimentary retest and confirmation report after patching"
         ],
         "featureColumns": 1,
-        "image": "/spotlight-audit.jpg",
+        "image": "/cyber-security-audit.jpg",
         "imageAlt": "Penetration Testing review and reporting"
       }
     ],
@@ -206,7 +206,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Red Teaming | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Adversarial simulations targeting your crown jewels with phishing, credential theft, quiet lateral movement, and an hour-by-hour detection workshop.",
     "tagline": "One goal. No rules for the attacker. Your team gets a real fire drill.",
-    "heroImage": "/spotlight-audit.jpg",
+    "heroImage": "/services/red-teaming.jpg",
     "secondaryImage": "/marquee/redteam.svg",
     "overviewHeading": "Could someone reach your crown jewels unnoticed?",
     "overviewParagraphs": [
@@ -348,7 +348,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Joint Purple-Team Replay"
         ],
         "featureColumns": 2,
-        "image": "/spotlight-audit.jpg",
+        "image": "/services/red-teaming.jpg",
         "imageAlt": "Red Teaming operational environment",
         "ctaLabel": "Request Red Teaming",
         "ctaHref": "#contact"
@@ -365,7 +365,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Actionable detection engineering and response improvements from the joint workshop"
         ],
         "featureColumns": 1,
-        "image": "/why-choose-office.jpg",
+        "image": "/training-forensics-lab.jpg",
         "imageAlt": "Red Teaming review and reporting"
       }
     ],
@@ -400,7 +400,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Vulnerability Scanning | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Scheduled server, website, and cloud vulnerability scans manually validated to eliminate false alarms and rank urgent patches.",
     "tagline": "Weaknesses don't wait for your annual audit.",
-    "heroImage": "/about-practice.jpg",
+    "heroImage": "/services/vulnerability-scanning.jpg",
     "secondaryImage": "/marquee/vuln-radar.svg",
     "overviewHeading": "A short, ordered fix list—not a 400-page export.",
     "overviewParagraphs": [
@@ -542,7 +542,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Plain-Language Trend Tracking"
         ],
         "featureColumns": 2,
-        "image": "/about-practice.jpg",
+        "image": "/services/vulnerability-scanning.jpg",
         "imageAlt": "Vulnerability Scanning operational environment",
         "ctaLabel": "Request Vulnerability Scanning",
         "ctaHref": "#contact"
@@ -559,7 +559,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Cycle-over-cycle security trend view for management visibility"
         ],
         "featureColumns": 1,
-        "image": "/dev-cloud-hardening.jpg",
+        "image": "/devsecops-pipeline.jpg",
         "imageAlt": "Vulnerability Scanning review and reporting"
       }
     ],
@@ -594,7 +594,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "AI Penetration Testing | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Adversarial testing for AI assistants, RAG pipelines, vector stores, and agent permissions against prompt injection and data leakage.",
     "tagline": "Your chatbot has access to real data. Let us talk to it first.",
-    "heroImage": "/training-ai-lab.jpg",
+    "heroImage": "/services/ai-penetration-testing.jpg",
     "secondaryImage": "/marquee/ai-pentest.svg",
     "overviewHeading": "Test your AI assistant before customers do.",
     "overviewParagraphs": [
@@ -736,7 +736,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "OWASP LLM Top 10 Alignment"
         ],
         "featureColumns": 2,
-        "image": "/training-ai-lab.jpg",
+        "image": "/services/ai-penetration-testing.jpg",
         "imageAlt": "AI Penetration Testing operational environment",
         "ctaLabel": "Request AI Penetration Testing",
         "ctaHref": "#contact"
@@ -753,7 +753,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Engineering guidance for server-side enforcement and output guardrails"
         ],
         "featureColumns": 1,
-        "image": "/spotlight-devsecops.jpg",
+        "image": "/training-ai-lab.jpg",
         "imageAlt": "AI Penetration Testing review and reporting"
       }
     ],
@@ -788,7 +788,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Secure Code Review | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Deep manual source code review covering authentication, access control, input handling, and business logic with line-level pull request fixes.",
     "tagline": "Read the code the way an attacker reads it.",
-    "heroImage": "/dev-api-security.jpg",
+    "heroImage": "/services/secure-code-review.jpg",
     "secondaryImage": "/marquee/code-review.svg",
     "overviewHeading": "Catch high-impact flaws before they reach production.",
     "overviewParagraphs": [
@@ -880,7 +880,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Static code scanners check syntax rules in isolation; human reviewers follow how untrusted data flows through your authentication, authorization, and business logic.",
-      "image": "/training-secure-coding.jpg",
+      "image": "/dev-api-security.jpg",
       "imageAlt": "Senior engineer inspecting source code access controls and PR fixes",
       "comparisons": [
         {
@@ -930,7 +930,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Dependencies & Build Config"
         ],
         "featureColumns": 2,
-        "image": "/dev-api-security.jpg",
+        "image": "/services/secure-code-review.jpg",
         "imageAlt": "Secure Code Review operational environment",
         "ctaLabel": "Request Secure Code Review",
         "ctaHref": "#contact"
@@ -947,7 +947,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Optional engineering walkthrough session to review patterns and fixes"
         ],
         "featureColumns": 1,
-        "image": "/training-secure-coding.jpg",
+        "image": "/dev-api-security.jpg",
         "imageAlt": "Secure Code Review review and reporting"
       }
     ],
@@ -982,7 +982,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Cloud Security | Cyber Security Services | Bytes Encrypt",
     "metaDescription": "Attacker-perspective reviews of AWS, Azure, and Google Cloud permissions, storage, network exposure, and logging with a prioritized hardening plan.",
     "tagline": "The breach usually starts with a checkbox.",
-    "heroImage": "/cyber-security-cloud.jpg",
+    "heroImage": "/services/cloud-security.jpg",
     "secondaryImage": "/marquee/cloud-sec.svg",
     "overviewHeading": "Find the shortcuts to your cloud data first.",
     "overviewParagraphs": [
@@ -1124,7 +1124,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Containers & Serverless Config"
         ],
         "featureColumns": 2,
-        "image": "/cyber-security-cloud.jpg",
+        "image": "/services/cloud-security.jpg",
         "imageAlt": "Cloud Security operational environment",
         "ctaLabel": "Request Cloud Security",
         "ctaHref": "#contact"
@@ -1141,7 +1141,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Prioritized cloud hardening roadmap organized with quick wins first"
         ],
         "featureColumns": 1,
-        "image": "/devsecops-pipeline.jpg",
+        "image": "/cyber-security-cloud.jpg",
         "imageAlt": "Cloud Security review and reporting"
       }
     ],
@@ -1176,7 +1176,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "ISMS / ISO 27001 Consulting | Bytes Encrypt",
     "metaDescription": "Practical ISO 27001 readiness: scope definition, risk register, lean operational policies, and internal audit support without the paperwork maze.",
     "tagline": "Certification without the paperwork maze.",
-    "heroImage": "/spotlight-briefing.jpg",
+    "heroImage": "/services/isms-iso-27001.jpg",
     "secondaryImage": "/marquee/iso-27001.svg",
     "overviewHeading": "A management system that works on a normal Tuesday.",
     "overviewParagraphs": [
@@ -1268,7 +1268,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Automated compliance platforms and template-heavy consultants hand you hundreds of pages of generic paperwork that break down the day after audit day. We build a lean ISMS shaped around how your team actually works.",
-      "image": "/spotlight-briefing.jpg",
+      "image": "/why-choose-office.jpg",
       "imageAlt": "Security consultants aligning ISO 27001 scope and operational controls",
       "comparisons": [
         {
@@ -1318,7 +1318,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Internal Audit & Auditor Prep"
         ],
         "featureColumns": 2,
-        "image": "/spotlight-briefing.jpg",
+        "image": "/services/isms-iso-27001.jpg",
         "imageAlt": "ISMS / ISO 27001 operational environment",
         "ctaLabel": "Request ISMS / ISO 27001",
         "ctaHref": "#contact"
@@ -1335,7 +1335,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Internal audit report and hands-on readiness through external audit day"
         ],
         "featureColumns": 1,
-        "image": "/about-practice.jpg",
+        "image": "/why-choose-office.jpg",
         "imageAlt": "ISMS / ISO 27001 review and reporting"
       }
     ],
@@ -1462,7 +1462,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Tools cannot answer an enterprise buyer's security call or own executive risk decisions—and disconnected advisors rarely understand how engineering actually ships. Our vCISO combines offensive realism with leadership accountability.",
-      "image": "/why-choose-office.jpg",
+      "image": "/about-practice.jpg",
       "imageAlt": "Virtual CISO advising company leadership on security roadmap and customer trust",
       "comparisons": [
         {
@@ -1529,7 +1529,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Incident readiness playbooks and clear leadership reporting"
         ],
         "featureColumns": 1,
-        "image": "/spotlight-briefing.jpg",
+        "image": "/about-practice.jpg",
         "imageAlt": "Virtual CISO review and reporting"
       }
     ],
@@ -1564,7 +1564,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Live Attack Demonstration | Security Awareness | Bytes Encrypt",
     "metaDescription": "A 60 to 90 minute live staged attack showing how one click leads to a compromised laptop—leaving staff with memorable everyday security habits.",
     "tagline": "Watch your own inbox get hacked. Then you'll never forget it.",
-    "heroImage": "/spotlight-labs.jpg",
+    "heroImage": "/services/live-attack-demonstration.jpg",
     "secondaryImage": "/marquee/live-attack-demo.svg",
     "overviewHeading": "Slides don't change habits. Seeing an attack live does.",
     "overviewParagraphs": [
@@ -1656,7 +1656,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Pre-recorded slide decks and generic compliance videos are tuned out within minutes. Watching our engineers take over a laptop live in five minutes creates a lasting habit shift across the whole company.",
-      "image": "/spotlight-labs.jpg",
+      "image": "/about-practice.jpg",
       "imageAlt": "Offensive security engineers running a live staged attack demonstration",
       "comparisons": [
         {
@@ -1706,7 +1706,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Candid Team Q&A"
         ],
         "featureColumns": 2,
-        "image": "/spotlight-labs.jpg",
+        "image": "/services/live-attack-demonstration.jpg",
         "imageAlt": "Live Attack Demonstration operational environment",
         "ctaLabel": "Request Live Attack Demonstration",
         "ctaHref": "#contact"
@@ -1758,7 +1758,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "metaTitle": "Phishing Simulation | Security Awareness | Bytes Encrypt",
     "metaDescription": "Realistic, harmless phishing campaigns tailored to your company tools and tone, paired with instant friendly micro-lessons and trend reporting.",
     "tagline": "Practice on us, so the real thing feels familiar.",
-    "heroImage": "/hero-growth.jpg",
+    "heroImage": "/cyber-security-audit.jpg",
     "secondaryImage": "/services/phishing-simulation.svg",
     "overviewHeading": "Friendly practice that builds a fast-reporting culture.",
     "overviewParagraphs": [
@@ -1850,7 +1850,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Automated email filters still miss tailored social engineering, and punitive phishing tools create fear instead of vigilance. We craft realistic company-specific tests paired with friendly micro-lessons.",
-      "image": "/hero-growth.jpg",
+      "image": "/training-secure-coding.jpg",
       "imageAlt": "Corporate team building confident phishing reporting habits",
       "comparisons": [
         {
@@ -1900,7 +1900,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Targeted Coaching Signals"
         ],
         "featureColumns": 2,
-        "image": "/hero-growth.jpg",
+        "image": "/cyber-security-audit.jpg",
         "imageAlt": "Phishing Simulation operational environment",
         "ctaLabel": "Request Phishing Simulation",
         "ctaHref": "#contact"
@@ -1917,7 +1917,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Clear management trend reports suitable for leadership and compliance reviews"
         ],
         "featureColumns": 1,
-        "image": "/spotlight-labs.jpg",
+        "image": "/training-secure-coding.jpg",
         "imageAlt": "Phishing Simulation review and reporting"
       }
     ],
@@ -2044,7 +2044,7 @@ export const CYBER_SUBROUTE_DETAILS = {
     "differenceSection": {
       "heading": "How Are We Different from an Automated Scanner or Another Vendor?",
       "intro": "Technical scanners cannot train human judgment, and one-size-fits-all compliance videos are forgotten within days. Our short, role-based challenges let staff practice real decisions that stick.",
-      "image": "/contact-glass-bg.jpg",
+      "image": "/training-ai-lab.jpg",
       "imageAlt": "Cross-functional teams completing interactive role-based security challenges",
       "comparisons": [
         {
@@ -2111,7 +2111,7 @@ export const CYBER_SUBROUTE_DETAILS = {
           "Audit-ready completion records for compliance frameworks like ISO 27001"
         ],
         "featureColumns": 1,
-        "image": "/why-choose-office.jpg",
+        "image": "/training-ai-lab.jpg",
         "imageAlt": "Interactive Awareness Training review and reporting"
       }
     ],

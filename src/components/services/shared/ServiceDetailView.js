@@ -135,7 +135,7 @@ export default function ServiceDetailView({
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = "/about-practice.jpg";
                         }}
-                        className="w-full h-auto object-cover aspect-[4/3]"
+                        className="w-full h-auto object-cover object-center aspect-[4/3]"
                       />
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export default function ServiceDetailView({
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = "/approach-cyber.svg";
                         }}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto object-contain aspect-[4/3]"
                       />
                     </div>
                   </div>
@@ -304,7 +304,7 @@ export default function ServiceDetailView({
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = "/about-practice.jpg";
                         }}
-                        className="w-full h-full object-cover aspect-[4/3]"
+                        className="w-full h-full object-cover object-center aspect-[4/3]"
                       />
                     </div>
                   </div>
