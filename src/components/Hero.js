@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import GlobalThreatMapCard from "./GlobalThreatMapCard";
 
 const STACK_MARKS = [
   "PENETRATION TESTING",
@@ -107,7 +108,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white pt-1 sm:pt-16 pb-16 sm:pb-20"
+      className="relative overflow-hidden bg-white pt-8 sm:pt-12 pb-14 sm:pb-16"
     >
       {/* Ambient Background Glows */}
 
@@ -120,43 +121,6 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#ECEBFF]/70 blur-3xl"
       />
-
-      {/* Full-size Hero Growth Background with smooth left-side fade */}
-
-      <div
-        ref={terminalRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 bottom-24 sm:bottom-28 lg:left-auto lg:right-0 lg:w-[68%] z-0 overflow-hidden"
-      >
-        <img
-          src="/Gemini_Generated_Image_x52xgx52xgx52xgx.png"
-          alt=""
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/approach-cyber.svg";
-          }}
-          className="h-full w-full object-cover object-center brightness-110 contrast-[1.04] saturate-105 select-none"
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/60 to-white/20 lg:hidden"
-        />
-
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.72) 16%, rgba(255,255,255,0.2) 34%, rgba(255,255,255,0) 52%)",
-          }}
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent"
-        />
-      </div>
 
       {/* Floating Decorative Elements */}
 
@@ -171,15 +135,15 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
 
           {/* Left Hero Content */}
 
           <div
             ref={textRef}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
-            <h1 className="font-display mt-20 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
+            <h1 className="font-display mt-4 lg:mt-0 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
               Secure What Matters.
               <br />
               Build What's
@@ -226,10 +190,10 @@ export default function Hero() {
             </form>
           </div>
 
-          {/* Right Visual Space */}
+          {/* Right Visual: Global Cyber Threat Intelligence Map */}
 
-          <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[480px] min-h-[340px] sm:min-h-[420px] py-6" />
+          <div ref={terminalRef} className="lg:col-span-7 relative">
+            <GlobalThreatMapCard />
           </div>
         </div>
 
