@@ -15,6 +15,7 @@ import Footer from "@/components/Footer";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
 import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
 
 export default function ServiceDetailView({
   detail,
@@ -47,9 +48,11 @@ export default function ServiceDetailView({
               {/* Left Sidebar */}
               <aside className="lg:col-span-4 space-y-6">
                 <div className="space-y-2.5">
-                  {sidebarItems.map((item) => (
+                  {sidebarItems.map((item, idx) => (
                     <SidebarNavItem
                       key={item.id}
+                      itemId={item.id}
+                      index={idx}
                       label={item.title}
                       isActive={item.id === detail.slug}
                       href={`${basePath}/${item.id}`}
@@ -225,22 +228,27 @@ export default function ServiceDetailView({
 
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {detail.focusAreas.map((area, index) => (
-                <article
+                <PastelHoverCard
                   key={area.title}
-                  className="rounded-2xl border border-[#E6ECF5] bg-white p-7 flex flex-col justify-between"
+                  index={index}
+                  className="p-7 h-full"
                 >
-                  <div>
-                    <p className="font-mono text-xs font-semibold text-[#1F6FE5] mb-3">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="font-display text-lg font-bold text-[#081C44] leading-snug">
-                      {area.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-[#5D687D] leading-relaxed">
-                      {area.description}
-                    </p>
-                  </div>
-                </article>
+                  {(palette) => (
+                    <div>
+                      <p
+                        className={`font-mono text-xs font-semibold ${palette.categoryClass} group-hover:text-white mb-3 transition-colors duration-300`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="font-display text-lg font-bold text-[#081C44] group-hover:text-white leading-snug transition-colors duration-300">
+                        {area.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                        {area.description}
+                      </p>
+                    </div>
+                  )}
+                </PastelHoverCard>
               ))}
             </div>
           </div>
@@ -293,21 +301,28 @@ export default function ServiceDetailView({
               </div>
 
               <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {detail.processSteps.map((step) => (
-                  <article
+                {detail.processSteps.map((step, index) => (
+                  <PastelHoverCard
                     key={step.step}
-                    className="rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] p-6"
+                    index={index}
+                    className="p-6 h-full"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#1F6FE5]">
-                      Step {step.step}
-                    </p>
-                    <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-[#081C44] leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-[#5D687D] leading-relaxed">
-                      {step.description}
-                    </p>
-                  </article>
+                    {(palette) => (
+                      <div>
+                        <p
+                          className={`font-mono text-xs font-semibold ${palette.categoryClass} group-hover:text-white transition-colors duration-300`}
+                        >
+                          Step {step.step}
+                        </p>
+                        <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-[#081C44] group-hover:text-white leading-snug transition-colors duration-300">
+                          {step.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                          {step.description}
+                        </p>
+                      </div>
+                    )}
+                  </PastelHoverCard>
                 ))}
               </div>
             </div>

@@ -213,14 +213,20 @@ export default function AboutPageView() {
               {/* Left Sidebar */}
               <aside className="lg:col-span-4 space-y-6">
                 <div className="space-y-2.5">
-                  {PILLARS.map((pillar) => (
+                  {PILLARS.map((pillar, idx) => (
                     <SidebarNavItem
                       key={pillar.id}
+                      itemId={pillar.id}
+                      index={idx}
                       label={pillar.title}
                       href={pillar.href}
                     />
                   ))}
-                  <SidebarNavItem label="Contact Us" href="#contact" />
+                  <SidebarNavItem
+                    label="Contact Us"
+                    theme="teal"
+                    href="#contact"
+                  />
                 </div>
 
                 {/* Dark Navy Callout Card */}

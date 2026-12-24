@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
+
+const STEP_THEMES = ["slate", "teal", "lilac", "rose"];
 
 const REVERSE_STAGGER_OFFSETS = [
   "lg:mt-24",
@@ -54,19 +57,27 @@ export default function ProcessSteps({
               key={step.step}
               className={REVERSE_STAGGER_OFFSETS[idx] || "lg:mt-0"}
             >
-              <article className="rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] p-6 sm:p-7 flex flex-col justify-between hover:border-[#0B4FF0]/35 hover:bg-white hover:shadow-[0_14px_35px_-15px_rgba(11,79,240,0.14)] transition-all duration-300">
-                <div>
-                  <p className="font-mono text-xs font-semibold text-[#1F6FE5]">
-                    Step {step.step}
-                  </p>
-                  <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-[#081C44] leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm text-[#5D687D] leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </article>
+              <PastelHoverCard
+                theme={STEP_THEMES[idx % STEP_THEMES.length]}
+                index={idx}
+                className="p-6 sm:p-7"
+              >
+                {(palette) => (
+                  <div>
+                    <p
+                      className={`font-mono text-xs font-semibold ${palette.categoryClass} group-hover:text-white transition-colors duration-300`}
+                    >
+                      Step {step.step}
+                    </p>
+                    <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-[#081C44] group-hover:text-white leading-snug transition-colors duration-300">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                      {step.description}
+                    </p>
+                  </div>
+                )}
+              </PastelHoverCard>
             </div>
           ))}
         </div>

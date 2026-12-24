@@ -5,13 +5,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Bug01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
-import { useHoverResetOnNavigate } from "@/lib/animations";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const WHY_CARDS = [
   {
     id: "attack-proof",
+    theme: "indigo",
     icon: Bug01Icon,
     title: "Attack-Chain Proof",
     description:
@@ -19,6 +20,7 @@ const WHY_CARDS = [
   },
   {
     id: "built-and-trained",
+    theme: "mint",
     icon: SourceCodeIcon,
     title: "Built & Taught Live",
     description:
@@ -29,7 +31,6 @@ const WHY_CARDS = [
 export default function ApproachSection() {
   const sectionRef = useRef(null);
   const textContentRef = useRef(null);
-  const bgRefs = useRef([]);
   const statsRowRef = useRef(null);
   const clientsCountRef = useRef(null);
   const projectsCountRef = useRef(null);
@@ -90,38 +91,6 @@ export default function ApproachSection() {
     return () => ctx.revert();
   }, []);
 
-  useHoverResetOnNavigate(() => {
-    bgRefs.current.forEach((bg) => {
-      if (!bg) return;
-      gsap.killTweensOf(bg);
-      gsap.set(bg, { height: 0 });
-    });
-  });
-
-  const handleCardEnter = (index) => {
-    const bg = bgRefs.current[index];
-    if (!bg) return;
-
-    gsap.killTweensOf(bg);
-    gsap.to(bg, {
-      height: "100%",
-      duration: 0.4,
-      ease: "power3.out",
-    });
-  };
-
-  const handleCardLeave = (index) => {
-    const bg = bgRefs.current[index];
-    if (!bg) return;
-
-    gsap.killTweensOf(bg);
-    gsap.to(bg, {
-      height: 0,
-      duration: 0.4,
-      ease: "power3.inOut",
-    });
-  };
-
   return (
     <section
       ref={sectionRef}
@@ -181,41 +150,38 @@ export default function ApproachSection() {
               just audit day.
             </p>
 
-            {/* Two Side-by-Side Feature Cards with GSAP Bottom-to-Top Fill */}
+            {/* Two Side-by-Side Feature Cards with Pastel Surfaces & Colored GSAP Hover Fill */}
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {WHY_CARDS.map((card, index) => (
-                <div
+                <PastelHoverCard
                   key={card.id}
-                  onMouseEnter={() => handleCardEnter(index)}
-                  onMouseLeave={() => handleCardLeave(index)}
-                  className="group relative overflow-hidden rounded-xl border border-slate-100 bg-white p-5 sm:p-6 shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_20px_45px_-12px_rgba(11,79,240,0.4)] hover:-translate-y-1 transition-all duration-300"
+                  theme={card.theme}
+                  index={index}
+                  as="div"
+                  className="p-5 sm:p-6"
                 >
-                  <div
-                    ref={(el) => {
-                      bgRefs.current[index] = el;
-                    }}
-                    aria-hidden="true"
-                    className="absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] rounded-xl z-0 pointer-events-none"
-                  />
+                  {(palette) => (
+                    <div>
+                      <div
+                        className={`h-11 w-11 rounded-lg bg-white border border-[#081C44]/10 ${palette.categoryClass} group-hover:bg-white/20 group-hover:border-white/20 group-hover:text-white flex items-center justify-center mb-4 transition-colors duration-300`}
+                      >
+                        <HugeiconsIcon
+                          icon={card.icon}
+                          size={22}
+                          strokeWidth={1.8}
+                        />
+                      </div>
 
-                  <div className="relative z-10">
-                    <div className="h-11 w-11 rounded-lg bg-[#F0F5FF] text-[#0B4FF0] group-hover:bg-white/15 group-hover:text-white flex items-center justify-center mb-4 transition-colors duration-300">
-                      <HugeiconsIcon
-                        icon={card.icon}
-                        size={22}
-                        strokeWidth={1.8}
-                      />
+                      <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                        {card.title}
+                      </h3>
+
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                        {card.description}
+                      </p>
                     </div>
-
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
-                      {card.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs sm:text-[13px] text-[#5D687D] group-hover:text-blue-100 leading-relaxed transition-colors duration-300">
-                      {card.description}
-                    </p>
-                  </div>
-                </div>
+                  )}
+                </PastelHoverCard>
               ))}
             </div>
 

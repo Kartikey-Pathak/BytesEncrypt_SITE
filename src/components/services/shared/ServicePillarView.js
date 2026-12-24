@@ -80,9 +80,11 @@ export default function ServicePillarView({
             <aside className="lg:col-span-4 space-y-6">
               {/* Stacked Service Navigation List */}
               <div className="space-y-2.5">
-                {services.map((item) => (
+                {services.map((item, idx) => (
                   <SidebarNavItem
                     key={item.id}
+                    itemId={item.id}
+                    index={idx}
                     label={item.title}
                     isActive={selectedId === item.id}
                     onClick={() => handleSidebarNav(item.id)}

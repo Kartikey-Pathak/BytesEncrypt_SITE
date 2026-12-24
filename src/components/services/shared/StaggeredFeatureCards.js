@@ -1,5 +1,9 @@
 "use client";
 
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
+
+const STAGGER_THEMES = ["indigo", "sky", "mint", "peach"];
+
 const ICON_VARIANTS = [
   // 01 — Four-point precision star / diamond
   function PrecisionMark({ className }) {
@@ -79,26 +83,36 @@ export default function StaggeredFeatureCards({
     const numberLabel = String(idx + 1).padStart(2, "0");
 
     return (
-      <article
+      <PastelHoverCard
         key={item.title}
-        className="group rounded-2xl border border-[#E6ECF5] bg-white p-6 sm:p-7 shadow-[0_14px_35px_-15px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0]/45 hover:-translate-y-1 hover:shadow-[0_22px_45px_-16px_rgba(11,79,240,0.18)] transition-all duration-300"
+        theme={STAGGER_THEMES[idx % STAGGER_THEMES.length]}
+        index={idx}
+        className="p-6 sm:p-7"
       >
-        <div className="flex items-start justify-between gap-4">
-          <span className="font-mono text-xs font-semibold tracking-wider text-[#1F6FE5]">
-            {numberLabel}
-          </span>
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F8FD] text-[#0B4FF0] group-hover:bg-[#0B4FF0] group-hover:text-white transition-colors duration-300">
-            <IconComponent className="h-7 w-7" />
-          </span>
-        </div>
+        {(palette) => (
+          <>
+            <div className="flex items-start justify-between gap-4">
+              <span
+                className={`font-mono text-xs font-semibold tracking-wider ${palette.categoryClass} group-hover:text-white transition-colors duration-300`}
+              >
+                {numberLabel}
+              </span>
+              <span
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-[#081C44]/10 ${palette.categoryClass} group-hover:bg-white/20 group-hover:border-white/20 group-hover:text-white transition-colors duration-300`}
+              >
+                <IconComponent className="h-7 w-7" />
+              </span>
+            </div>
 
-        <h3 className="mt-6 font-display text-lg font-bold text-[#081C44] leading-snug">
-          {item.title}
-        </h3>
-        <p className="mt-2.5 text-sm text-[#5D687D] leading-relaxed">
-          {item.description}
-        </p>
-      </article>
+            <h3 className="mt-6 font-display text-lg font-bold text-[#081C44] group-hover:text-white leading-snug transition-colors duration-300">
+              {item.title}
+            </h3>
+            <p className="mt-2.5 text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+              {item.description}
+            </p>
+          </>
+        )}
+      </PastelHoverCard>
     );
   };
 

@@ -229,6 +229,24 @@ export const CARD_CONFIG_BY_BASEPATH = {
   "/training": TRAINING_CARD_CONFIG,
 };
 
+const PILLAR_THEMES = {
+  cybersecurity: "indigo",
+  development: "sky",
+  training: "peach",
+};
+
+export function getServiceItemTheme(itemId) {
+  if (!itemId) return null;
+  return (
+    CATEGORY_CARD_CONFIG[itemId]?.theme ||
+    SERVICE_CARD_CONFIG[itemId]?.theme ||
+    SOFTWARE_CARD_CONFIG[itemId]?.theme ||
+    TRAINING_CARD_CONFIG[itemId]?.theme ||
+    PILLAR_THEMES[itemId] ||
+    null
+  );
+}
+
 export function getCyberCardConfig(id, map) {
   const entry = map[id] || {
     theme: "sky",

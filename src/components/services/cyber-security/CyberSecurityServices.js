@@ -146,9 +146,11 @@ export default function CyberSecurityServices() {
             <aside className="lg:col-span-4 space-y-6">
               {/* Stacked Category Navigation List */}
               <div className="space-y-2.5">
-                {CATEGORIES.map((cat) => (
+                {CATEGORIES.map((cat, idx) => (
                   <SidebarNavItem
                     key={cat.id}
+                    itemId={cat.id}
+                    index={idx}
                     label={cat.title}
                     isActive={selectedCategory === cat.id}
                     onClick={() => handleSidebarNav(cat.id)}
