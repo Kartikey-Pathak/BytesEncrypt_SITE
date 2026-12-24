@@ -34,6 +34,9 @@ export const ABOUT_DATA = {
   pillars: [
     {
       title: "Cyber Security Services",
+      theme: "indigo",
+      image: "/services/threat-workstation.png",
+      imageAlt: "Offensive cyber security workstation monitoring attack paths",
       description:
         "Penetration testing, red teaming, scheduled vulnerability scanning, AI penetration testing, secure code review, AWS/Azure/GCP cloud reviews, ISO 27001 consulting, Virtual CISO leadership, and staff awareness.",
       href: "/services/cyber-security",
@@ -41,6 +44,9 @@ export const ABOUT_DATA = {
     },
     {
       title: "Software Development",
+      theme: "sky",
+      image: "/services/training-pair-coding.jpg",
+      imageAlt: "Engineers reviewing application source code and access controls",
       description:
         "Secure web applications, mobile apps, REST and GraphQL APIs, guardrailed AI/LLM assistants, Cloud and DevSecOps pipelines, and hacked-site recovery—starting with a threat model before sprint one.",
       href: "/software-development",
@@ -48,6 +54,9 @@ export const ABOUT_DATA = {
     },
     {
       title: "Hands-On Training",
+      theme: "peach",
+      image: "/services/training-workshop-team.jpg",
+      imageAlt: "Practitioner guiding live interactive cybersecurity training lab",
       description:
         "Live-lab Cybersecurity and Digital Forensics programs, Ethical Hacking Bootcamps, Secure Coding & Secure SDLC workshops for developers, AI & LLM security labs, and tailored corporate programs.",
       href: "/training",
@@ -112,8 +121,10 @@ export const ABOUT_DATA = {
     heading: "Practical engineering over checkbox security",
     intro:
       "Automated tools and template-heavy vendors leave critical gaps between what looks compliant on paper and what stops a real attacker.",
-    image: "/spotlight-audit.jpg",
-    imageAlt: "Security specialists reviewing real attack paths and code fixes together",
+    image: "/services/training-executive-briefing.jpg",
+    imageAlt:
+      "Bytes Encrypt engineers mapping architecture threat models and security controls together",
+    aspectClass: "aspect-[4/3]",
     comparisons: [
       {
         label: "Chained Human Testing Beyond Green Scans",
@@ -177,5 +188,29 @@ export const ABOUT_DATA = {
     ],
     footnote:
       "Certifications held across our current testing team. We treat these as a baseline, not a finish line — every engagement is still reviewed by a second tester before it reaches you.",
+  },
+  impactBanner: {
+    image: "/services/training-network-lab.jpg",
+    imageAlt:
+      "Enterprise network rack infrastructure operated by Bytes Encrypt security practitioners",
+    eyebrow: "Practitioner-Led Delivery",
+    heading: "Three Practices. One Accountable Security Partner.",
+    description:
+      "Whether breaking into your application to surface chained flaws, building hardened software from sprint one, or running live labs for your team, every deliverable is owned directly by senior practitioners.",
+    ctaLabel: "Start a Conversation",
+    highlights: [
+      {
+        label: "01 — Direct Senior Access",
+        title: "No Handoffs or Account Layers",
+        description:
+          "You work directly with the testers, engineers, and instructors performing the assessment or build.",
+      },
+      {
+        label: "02 — Second-Pair Review",
+        title: "Peer-Verified Before Delivery",
+        description:
+          "Every engagement report, architecture fix, and retest is checked by a second senior practitioner before reaching you.",
+      },
+    ],
   },
 };
