@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useHoverResetOnNavigate } from "@/lib/animations";
+import { CardArrowUpRight } from "@/components/services/shared/ServiceLogos";
+import { CYBER_CARD_THEMES } from "@/components/services/cyber-security/cyberCardThemes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -226,6 +228,9 @@ const FEATURED_CARDS = [
   {
     id: "cyber-security",
     title: "Cyber Security",
+    theme: "indigo",
+    image: "/cyberhome.jpg",
+    imageAlt: "Offensive security testing and cybersecurity operations",
     description:
       "Uncover exploitable weaknesses through penetration testing, red teaming, AI security, cloud hardening, ISO 27001 consulting, and awareness.",
     href: "/services/cyber-security",
@@ -234,6 +239,9 @@ const FEATURED_CARDS = [
   {
     id: "software-development",
     title: "Software Development",
+    theme: "sky",
+    image: "/SDhome.webp",
+    imageAlt: "Security-first web, mobile, and API software engineering",
     description:
       "Build secure web and mobile applications, APIs, backend systems, AI/LLM solutions, and DevSecOps pipelines with security built in.",
     href: "/software-development",
@@ -242,6 +250,9 @@ const FEATURED_CARDS = [
   {
     id: "training",
     title: "Training",
+    theme: "peach",
+    image: "/trainingHome.jpg",
+    imageAlt: "Hands-on cybersecurity workshops and live training labs",
     description:
       "Develop practical security skills through live-lab digital forensics, ethical hacking bootcamps, secure coding, and AI security workshops.",
     href: "/training",
@@ -251,7 +262,10 @@ const FEATURED_CARDS = [
 
 export default function DivisionsShowcase() {
   const bgRefs = useRef([]);
-  const contentRefs = useRef([]);
+  const titleRefs = useRef([]);
+  const descRefs = useRef([]);
+  const arrowRefs = useRef([]);
+  const footerRefs = useRef([]);
   const headingRef = useRef(null);
   const sectionRef = useRef(null);
 
@@ -275,16 +289,28 @@ export default function DivisionsShowcase() {
   }, []);
 
   const resetCard = (index) => {
-    const bg = bgRefs.current[index];
-    const content = contentRefs.current[index];
-    if (bg) {
-      gsap.killTweensOf(bg);
-      gsap.set(bg, { height: 0 });
+    const targets = [
+      bgRefs.current[index],
+      titleRefs.current[index],
+      descRefs.current[index],
+      arrowRefs.current[index],
+      footerRefs.current[index],
+    ].filter(Boolean);
+
+    gsap.killTweensOf(targets);
+
+    if (bgRefs.current[index]) {
+      gsap.set(bgRefs.current[index], { height: 0 });
     }
-    if (content) {
-      gsap.killTweensOf(content);
-      gsap.set(content, { clearProps: "color" });
-    }
+    gsap.set(
+      [
+        titleRefs.current[index],
+        descRefs.current[index],
+        arrowRefs.current[index],
+        footerRefs.current[index],
+      ].filter(Boolean),
+      { clearProps: "color,backgroundColor,borderColor,transform" }
+    );
   };
 
   useHoverResetOnNavigate(() => {
@@ -293,38 +319,108 @@ export default function DivisionsShowcase() {
 
   const handleEnter = (index) => {
     const bg = bgRefs.current[index];
-    const content = contentRefs.current[index];
     if (!bg) return;
+    const card = FEATURED_CARDS[index];
+    const palette = CYBER_CARD_THEMES[card.theme] || CYBER_CARD_THEMES.sky;
 
-    gsap.killTweensOf([bg, content]);
+    gsap.killTweensOf(
+      [
+        bg,
+        titleRefs.current[index],
+        descRefs.current[index],
+        arrowRefs.current[index],
+        footerRefs.current[index],
+      ].filter(Boolean)
+    );
+
     gsap.to(bg, {
       height: "100%",
       duration: 0.4,
       ease: "power3.out",
     });
-    if (content) {
-      gsap.to(content, {
+    if (titleRefs.current[index]) {
+      gsap.to(titleRefs.current[index], {
         color: "#ffffff",
         duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (descRefs.current[index]) {
+      gsap.to(descRefs.current[index], {
+        color: "rgba(255, 255, 255, 0.9)",
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (footerRefs.current[index]) {
+      gsap.to(footerRefs.current[index], {
+        color: "#ffffff",
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (arrowRefs.current[index]) {
+      gsap.to(arrowRefs.current[index], {
+        backgroundColor: "#ffffff",
+        borderColor: "#ffffff",
+        color: palette.accent,
+        scale: 1.06,
+        duration: 0.35,
+        ease: "power3.out",
       });
     }
   };
 
   const handleLeave = (index) => {
     const bg = bgRefs.current[index];
-    const content = contentRefs.current[index];
     if (!bg) return;
+    const card = FEATURED_CARDS[index];
+    const palette = CYBER_CARD_THEMES[card.theme] || CYBER_CARD_THEMES.sky;
 
-    gsap.killTweensOf([bg, content]);
+    gsap.killTweensOf(
+      [
+        bg,
+        titleRefs.current[index],
+        descRefs.current[index],
+        arrowRefs.current[index],
+        footerRefs.current[index],
+      ].filter(Boolean)
+    );
+
     gsap.to(bg, {
       height: 0,
-      duration: 0.4,
-      ease: "power3.inOut",
+      duration: 0.38,
+      ease: "power3.out",
     });
-    if (content) {
-      gsap.to(content, {
+    if (titleRefs.current[index]) {
+      gsap.to(titleRefs.current[index], {
         color: "#081C44",
         duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (descRefs.current[index]) {
+      gsap.to(descRefs.current[index], {
+        color: palette.descColor,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (footerRefs.current[index]) {
+      gsap.to(footerRefs.current[index], {
+        color: palette.accent,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+    if (arrowRefs.current[index]) {
+      gsap.to(arrowRefs.current[index], {
+        backgroundColor: "#ffffff",
+        borderColor: "rgba(8, 28, 68, 0.1)",
+        color: "#081C44",
+        scale: 1,
+        duration: 0.35,
+        ease: "power3.out",
       });
     }
   };
@@ -350,10 +446,12 @@ export default function DivisionsShowcase() {
           </p>
         </div>
 
-        {/* 3-Card Row with bottom-to-top GSAP cobalt fill on hover */}
+        {/* 3-Card Row with pastel surfaces, service visuals, and bottom-to-top GSAP fill on hover */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {FEATURED_CARDS.map((card, index) => {
             const CardGraphic = card.Icon;
+            const palette =
+              CYBER_CARD_THEMES[card.theme] || CYBER_CARD_THEMES.sky;
             return (
               <Link
                 key={card.id}
@@ -364,37 +462,75 @@ export default function DivisionsShowcase() {
                 }}
                 onMouseEnter={() => handleEnter(index)}
                 onMouseLeave={() => handleLeave(index)}
-                className="group relative border border-[#0B4FF0]/60 overflow-hidden rounded-xl p-7 flex flex-col justify-between bg-white text-[#081C44] shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0] hover:shadow-[0_24px_50px_-12px_rgba(11,79,240,0.45)] hover:-translate-y-1 transition-all duration-300"
+                className={`group relative border overflow-hidden rounded-2xl p-7 flex flex-col justify-between text-[#081C44] shadow-[0_14px_40px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4FF0] ${palette.cardClass}`}
               >
                 <div
                   ref={(el) => {
                     bgRefs.current[index] = el;
                   }}
                   aria-hidden="true"
-                  className="absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br from-[#1261FF] to-[#0038C8] rounded-xl z-0 pointer-events-none"
+                  className={`absolute left-0 bottom-0 w-full h-0 bg-gradient-to-br ${palette.hoverGrad} rounded-2xl z-0 pointer-events-none`}
                 />
 
+                {/* Subtle corner graphic watermark */}
                 <div
-                  ref={(el) => {
-                    contentRefs.current[index] = el;
-                  }}
-                  className="relative z-10 flex flex-col justify-between flex-1"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-4 -right-4 text-[#081C44]/[0.05] group-hover:text-white/[0.14] transition-colors duration-300"
                 >
-                  <div>
-                    <div className="mb-5 inline-flex items-center justify-start text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
-                      <CardGraphic className="h-12 w-12" />
-                    </div>
+                  <CardGraphic className="h-28 w-28" />
+                </div>
 
-                    <h3 className="font-display text-lg font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                <div className="relative z-10 w-full">
+                  <div className="flex items-start justify-between gap-4 pb-2">
+                    <h3
+                      ref={(el) => {
+                        titleRefs.current[index] = el;
+                      }}
+                      className="font-display text-lg sm:text-[19px] font-bold text-[#081C44] leading-[1.3] tracking-[-0.015em]"
+                    >
                       {card.title}
                     </h3>
 
-                    <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[#5D687D] group-hover:text-blue-100 transition-colors duration-300">
-                      {card.description}
-                    </p>
+                    <span
+                      ref={(el) => {
+                        arrowRefs.current[index] = el;
+                      }}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#081C44]/10 bg-white text-[#081C44] shadow-xs"
+                    >
+                      <CardArrowUpRight />
+                    </span>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-xs font-semibold text-[#0B4FF0] group-hover:text-white transition-colors duration-300">
+                  <p
+                    ref={(el) => {
+                      descRefs.current[index] = el;
+                    }}
+                    className="mt-3 text-[13px] sm:text-sm leading-[1.6] text-[#435066]"
+                  >
+                    {card.description}
+                  </p>
+                </div>
+
+                <div className="relative z-10 w-full mt-6">
+                  <div className="overflow-hidden rounded-xl border border-black/[0.06] bg-white/75 aspect-[16/9]">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/about-practice.jpg";
+                      }}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div
+                    ref={(el) => {
+                      footerRefs.current[index] = el;
+                    }}
+                    className={`mt-4 flex items-center justify-between text-xs font-semibold transition-colors duration-300 ${palette.categoryClass}`}
+                  >
                     <span>Explore Services</span>
                     <HugeiconsIcon
                       icon={ArrowRight01Icon}
