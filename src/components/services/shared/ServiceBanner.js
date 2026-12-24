@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { prefersReducedMotion } from "@/lib/animations";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function ServiceBanner({
   title,
@@ -40,14 +41,13 @@ export default function ServiceBanner({
       ref={bannerRef}
       className="relative bg-[#001F54] text-white overflow-hidden"
     >
-      <img
+      <SafeImage
         src={imageSrc}
+        fallbackSrc="/approach-cyber.svg"
         alt={imageAlt}
-        onError={(e) => {
-          e.currentTarget.onerror = null;
-          e.currentTarget.src = "/approach-cyber.svg";
-        }}
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-30 select-none"
+        preload
+        sizes="100vw"
+        className="object-cover object-center opacity-30 select-none"
       />
       <div
         aria-hidden="true"

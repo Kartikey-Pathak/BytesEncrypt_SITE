@@ -21,6 +21,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import { ABOUT_DATA } from "@/data/aboutData";
 import { PILLARS } from "@/data/services";
+import SafeImage from "@/components/ui/SafeImage";
 
 function AboutPillarCard({ pillar }) {
   const cardRef = useRef(null);
@@ -178,15 +179,11 @@ function AboutPillarCard({ pillar }) {
       </div>
 
       <div className="relative z-10 w-full mt-6 overflow-hidden rounded-xl border border-black/[0.06] bg-white/75 aspect-[16/10]">
-        <img
+        <SafeImage
           src={pillar.image}
           alt={pillar.imageAlt}
-          loading="lazy"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/about-practice.jpg";
-          }}
-          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 768px) 100vw, 33vw"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
     </Link>
@@ -275,15 +272,14 @@ export default function AboutPageView() {
                 </div>
 
                 {/* Featured Practice Photo */}
-                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                  <img
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
+                  <SafeImage
                     src={ABOUT_DATA.practicePhoto}
+                    fallbackSrc="/approach-cyber.svg"
                     alt={ABOUT_DATA.practicePhotoAlt}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/approach-cyber.svg";
-                    }}
-                    className="w-full h-auto object-cover object-center aspect-[16/10]"
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover object-center"
                   />
                 </div>
 
@@ -335,15 +331,13 @@ export default function AboutPageView() {
                 </div>
 
                 {/* Unified Practice Blueprint */}
-                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.1)]">
-                  <img
+                <div className="relative aspect-[97/70] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.1)]">
+                  <SafeImage
                     src={ABOUT_DATA.blueprintImage}
+                    fallbackSrc="/approach-cyber.svg"
                     alt={ABOUT_DATA.blueprintImageAlt}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/approach-cyber.svg";
-                    }}
-                    className="w-full h-auto object-contain aspect-[97/70]"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -408,18 +402,16 @@ export default function AboutPageView() {
 
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-7">
-                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                  <img
+                <div
+                  className={`relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)] ${
+                    ABOUT_DATA.differenceSection.aspectClass || "aspect-[4/3]"
+                  }`}
+                >
+                  <SafeImage
                     src={ABOUT_DATA.differenceSection.image}
                     alt={ABOUT_DATA.differenceSection.imageAlt}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/about-practice.jpg";
-                    }}
-                    className={`w-full h-auto object-cover object-center ${
-                      ABOUT_DATA.differenceSection.aspectClass || "aspect-[4/3]"
-                    }`}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
@@ -456,15 +448,11 @@ export default function AboutPageView() {
         {/* Full-Width Practice Banner */}
         {ABOUT_DATA.impactBanner && (
           <section className="relative overflow-hidden bg-[#001F54] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
-            <img
+            <SafeImage
               src={ABOUT_DATA.impactBanner.image}
               alt={ABOUT_DATA.impactBanner.imageAlt}
-              loading="lazy"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/about-practice.jpg";
-              }}
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-50 select-none"
+              sizes="100vw"
+              className="object-cover object-center opacity-50 select-none"
             />
             <div
               aria-hidden="true"

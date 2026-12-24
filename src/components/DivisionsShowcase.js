@@ -10,6 +10,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { useHoverResetOnNavigate } from "@/lib/animations";
 import { CardArrowUpRight } from "@/components/services/shared/ServiceLogos";
 import { CYBER_CARD_THEMES } from "@/components/services/cyber-security/cyberCardThemes";
+import SafeImage from "@/components/ui/SafeImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -512,16 +513,12 @@ export default function DivisionsShowcase() {
                 </div>
 
                 <div className="relative z-10 w-full mt-6">
-                  <div className="overflow-hidden rounded-xl border border-black/[0.06] bg-white/75 aspect-[16/9]">
-                    <img
+                  <div className="relative overflow-hidden rounded-xl border border-black/[0.06] bg-white/75 aspect-[16/9]">
+                    <SafeImage
                       src={card.image}
                       alt={card.imageAlt}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/about-practice.jpg";
-                      }}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
 

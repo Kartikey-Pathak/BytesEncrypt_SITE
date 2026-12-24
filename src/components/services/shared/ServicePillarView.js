@@ -13,6 +13,7 @@ import ServiceCard from "@/components/services/cyber-security/ServiceCard";
 import ServiceCategoryCard from "./ServiceCategoryCard";
 import SidebarNavItem from "./SidebarNavItem";
 import OfferingsQuoteBand from "./OfferingsQuoteBand";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function ServicePillarView({
   services,
@@ -219,15 +220,13 @@ export default function ServicePillarView({
                 </div>
 
                 <div className="md:col-span-5">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
-                    <img
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
+                    <SafeImage
                       src={splitImage.src}
+                      fallbackSrc="/approach-cyber.svg"
                       alt={splitImage.alt}
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/approach-cyber.svg";
-                      }}
-                      className="w-full h-auto object-cover aspect-[4/3]"
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
@@ -246,16 +245,14 @@ export default function ServicePillarView({
                   {supportingImages.map((img) => (
                     <div
                       key={img.src}
-                      className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]"
+                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]"
                     >
-                      <img
+                      <SafeImage
                         src={img.src}
+                        fallbackSrc="/approach-cyber.svg"
                         alt={img.alt}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = "/approach-cyber.svg";
-                        }}
-                        className="w-full h-auto object-cover aspect-[4/3]"
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="object-cover object-center"
                       />
                     </div>
                   ))}

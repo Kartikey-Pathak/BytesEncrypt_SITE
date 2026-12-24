@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Bug01Icon, SourceCodeIcon } from "@hugeicons/core-free-icons";
 import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
+import SafeImage from "@/components/ui/SafeImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,14 +103,12 @@ export default function ApproachSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
-        <img
-          src="/why choose us.png"
+        <SafeImage
+          src="/why-choose-us.webp"
+          fallbackSrc="/approach-cyber.svg"
           alt=""
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/approach-cyber.svg";
-          }}
-          className="h-full w-full object-cover object-left lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
+          sizes="100vw"
+          className="object-cover object-left lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
         />
       </div>
 

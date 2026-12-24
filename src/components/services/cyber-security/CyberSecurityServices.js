@@ -18,6 +18,7 @@ import ServiceCard from "./ServiceCard";
 import ServiceFilters from "./ServiceFilters";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
 import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
+import SafeImage from "@/components/ui/SafeImage";
 
 const CATEGORIES = [
   {
@@ -292,15 +293,13 @@ export default function CyberSecurityServices() {
                 </div>
 
                 <div className="md:col-span-5">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
-                    <img
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
+                    <SafeImage
                       src="/about-practice.jpg"
+                      fallbackSrc="/approach-cyber.svg"
                       alt="Cybersecurity analyst inspecting application and network telemetry"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/approach-cyber.svg";
-                      }}
-                      className="w-full h-auto object-cover aspect-[4/3]"
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
@@ -319,26 +318,22 @@ export default function CyberSecurityServices() {
                 </p>
 
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
-                    <img
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
+                    <SafeImage
                       src="/cyber-security-audit.jpg"
+                      fallbackSrc="/marquee/code-review.svg"
                       alt="Security researcher reviewing source code and pull request fixes"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/marquee/code-review.svg";
-                      }}
-                      className="w-full h-auto object-cover aspect-[4/3] select-none"
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover object-center select-none"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
-                    <img
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54]">
+                    <SafeImage
                       src="/cyber-security-cloud.jpg"
+                      fallbackSrc="/marquee/cloud-sec.svg"
                       alt="Cloud security configuration and IAM least privilege audit"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/marquee/cloud-sec.svg";
-                      }}
-                      className="w-full h-auto object-cover aspect-[4/3] select-none"
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover object-center select-none"
                     />
                   </div>
                 </div>

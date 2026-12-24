@@ -16,6 +16,7 @@ import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeature
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
 import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
 import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function ServiceDetailView({
   detail,
@@ -106,17 +107,17 @@ export default function ServiceDetailView({
                 </div>
 
                 {/* Featured Service Photo */}
-                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                  <img
+                <div
+                  className={`relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)] ${
+                    detail.heroImageAspect || "aspect-[16/10]"
+                  }`}
+                >
+                  <SafeImage
                     src={detail.heroImage}
                     alt={`${detail.title} assessment environment`}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/about-practice.jpg";
-                    }}
-                    className={`w-full h-auto object-cover object-center ${
-                      detail.heroImageAspect || "aspect-[16/10]"
-                    }`}
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover object-center"
                   />
                 </div>
 
@@ -168,15 +169,13 @@ export default function ServiceDetailView({
                 </div>
 
                 {/* Service Visual Blueprint */}
-                <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.1)]">
-                  <img
+                <div className="relative aspect-[97/70] overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#0B0D12] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.1)]">
+                  <SafeImage
                     src={detail.secondaryImage}
+                    fallbackSrc="/approach-cyber.svg"
                     alt={`${detail.title} technical overview`}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/approach-cyber.svg";
-                    }}
-                    className="w-full h-auto object-contain aspect-[97/70]"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-contain"
                   />
                 </div>
               </div>
@@ -199,18 +198,19 @@ export default function ServiceDetailView({
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                    <img
+                  <div
+                    className={`relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)] ${
+                      detail.focusImageAspect || "aspect-[16/10]"
+                    }`}
+                  >
+                    <SafeImage
                       src={detail.focusImage}
-                      alt={detail.focusImageAlt || `${detail.title} operational environment`}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/about-practice.jpg";
-                      }}
-                      className={`w-full h-auto object-cover object-center ${
-                        detail.focusImageAspect || "aspect-[16/10]"
-                      }`}
+                      alt={
+                        detail.focusImageAlt ||
+                        `${detail.title} operational environment`
+                      }
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
@@ -344,18 +344,16 @@ export default function ServiceDetailView({
 
               <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div className="lg:col-span-7">
-                  <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                    <img
+                  <div
+                    className={`relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)] ${
+                      detail.serviceStorySection.aspectClass || "aspect-[4/3]"
+                    }`}
+                  >
+                    <SafeImage
                       src={detail.serviceStorySection.image}
                       alt={detail.serviceStorySection.imageAlt}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/about-practice.jpg";
-                      }}
-                      className={`w-full h-auto object-cover object-center ${
-                        detail.serviceStorySection.aspectClass || "aspect-[4/3]"
-                      }`}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-center"
                     />
                   </div>
                 </div>
@@ -407,20 +405,18 @@ export default function ServiceDetailView({
                 <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Image Left */}
                   <div className="lg:col-span-7">
-                    <div className="overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)]">
-                      <img
+                    <div
+                      className={`relative overflow-hidden rounded-2xl border border-[#E6ECF5] bg-[#001F54] shadow-[0_18px_45px_-15px_rgba(8,28,68,0.12)] ${
+                        detail.differenceSection.aspectClass ||
+                        detail.differenceSection.imageAspect ||
+                        "aspect-[16/10]"
+                      }`}
+                    >
+                      <SafeImage
                         src={detail.differenceSection.image}
                         alt={detail.differenceSection.imageAlt}
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = "/about-practice.jpg";
-                        }}
-                        className={`w-full h-auto object-cover object-center ${
-                          detail.differenceSection.aspectClass ||
-                          detail.differenceSection.imageAspect ||
-                          "aspect-[16/10]"
-                        }`}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>
@@ -460,14 +456,11 @@ export default function ServiceDetailView({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0"
               >
-                <img
+                <SafeImage
                   src={detail.differenceSection.image}
                   alt={detail.differenceSection.imageAlt}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/about-practice.jpg";
-                  }}
-                  className="h-full w-full object-cover object-right lg:object-center select-none"
+                  sizes="100vw"
+                  className="object-cover object-right lg:object-center select-none"
                 />
               </div>
 
@@ -535,15 +528,11 @@ export default function ServiceDetailView({
         {/* Route-Specific Impact Banner (Cyber Security sub-routes) */}
         {detail.impactBanner && (
           <section className="relative overflow-hidden bg-[#001F54] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
-            <img
+            <SafeImage
               src={detail.impactBanner.image}
               alt={detail.impactBanner.imageAlt}
-              loading="lazy"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/about-practice.jpg";
-              }}
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-50 select-none"
+              sizes="100vw"
+              className="object-cover object-center opacity-50 select-none"
             />
             <div
               aria-hidden="true"

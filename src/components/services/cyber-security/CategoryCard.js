@@ -11,6 +11,7 @@ import {
   CATEGORY_CARD_CONFIG,
   getCyberCardConfig,
 } from "@/components/services/cyber-security/cyberCardThemes";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function CategoryCard({ category, isSelected, onSelect }) {
   const cardRef = useRef(null);
@@ -191,15 +192,11 @@ export default function CategoryCard({ category, isSelected, onSelect }) {
 
       {/* Bottom category visual */}
       <div className="relative z-10 w-full mt-5 overflow-hidden rounded-xl border border-black/[0.06] bg-white/75 aspect-[16/10]">
-        <img
+        <SafeImage
           src={image}
           alt={imageAlt}
-          loading="lazy"
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/about-practice.jpg";
-          }}
-          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
     </button>

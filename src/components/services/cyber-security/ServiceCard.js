@@ -12,6 +12,7 @@ import {
   CARD_CONFIG_BY_BASEPATH,
   getCyberCardConfig,
 } from "@/components/services/cyber-security/cyberCardThemes";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function ServiceCard({
   service,
@@ -273,15 +274,11 @@ export default function ServiceCard({
             colorfulCard.aspectClass || "aspect-[16/10]"
           }`}
         >
-          <img
+          <SafeImage
             src={colorfulCard.image}
             alt={colorfulCard.imageAlt}
-            loading="lazy"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = "/about-practice.jpg";
-            }}
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
       ) : (

@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import SafeImage from "@/components/ui/SafeImage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,14 +86,12 @@ export default function AboutSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
-        <img
+        <SafeImage
           src="/about-practice.jpg"
+          fallbackSrc="/approach-cyber.svg"
           alt=""
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/approach-cyber.svg";
-          }}
-          className="h-full w-full object-cover object-right lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
+          sizes="100vw"
+          className="object-cover object-right lg:object-center brightness-110 contrast-[1.04] saturate-105 select-none"
         />
       </div>
 
