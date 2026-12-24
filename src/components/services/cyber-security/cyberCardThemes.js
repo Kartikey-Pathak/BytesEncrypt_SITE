@@ -68,12 +68,12 @@ export const CYBER_CARD_THEMES = {
 export const CATEGORY_CARD_CONFIG = {
   "offensive-security": {
     theme: "indigo",
-    image: "/services/penetration-testing.jpg",
+    image: "/services/category-offensive-security.jpg",
     imageAlt: "Manual offensive penetration testing and red team operations",
   },
   "cloud-security": {
     theme: "mint",
-    image: "/services/cloud-security.jpg",
+    image: "/Shifting-Paradigms-Cloud-Security-in-the-Post-Pandemic-Era-scaled.jpg",
     imageAlt: "Multi-cloud permission and architecture security review",
   },
   "security-consulting": {
