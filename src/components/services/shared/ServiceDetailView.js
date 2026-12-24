@@ -511,8 +511,72 @@ export default function ServiceDetailView({
             </section>
           ))}
 
+        {/* Route-Specific Impact Banner (Cyber Security sub-routes) */}
+        {detail.impactBanner && (
+          <section className="relative overflow-hidden bg-[#001F54] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
+            <img
+              src={detail.impactBanner.image}
+              alt={detail.impactBanner.imageAlt}
+              loading="lazy"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/about-practice.jpg";
+              }}
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-50 select-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#001F54]/95 via-[#001F54]/82 to-[#001F54]/50"
+            />
+
+            <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className="lg:col-span-7">
+                  <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7FB3FF]">
+                    {detail.impactBanner.eyebrow}
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-white leading-[1.12]">
+                    {detail.impactBanner.heading}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                    {detail.impactBanner.description}
+                  </p>
+
+                  <a
+                    href="#contact"
+                    className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#1F6FE5] hover:bg-[#1A5FCB] px-6 py-3.5 text-sm font-medium text-white transition-colors"
+                  >
+                    {detail.impactBanner.ctaLabel || "Discuss This Engagement"}
+                  </a>
+                </div>
+
+                {detail.impactBanner.highlights?.length > 0 && (
+                  <div className="lg:col-span-5 space-y-4">
+                    {detail.impactBanner.highlights.map((item) => (
+                      <article
+                        key={item.title}
+                        className="rounded-2xl border border-white/15 bg-[#001F54]/75 backdrop-blur-md p-6"
+                      >
+                        <p className="font-mono text-xs font-semibold text-[#7FB3FF]">
+                          {item.label}
+                        </p>
+                        <h3 className="mt-1.5 font-display text-lg font-bold text-white leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-slate-200 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Timeline & Investment Transparency */}
-        {detail.investmentSection && (
+        {!detail.impactBanner && detail.investmentSection && (
           <section className="bg-[#F5F8FD] border-t border-[#E6ECF5] py-16 sm:py-20">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl">
