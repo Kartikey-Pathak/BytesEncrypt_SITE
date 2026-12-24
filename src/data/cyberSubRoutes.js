@@ -101,14 +101,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. We routinely map and test web applications, REST/GraphQL APIs, and underlying network infrastructure together so cross-layer attack paths are caught."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Most engagements run for 2–4 weeks, depending on the size and complexity of your application, API surface, and network scope.",
-      "pricing": "We offer tailored packages, because a simple startup app doesn't have the same needs as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "penetration testing",
       "offensive security",
@@ -197,7 +189,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/cyber-security-audit.jpg",
     "focusImageAlt": "Security analyst auditing web application and network traffic",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/code-screen-banner.jpg",
+      "imageAlt": "Source code and web application security layers inspected during manual penetration testing",
+      "eyebrow": "Manual Exploitation & Proof",
+      "heading": "Replayable Proof Your Developers Can Patch Fast",
+      "description": "Automated scans leave blind spots. We demonstrate every chained authentication, access-control, and API exploit on screen, explain real business risk, and verify fixes with one free retest.",
+      "ctaLabel": "Scope a Penetration Test",
+      "highlights": [
+        {
+          "label": "01 — Evidence",
+          "title": "On-Screen Replay & PoCs",
+          "description": "Every confirmed finding ships with exact HTTP requests, parameters, and step-by-step reproduction."
+        },
+        {
+          "label": "02 — Closure",
+          "title": "Free Verification Retest",
+          "description": "Once your team patches the code or configuration, we re-test the exploit paths at no additional cost."
+        }
+      ]
+    }
   },
   "red-teaming": {
     "slug": "red-teaming",
@@ -296,14 +308,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "We walk through the entire operation hour by hour with your leadership and defenders, scoring what was spotted or missed and running a joint workshop to improve detection."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Most engagements run for 2–4 weeks from rules-of-engagement alignment through covert simulation, hour-by-hour replay, and your joint detection workshop.",
-      "pricing": "We offer tailored packages, because a lean growth-stage team doesn't have the same footprint or detection stack as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "red teaming",
       "offensive security",
@@ -392,7 +396,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/services/threat-workstation.png",
     "focusImageAlt": "Adversary operations workstation monitoring live network attack paths",
-    "focusImageAspect": "aspect-[16/9]"
+    "focusImageAspect": "aspect-[16/9]",
+    "impactBanner": {
+      "image": "/training-forensics-lab.jpg",
+      "imageAlt": "Adversarial security operations lab for red team intrusion simulation",
+      "eyebrow": "Objective-Led Adversary Simulation",
+      "heading": "Measure Real Detection Before a Threat Actor Does",
+      "description": "Targeting agreed crown jewels—payroll systems, source repositories, or production databases—we test realistic phishing, credential abuse, and lateral movement, then replay every hour with your defenders.",
+      "ctaLabel": "Plan a Red Team Exercise",
+      "highlights": [
+        {
+          "label": "01 — Replay",
+          "title": "Minute-by-Minute Attack Story",
+          "description": "Leadership gets an honest operational timeline showing what alerts fired, what slipped past, and response speed."
+        },
+        {
+          "label": "02 — Tuning",
+          "title": "Joint Detection Workshop",
+          "description": "Hands-on session with your blue team turning exercise gaps directly into stronger monitoring rules."
+        }
+      ]
+    }
   },
   "vulnerability-scanning": {
     "slug": "vulnerability-scanning",
@@ -491,14 +515,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "No—scanning catches newly exposed software, ports, and known CVEs between releases, while manual penetration testing uncovers deeper chained logic and authentication flaws."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Onboarding takes under a week, followed by a weekly, monthly, or quarterly scanning and validation rhythm—with deep-dive baseline reviews typically completed within 2–4 weeks.",
-      "pricing": "We offer tailored packages, because a lean startup perimeter doesn't have the same asset count or cadence needs as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Transparent cycle or project-based pricing with clear quotes. No hidden fees."
-    },
     "keywords": [
       "vulnerability scanning",
       "offensive security",
@@ -587,7 +603,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/devsecops-pipeline.jpg",
     "focusImageAlt": "Automated vulnerability scanning workflow integrated with infrastructure pipelines",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/datacenter-hall-banner.jpg",
+      "imageAlt": "Enterprise server infrastructure corridor monitored through scheduled vulnerability scanning",
+      "eyebrow": "Continuous Exposure Hygiene",
+      "heading": "A Ranked Fix Queue Instead of a 400-Page Scanner Dump",
+      "description": "Environments drift between annual audits. We run weekly, monthly, or quarterly scans across servers, web assets, and cloud infrastructure—filtering noise manually so engineers fix what is urgent.",
+      "ctaLabel": "Set Up Scheduled Scanning",
+      "highlights": [
+        {
+          "label": "01 — Triage",
+          "title": "Manual False-Positive Removal",
+          "description": "Security analysts validate findings before reporting so your engineers never waste cycles chasing dead alerts."
+        },
+        {
+          "label": "02 — Clarity",
+          "title": "Simple Exposure Trends",
+          "description": "Plain-language priority notes and trend tracking showing clearly whether exposure is shrinking over time."
+        }
+      ]
+    }
   },
   "ai-penetration-testing": {
     "slug": "ai-penetration-testing",
@@ -686,14 +722,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "All findings are mapped to the OWASP Top 10 for LLM Applications with practical engineering fixes and a verification retest."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Most engagements run for 2–4 weeks, depending on the number of assistants, RAG data sources, vector stores, and agent tool integrations in scope.",
-      "pricing": "We offer tailored packages, because a single customer-support chatbot doesn't have the same complexity as an enterprise multi-agent AI platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "ai penetration testing",
       "offensive security",
@@ -782,7 +810,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/training-ai-lab.jpg",
     "focusImageAlt": "Engineers testing large language model prompts and RAG safety boundaries",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/dev-cloud-hardening.jpg",
+      "imageAlt": "Security engineer testing AI application endpoints and cloud permission guardrails",
+      "eyebrow": "Adversarial AI Validation",
+      "heading": "Break Prompts, RAG Filters, and Agent Permissions First",
+      "description": "AI assistants connected to real documents, databases, and tool APIs open new attack paths. We test prompt injection, jailbreaks, cross-tenant leakage, and unsafe agent actions against OWASP LLM risks.",
+      "ctaLabel": "Test Your AI System",
+      "highlights": [
+        {
+          "label": "01 — Isolation",
+          "title": "RAG & Vector Store Checks",
+          "description": "Confirm retrieval filters and agent roles prevent one user session from leaking another tenant's records."
+        },
+        {
+          "label": "02 — Guardrails",
+          "title": "OWASP LLM Top 10 Mapping",
+          "description": "Actionable findings covering instruction hijacking, indirect prompt poisoning, and unintended tool execution."
+        }
+      ]
+    }
   },
   "secure-code-review": {
     "slug": "secure-code-review",
@@ -881,14 +929,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Every finding includes exact file/line locations, line-level fix examples ready for a pull request, and an optional walkthrough call with your developers."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Most engagements run for 2–4 weeks, depending on repository size, language stack, and the number of critical authentication or API modules in scope.",
-      "pricing": "We offer tailored packages, because a lean startup codebase doesn't have the same surface area as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "secure code review",
       "offensive security",
@@ -977,7 +1017,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/dev-api-security.jpg",
     "focusImageAlt": "Software security engineer inspecting authentication and API access control code",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/code-review-banner.jpg",
+      "imageAlt": "Dual developer displays inspected during manual secure code review",
+      "eyebrow": "White-Box Engineering Review",
+      "heading": "Read the Code Like an Attacker With PR-Ready Fixes",
+      "description": "Static tools flag syntax noise while missing complex business-logic flaws. We trace authentication, authorization, cryptography, and untrusted input paths across your codebase and deliver exact patch guidance.",
+      "ctaLabel": "Book a Code Review",
+      "highlights": [
+        {
+          "label": "01 — Depth",
+          "title": "Logic & Access Control Audit",
+          "description": "Human review of token handling, tenant isolation, privilege checks, and secret hygiene across any stack."
+        },
+        {
+          "label": "02 — Handoff",
+          "title": "Line-Level Remediation",
+          "description": "Paste-ready fixes backed by an optional engineering walkthrough call so patches ship cleanly."
+        }
+      ]
+    }
   },
   "cloud-security": {
     "slug": "cloud-security",
@@ -1076,14 +1136,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Instead of an unranked list of minor best practices, we order your hardening plan by how quickly each fix closes real attacker paths to your data."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Most engagements run for 2–4 weeks, depending on the number of cloud accounts, environments, and services across AWS, Azure, or Google Cloud.",
-      "pricing": "We offer tailored packages, because a single-account startup setup doesn't have the same complexity as a multi-region enterprise cloud platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "cloud security",
       "cloud security",
@@ -1172,7 +1224,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/services/cloud-server-room.jpg",
     "focusImageAlt": "Cloud infrastructure server aisle supporting hardened AWS, Azure, and GCP workloads",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/cyber-security-cloud.jpg",
+      "imageAlt": "Multi-cloud infrastructure environment hardened across AWS, Azure, and Google Cloud",
+      "eyebrow": "Attacker-Side Cloud Review",
+      "heading": "Close the Misconfigured Setting Before It Becomes a Breach",
+      "description": "Most cloud compromises start with an exposed bucket, over-privileged role, or leaked credential. We review AWS, Azure, and GCP from the attacker side and hand you a risk-ordered hardening plan.",
+      "ctaLabel": "Audit Your Cloud Environment",
+      "highlights": [
+        {
+          "label": "01 — Privilege",
+          "title": "Least-Privilege IAM Paths",
+          "description": "Identify privilege escalation chains, wildcard policies, and overly permissive service roles across accounts."
+        },
+        {
+          "label": "02 — Detection",
+          "title": "Exposure & Logging Checks",
+          "description": "Audit storage, databases, network rules, and alert coverage so real intrusion signs are never missed."
+        }
+      ]
+    }
   },
   "isms-iso-27001": {
     "slug": "isms-iso-27001",
@@ -1271,14 +1343,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "We start with a clear gap assessment and honest readiness score so leadership has realistic timelines and control priorities from day one."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Initial gap assessment, scoping, and core policy foundations run 2–4 weeks, with full ISO 27001 readiness paced cleanly to your target audit date.",
-      "pricing": "We offer tailored packages, because a focused 20-person SaaS team doesn't have the same ISMS scope as a complex multi-office enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "isms / iso 27001",
       "security consulting",
@@ -1367,7 +1431,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/why-choose-office.jpg",
     "focusImageAlt": "Governance and compliance team aligning ISMS controls for ISO 27001 audit readiness",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/compliance-boardroom-banner.jpg",
+      "imageAlt": "Modern conference room prepared for ISO 27001 readiness and compliance governance",
+      "eyebrow": "Practical Compliance Architecture",
+      "heading": "Audit-Ready Governance Built for Everyday Operations",
+      "description": "Enterprise buyers expect ISO 27001 discipline without bureaucratic gridlock. We scope your ISMS cleanly, author practical policies your teams will actually use, and guide you through internal and external audits.",
+      "ctaLabel": "Start ISO 27001 Readiness",
+      "highlights": [
+        {
+          "label": "01 — Baseline",
+          "title": "Clear Gap & Risk Treatment",
+          "description": "Honest readiness scoring, practical risk registers, and lightweight evidence templates from day one."
+        },
+        {
+          "label": "02 — Audit Support",
+          "title": "End-to-End Certification Prep",
+          "description": "Internal audit execution and steady advisory support before and on certification audit day."
+        }
+      ]
+    }
   },
   "virtual-ciso": {
     "slug": "virtual-ciso",
@@ -1466,14 +1550,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes—we build incident readiness plans, run leadership reporting, and act as a calm experienced advisor whenever an unexpected security issue arises."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Initial baseline, risk ownership setup, and your 90-day roadmap take 2–4 weeks, followed by consistent monthly executive cadence on your schedule.",
-      "pricing": "We offer tailored packages, because a seed-stage startup closing its first enterprise deals doesn't have the same governance needs as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Transparent monthly or milestone-based quotes. No hidden fees."
-    },
     "keywords": [
       "virtual ciso",
       "security consulting",
@@ -1562,7 +1638,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/about-practice.jpg",
     "focusImageAlt": "Security leadership reviewing enterprise risk posture and vendor questionnaires",
-    "focusImageAspect": "aspect-[16/9]"
+    "focusImageAspect": "aspect-[16/9]",
+    "impactBanner": {
+      "image": "/why-choose-office.jpg",
+      "imageAlt": "Security executive team coordinating enterprise risk governance and customer audits",
+      "eyebrow": "Fractional Security Leadership",
+      "heading": "Senior Security Leadership On Your Growth Schedule",
+      "description": "Scaling teams face enterprise security demands long before hiring a full-time executive. Your Virtual CISO joins leadership monthly, owns policy and roadmap execution, answers customer audits, and anchors incident readiness.",
+      "ctaLabel": "Engage a Virtual CISO",
+      "highlights": [
+        {
+          "label": "01 — Revenue Trust",
+          "title": "Customer Audit Support",
+          "description": "Confident, timely ownership of enterprise security questionnaires, vendor reviews, and risk ownership."
+        },
+        {
+          "label": "02 — Governance",
+          "title": "Calm Executive Direction",
+          "description": "Board-ready security reporting, incident playbooks, and pragmatic risk priorities aligned with growth."
+        }
+      ]
+    }
   },
   "live-attack-demonstration": {
     "slug": "live-attack-demonstration",
@@ -1661,14 +1757,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. We run the live demonstration both in person at company town halls and live over virtual video sessions."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Scenario tailoring and controlled lab prep take 1–2 weeks (or 2–4 weeks when paired with full company awareness rollouts), culminating in a high-impact 60 to 90 minute live show.",
-      "pricing": "We offer tailored packages, because a single town-hall demonstration for a startup team doesn't have the same scope as multi-region enterprise sessions.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Project-based pricing with transparent quotes. No hidden fees."
-    },
     "keywords": [
       "live attack demonstration",
       "security awareness",
@@ -1757,7 +1845,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/training-forensics-lab.jpg",
     "focusImageAlt": "Live security demonstration workstation illustrating realistic attack execution",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/cyber-summit-banner.jpg",
+      "imageAlt": "Live cybersecurity conference auditorium demonstrating real-world intrusion techniques",
+      "eyebrow": "Live Staged Breach Session",
+      "heading": "Watch One Click Compromise a Laptop—Remember It for Good",
+      "description": "Forget forgettable slide decks. In a controlled 60-to-90 minute live show tailored to your workplace, our testers compromise a staged laptop on screen so staff build lasting habits before clicking.",
+      "ctaLabel": "Schedule a Live Demo",
+      "highlights": [
+        {
+          "label": "01 — Impact",
+          "title": "Three Memorable Habits",
+          "description": "Staff leave knowing three clear security reflexes rather than thirty forgettable compliance rules."
+        },
+        {
+          "label": "02 — Q&A",
+          "title": "Ask the Ethical Hackers",
+          "description": "Open live Q&A directly with the practitioners running the attack demonstration."
+        }
+      ]
+    }
   },
   "phishing-simulation": {
     "slug": "phishing-simulation",
@@ -1856,14 +1964,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "You receive clear trend reports tracking click rates alongside reporting rates and response speed over time."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Initial campaign setup, allowlisting, and tailored scenario design run 2–4 weeks, followed by scheduled campaigns and trend reports across your preferred cadence.",
-      "pricing": "We offer tailored packages, because a compact team doesn't have the same user volume or department tracks as a complex enterprise organization.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Transparent campaign or annual program quotes. No hidden fees."
-    },
     "keywords": [
       "phishing simulation",
       "security awareness",
@@ -1952,7 +2052,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/cyber-security-audit.jpg",
     "focusImageAlt": "Staff phishing simulation campaign telemetry and reporting review",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/services/workstation-devices-banner.jpg",
+      "imageAlt": "Corporate desktop and mobile workstation representing real-world phishing delivery channels",
+      "eyebrow": "Realistic Campaign Conditioning",
+      "heading": "Practice on Harmless Simulations So Real Phish Stand Out",
+      "description": "We craft realistic scenarios matching your internal tools, invoices, delivery alerts, and tone. Employees who click receive a brief, constructive micro-lesson while leadership monitors reporting gains.",
+      "ctaLabel": "Launch a Phishing Campaign",
+      "highlights": [
+        {
+          "label": "01 — Micro-Lessons",
+          "title": "Coaching Without Blame",
+          "description": "Friendly instant feedback right after a click turns mistakes into quick, practical awareness."
+        },
+        {
+          "label": "02 — Telemetry",
+          "title": "Click & Report Trendlines",
+          "description": "Track both click reductions and fast reporting rates across departments over successive campaigns."
+        }
+      ]
+    }
   },
   "interactive-awareness-training": {
     "slug": "interactive-awareness-training",
@@ -2051,14 +2171,6 @@ export const CYBER_SUBROUTE_DETAILS = {
         "answer": "Yes. Every cohort includes clean completion logs and summary reporting ready for compliance and audit verification."
       }
     ],
-    "investmentSection": {
-      "heading": "What's the Timeline and Investment for True Security?",
-      "intro": "We believe in transparency, so you know exactly what to expect.",
-      "timeline": "Role mapping, tailored module setup, and initial cohort completion typically run 2–4 weeks, fitting seamlessly around busy engineering and operations schedules.",
-      "pricing": "We offer tailored packages, because a growing startup team doesn't have the same seat count or role tracks as a complex enterprise platform.",
-      "valueNote": "This isn't just a cost; it's an investment that prevents million-dollar breaches, avoids regulatory fines, and helps you close deals faster by proving your security.",
-      "pricingModel": "Transparent project or cohort-based quotes. No hidden fees."
-    },
     "keywords": [
       "interactive awareness training",
       "security awareness",
@@ -2147,7 +2259,27 @@ export const CYBER_SUBROUTE_DETAILS = {
     },
     "focusImage": "/training-secure-coding.jpg",
     "focusImageAlt": "Interactive role-based security training session for technical and business teams",
-    "focusImageAspect": "aspect-[16/10]"
+    "focusImageAspect": "aspect-[16/10]",
+    "impactBanner": {
+      "image": "/about-practice.jpg",
+      "imageAlt": "Bytes Encrypt security specialists facilitating role-based interactive awareness training",
+      "eyebrow": "Role-Based Interactive Labs",
+      "heading": "Training Tuned for Finance, Developers, and Managers",
+      "description": "Annual lectures fade within days. Short spot-the-scam rounds, scenario decisions, and friendly team challenges teach by doing—with finance facing invoice fraud, developers tackling secret leaks, and clean audit logs.",
+      "ctaLabel": "Design Your Training Track",
+      "highlights": [
+        {
+          "label": "01 — Role Tracks",
+          "title": "Built Around Daily Decisions",
+          "description": "Focused scenarios covering phishing, passwords, remote work, safe data sharing, and AI tool hygiene."
+        },
+        {
+          "label": "02 — Compliance",
+          "title": "Audit-Ready Participation Logs",
+          "description": "Complete cohort records ready for customer security reviews, ISO 27001, and SOC 2 evidence."
+        }
+      ]
+    }
   }
 };
 
