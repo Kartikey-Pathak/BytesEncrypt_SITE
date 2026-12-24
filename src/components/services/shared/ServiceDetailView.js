@@ -111,7 +111,9 @@ export default function ServiceDetailView({
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = "/about-practice.jpg";
                     }}
-                    className="w-full h-auto object-cover object-center aspect-[16/10]"
+                    className={`w-full h-auto object-cover object-center ${
+                      detail.heroImageAspect || "aspect-[16/10]"
+                    }`}
                   />
                 </div>
 
@@ -400,7 +402,9 @@ export default function ServiceDetailView({
                           e.currentTarget.src = "/about-practice.jpg";
                         }}
                         className={`w-full h-auto object-cover object-center ${
-                          detail.differenceSection.aspectClass || "aspect-[16/10]"
+                          detail.differenceSection.aspectClass ||
+                          detail.differenceSection.imageAspect ||
+                          "aspect-[16/10]"
                         }`}
                       />
                     </div>

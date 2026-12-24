@@ -9,6 +9,7 @@ export const TRAINING_SUBROUTE_DETAILS = {
       "A structured, hands-on program for colleges and career starters. Build a network, practice attack detection, and investigate digital evidence.",
     tagline: "From curious to capable, one lab at a time.",
     heroImage: "/training-forensics-lab.jpg",
+    heroImageAspect: "aspect-[4/3]",
     secondaryImage: "/marquee/forensics-lab.svg",
     overviewHeading: "Hands-on cybersecurity and forensics from both sides of the keyboard.",
     overviewParagraphs: [
@@ -122,8 +123,9 @@ export const TRAINING_SUBROUTE_DETAILS = {
       heading: "Practical labs instead of passive lectures",
       intro:
         "Slide-heavy courses leave graduates unable to inspect a packet capture or trace a real incident. Our labs build muscle memory.",
-      image: "/training-forensics-lab.jpg",
-      imageAlt: "Cybersecurity and digital forensics lab",
+      image: "/services/training-workshop-team.jpg",
+      imageAlt: "Students and instructors working together in a cybersecurity training workshop",
+      imageAspect: "aspect-[4/3]",
       comparisons: [
         {
           label: "Learning Method",
@@ -141,17 +143,31 @@ export const TRAINING_SUBROUTE_DETAILS = {
         },
       ],
     },
-    investmentSection: {
-      heading: "Flexible cohorts for colleges and institutions",
-      intro:
-        "Tailored to batch size, academic schedule, and onsite or virtual delivery preferences.",
-      timeline:
-        "Configurable from intensive workshops to multi-week semester-aligned programs.",
-      pricing:
-        "Cohort-based pricing scaled to participant count and lab duration.",
-      valueNote:
-        "Includes private practice lab environments, instructor guidance, and completion certificates.",
-      pricingModel: "Cohort-based workshop or multi-week program",
+    focusImage: "/services/training-network-lab.jpg",
+    focusImageAlt: "Network infrastructure and forensic lab environment for cybersecurity learners",
+    focusImageAspect: "aspect-[4/3]",
+    impactBanner: {
+      image: "/spotlight-labs.jpg",
+      imageAlt: "Cybersecurity and digital forensics private practice lab environment",
+      eyebrow: "Hands-On Academic & Career Cohorts",
+      heading: "Build Networks, Detect Attacks, and Trace Evidence",
+      description:
+        "Designed for colleges and career starters. Learners step inside private practice labs to build small networks, spot live attacks, and investigate digital evidence—with flexible workshop or multi-week pacing.",
+      ctaLabel: "Request Cohort Details",
+      highlights: [
+        {
+          label: "01 — Private Labs",
+          title: "Attack & Defense Environments",
+          description:
+            "Isolated hands-on environments where participants practice detection and evidence collection safely.",
+        },
+        {
+          label: "02 — Certification",
+          title: "Flexible Duration & Certificate",
+          description:
+            "Configurable from intensive multi-day workshops to multi-week programs with completion certificates.",
+        },
+      ],
     },
     advantagesSection: {
       heading: "Why colleges and career starters choose this program",
@@ -192,7 +208,8 @@ export const TRAINING_SUBROUTE_DETAILS = {
     metaDescription:
       "Intensive practical bootcamp covering reconnaissance, vulnerability exploitation concepts, capture-the-flag challenges, and professional security reporting.",
     tagline: "Learn to think like the person you're defending against.",
-    heroImage: "/why-choose-office.jpg",
+    heroImage: "/Ethical Hacking Bootcamp.jpg",
+    heroImageAspect: "aspect-[4/3]",
     secondaryImage: "/marquee/live-attack-demo.svg",
     overviewHeading: "Intensive offensive security practice in controlled labs.",
     overviewParagraphs: [
@@ -306,8 +323,9 @@ export const TRAINING_SUBROUTE_DETAILS = {
       heading: "Real methodology, not just running automated tools",
       intro:
         "Memorizing tool flags does not make an ethical hacker. Understanding how systems break and how to communicate risk does.",
-      image: "/why-choose-office.jpg",
-      imageAlt: "Ethical hacking bootcamp lab session",
+      image: "/services/threat-workstation.png",
+      imageAlt: "Offensive security workstation for ethical hacking bootcamp",
+      imageAspect: "aspect-[4/3]",
       comparisons: [
         {
           label: "Skill Progression",
@@ -325,17 +343,31 @@ export const TRAINING_SUBROUTE_DETAILS = {
         },
       ],
     },
-    investmentSection: {
-      heading: "Bootcamp scheduling & cohort options",
-      intro:
-        "Available for university cohorts, IT teams, and focused training groups.",
-      timeline:
-        "Intensive bootcamp format with dedicated lab time and instructor walkthroughs.",
-      pricing:
-        "Tailored to cohort size and delivery format (onsite or virtual).",
-      valueNote:
-        "Includes controlled CTF lab access and reporting templates.",
-      pricingModel: "Cohort-based bootcamp program",
+    focusImage: "/services/live-attack-demonstration.jpg",
+    focusImageAlt: "Controlled offensive security and capture-the-flag bootcamp demonstration",
+    focusImageAspect: "aspect-[4/3]",
+    impactBanner: {
+      image: "/services/training-cyber-terminal.jpg",
+      imageAlt: "Ethical hacking terminal and progressive capture-the-flag lab environment",
+      eyebrow: "Cohort-Based Bootcamp Program",
+      heading: "Bootcamp Scheduling & Cohort Options",
+      description:
+        "Available for university cohorts, IT teams, and focused training groups. Intensive offensive security practice combining controlled CTF labs with professional security reporting.",
+      ctaLabel: "Request a Transparent Quote",
+      highlights: [
+        {
+          label: "01 — Timeline",
+          title: "Predictable Schedule",
+          description:
+            "Intensive bootcamp format with dedicated lab time and instructor walkthroughs.",
+        },
+        {
+          label: "02 — Scope",
+          title: "Tailored Cohort Delivery",
+          description:
+            "Tailored to cohort size and delivery format (onsite or virtual), including controlled CTF lab access and reporting templates.",
+        },
+      ],
     },
     advantagesSection: {
       heading: "What makes our Ethical Hacking Bootcamp stand out",
@@ -379,6 +411,7 @@ export const TRAINING_SUBROUTE_DETAILS = {
     tagline:
       "Fewer bugs reach production when developers know how they're exploited.",
     heroImage: "/training-secure-coding.jpg",
+    heroImageAspect: "aspect-[4/3]",
     secondaryImage: "/marquee/code-review.svg",
     overviewHeading: "Developer training built around real code, not abstract compliance rules.",
     overviewParagraphs: [
@@ -492,8 +525,9 @@ export const TRAINING_SUBROUTE_DETAILS = {
       heading: "Training developers actually respect",
       intro:
         "Engineers tune out generic compliance videos. Putting a vulnerable app in their hands changes how they write code.",
-      image: "/training-secure-coding.jpg",
-      imageAlt: "Developers practicing secure coding and code review",
+      image: "/services/code-review-banner.jpg",
+      imageAlt: "Dual developer displays during secure code review training",
+      imageAspect: "aspect-[4/3]",
       comparisons: [
         {
           label: "Relevance to Daily Work",
@@ -511,17 +545,31 @@ export const TRAINING_SUBROUTE_DETAILS = {
         },
       ],
     },
-    investmentSection: {
-      heading: "Tailored workshops for engineering teams",
-      intro:
-        "Structured around team size, tech stack, and preferred delivery format.",
-      timeline:
-        "Available as focused workshops or multi-session Secure SDLC series.",
-      pricing:
-        "Team-based pricing based on cohort size and stack customization.",
-      valueNote:
-        "Includes intentionally vulnerable lab environments and stack-aligned exercises.",
-      pricingModel: "Team workshop or multi-session program",
+    focusImage: "/services/training-pair-coding.jpg",
+    focusImageAlt: "Developers collaborating on secure code review and remediation",
+    focusImageAspect: "aspect-[4/3]",
+    impactBanner: {
+      image: "/services/code-screen-banner.jpg",
+      imageAlt: "Source code and secure SDLC pipeline reviewed during developer training",
+      eyebrow: "Stack-Matched Developer Training",
+      heading: "Tailored Workshops for Engineering Teams",
+      description:
+        "Structured around team size, tech stack, and preferred delivery format. Developers exploit vulnerabilities in intentionally vulnerable apps, write fixes in their own languages, and embed security into the SDLC.",
+      ctaLabel: "Book an Engineering Workshop",
+      highlights: [
+        {
+          label: "01 — Tech Stack",
+          title: "Your Languages & Frameworks",
+          description:
+            "Exercises and remediation patterns adapted to the languages and frameworks your engineers ship daily.",
+        },
+        {
+          label: "02 — Format",
+          title: "Focused or Multi-Session",
+          description:
+            "Available as intensive workshops or multi-session Secure SDLC series delivered onsite or virtually.",
+        },
+      ],
     },
     advantagesSection: {
       heading: "Why engineering teams value our Secure Coding program",
@@ -563,6 +611,7 @@ export const TRAINING_SUBROUTE_DETAILS = {
       "Controlled demonstrations and hands-on exercises covering prompt injection, data leakage, tool misuse, and defensive guardrails for AI systems.",
     tagline: "Break an AI model before it breaks your reputation.",
     heroImage: "/training-ai-lab.jpg",
+    heroImageAspect: "aspect-[4/3]",
     secondaryImage: "/marquee/ai-pentest.svg",
     overviewHeading: "Hands-on AI security from attack demonstration to hardened defense.",
     overviewParagraphs: [
@@ -675,8 +724,9 @@ export const TRAINING_SUBROUTE_DETAILS = {
       heading: "Beyond high-level AI hype and warnings",
       intro:
         "Teams don't need abstract warnings about AI risk—they need to see how an assistant breaks and how to harden it.",
-      image: "/training-ai-lab.jpg",
-      imageAlt: "AI and LLM security workshop lab",
+      image: "/services/training-workshop-team.jpg",
+      imageAlt: "Technical team participating in an AI and LLM security workshop",
+      imageAspect: "aspect-[4/3]",
       comparisons: [
         {
           label: "Hands-On Depth",
@@ -694,17 +744,31 @@ export const TRAINING_SUBROUTE_DETAILS = {
         },
       ],
     },
-    investmentSection: {
-      heading: "Workshop scheduling & format",
-      intro:
-        "Designed as a focused, high-impact workshop for technical teams.",
-      timeline:
-        "Delivered as an intensive workshop with live demonstrations and guided lab sessions.",
-      pricing:
-        "Cohort-based pricing for onsite or virtual team delivery.",
-      valueNote:
-        "Includes access to vulnerable and hardened AI lab environments and guardrail guides.",
-      pricingModel: "Focused team workshop",
+    focusImage: "/services/ai-penetration-testing.jpg",
+    focusImageAlt: "Engineers testing AI assistants for prompt injection and data leakage",
+    focusImageAspect: "aspect-[4/3]",
+    impactBanner: {
+      image: "/dev-cloud-hardening.jpg",
+      imageAlt: "AI and LLM security workshop environment with live attack and guardrail labs",
+      eyebrow: "Focused AI Security Workshop",
+      heading: "Break & Harden AI Assistants in Live Labs",
+      description:
+        "Designed as a focused, high-impact workshop for technical teams. Explore prompt injection, data leakage, and tool misuse through live demonstrations, then compare vulnerable and hardened AI assistants.",
+      ctaLabel: "Schedule an AI Security Workshop",
+      highlights: [
+        {
+          label: "01 — Live Labs",
+          title: "Vulnerable vs. Hardened",
+          description:
+            "Guided exercises comparing unprotected AI assistants against hardened implementations with guardrails.",
+        },
+        {
+          label: "02 — Policies",
+          title: "Safe AI Adoption Guides",
+          description:
+            "Practical guardrail patterns and organizational policies delivered onsite or virtually for your team.",
+        },
+      ],
     },
     advantagesSection: {
       heading: "Why teams choose our AI & LLM Security Workshop",
@@ -745,7 +809,8 @@ export const TRAINING_SUBROUTE_DETAILS = {
     metaDescription:
       "Customized cybersecurity training for executives, IT teams, developers, and general employees—delivered onsite or online.",
     tagline: "One program, tuned for each audience in your company.",
-    heroImage: "/about-practice.jpg",
+    heroImage: "/services/training-corporate-seminar.jpg",
+    heroImageAspect: "aspect-[4/3]",
     secondaryImage: "/services/interactive-awareness-training.svg",
     overviewHeading: "Role-based security training tailored to every part of your organization.",
     overviewParagraphs: [
@@ -861,6 +926,7 @@ export const TRAINING_SUBROUTE_DETAILS = {
         "Generic awareness videos bore engineers and overwhelm non-technical staff. Tuning the message to each role drives real behavior change.",
       image: "/about-practice.jpg",
       imageAlt: "Corporate cybersecurity training session",
+      imageAspect: "aspect-[4/3]",
       comparisons: [
         {
           label: "Audience Fit",
@@ -878,17 +944,31 @@ export const TRAINING_SUBROUTE_DETAILS = {
         },
       ],
     },
-    investmentSection: {
-      heading: "Flexible corporate delivery and reporting",
-      intro:
-        "Scoped to your organization's team structure, track count, and onsite or virtual schedule.",
-      timeline:
-        "Rapid needs assessment followed by scheduled role-based sessions and summary reporting.",
-      pricing:
-        "Tailored to organization size, number of role tracks, and delivery format.",
-      valueNote:
-        "Includes needs assessment, role-customized curriculum, knowledge checks, and leadership summary.",
-      pricingModel: "Customized corporate training engagement",
+    focusImage: "/services/training-executive-briefing.jpg",
+    focusImageAlt: "Corporate security training session tailored for leadership and operational teams",
+    focusImageAspect: "aspect-[4/3]",
+    impactBanner: {
+      image: "/services/compliance-boardroom-banner.jpg",
+      imageAlt: "Enterprise security briefing and role-based corporate training program",
+      eyebrow: "Role-Based Corporate Training",
+      heading: "Flexible Corporate Delivery & Leadership Reporting",
+      description:
+        "Scoped to your organization's team structure, track count, and onsite or virtual schedule. Every audience—executives, IT teams, developers, and staff—receives relevant, practical guidance.",
+      ctaLabel: "Design Your Corporate Program",
+      highlights: [
+        {
+          label: "01 — Role Tracks",
+          title: "Tuned for Every Audience",
+          description:
+            "Upfront training needs assessment followed by separate modules for executives, IT, developers, and staff.",
+        },
+        {
+          label: "02 — Reporting",
+          title: "Assessments & Summary Reports",
+          description:
+            "Participant knowledge assessments paired with clear management summary reports for leadership visibility.",
+        },
+      ],
     },
     advantagesSection: {
       heading: "Why organizations choose role-tuned corporate training",
