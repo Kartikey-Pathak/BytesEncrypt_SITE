@@ -5,11 +5,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AiMail01Icon,
   ArrowDown01Icon,
-  BadgeCheckFreeIcons,
-  BadgeCheckIcon,
-  CircleCheck,
-  CircleCheckBigIcon,
-  CircleCheckIcon,
+  HappyIcon,
+  SmileIcon,
 } from "@hugeicons/core-free-icons";
 import { CYBER_GROUPS, CYBER_SERVICES } from "@/data/services";
 import { prefersReducedMotion } from "@/lib/animations";
@@ -278,14 +275,15 @@ export default function CyberSecurityServices() {
                     {CATEGORIES.map((cat) => (
                       <div
                         key={cat.id}
-                        className="flex items-center gap-2 text-sm font-medium text-[#081C44]"
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#081C44]"
                       >
-                        <HugeiconsIcon
-                          icon={CircleCheckIcon}
-                          size={25}
-                          strokeWidth={1.75}
-                          className="text-white bg-gray-600 rounded-full shrink-0"
-                        />
+                        <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0">
+                          <HugeiconsIcon
+                            icon={SmileIcon}
+                            size={16}
+                            strokeWidth={1.9}
+                          />
+                        </span>
                         <span>{cat.title}</span>
                       </div>
                     ))}
@@ -385,14 +383,15 @@ export default function CyberSecurityServices() {
                                 <a
                                   href="#contact"
                                   onClick={() => setQuoteService(s.title)}
-                                  className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#1F6FE5] hover:underline"
+                                  className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-[#1F6FE5] hover:underline"
                                 >
-                                  <HugeiconsIcon
-                                    icon={CircleCheckIcon}
-                                    size={18}
-                                    strokeWidth={1.75}
-                                    className="text-white bg-gray-600 rounded-full shrink-0"
-                                  />
+                                  <span className="inline-flex h-6 w-6 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0">
+                                    <HugeiconsIcon
+                                      icon={HappyIcon}
+                                      size={14}
+                                      strokeWidth={1.9}
+                                    />
+                                  </span>
                                   <span>{s.title}</span>
                                 </a>
                               </li>

@@ -7,7 +7,8 @@ import {
   AiMail01Icon,
   ArrowDown01Icon,
   ArrowRight01Icon,
-  CircleCheckIcon,
+  HappyIcon,
+  SmileIcon,
 } from "@hugeicons/core-free-icons";
 import ServiceCard from "@/components/services/cyber-security/ServiceCard";
 import ServiceCategoryCard from "./ServiceCategoryCard";
@@ -205,14 +206,15 @@ export default function ServicePillarView({
                     {cards.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center gap-2 text-sm font-medium text-[#081C44]"
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#081C44]"
                       >
-                        <HugeiconsIcon
-                          icon={CircleCheckIcon}
-                          size={25}
-                          strokeWidth={1.75}
-                          className="text-white bg-gray-600 rounded-full shrink-0"
-                        />
+                        <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0">
+                          <HugeiconsIcon
+                            icon={SmileIcon}
+                            size={16}
+                            strokeWidth={1.9}
+                          />
+                        </span>
                         <span>{item.title}</span>
                       </div>
                     ))}
@@ -302,18 +304,19 @@ export default function ServicePillarView({
                             {item.shortDescription || item.story}
                           </p>
                           {item.highlights && (
-                            <ul className="mt-4 space-y-2">
+                            <ul className="mt-4 space-y-2.5">
                               {item.highlights.map((h) => (
                                 <li
                                   key={h}
-                                  className="flex items-start gap-2 text-xs sm:text-[13px] text-[#5D687D] leading-relaxed"
+                                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#5D687D] leading-relaxed"
                                 >
-                                  <HugeiconsIcon
-                                    icon={CircleCheckIcon}
-                                    size={18}
-                                    strokeWidth={1.75}
-                                    className="text-white bg-gray-600 rounded-full shrink-0"
-                                  />
+                                  <span className="inline-flex h-6 w-6 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0">
+                                    <HugeiconsIcon
+                                      icon={HappyIcon}
+                                      size={14}
+                                      strokeWidth={1.9}
+                                    />
+                                  </span>
                                   <span>{h}</span>
                                 </li>
                               ))}

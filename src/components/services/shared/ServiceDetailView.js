@@ -5,7 +5,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   AiMail01Icon,
   ArrowLeft01Icon,
-  CircleCheckIcon,
+  HappyIcon,
+  SmileIcon,
 } from "@hugeicons/core-free-icons";
 import Navbar from "@/components/Navbar";
 import ServiceBanner from "@/components/services/shared/ServiceBanner";
@@ -127,18 +128,19 @@ export default function ServiceDetailView({
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
                       {highlightsHeading}
                     </h3>
-                    <ul className="space-y-3 pt-1">
+                    <ul className="space-y-3.5 pt-1">
                       {detail.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex items-start gap-2.5 text-sm text-[#081C44] leading-relaxed"
+                          className="flex items-start gap-3 text-sm text-[#081C44] leading-relaxed"
                         >
-                          <HugeiconsIcon
-                            icon={CircleCheckIcon}
-                            size={20}
-                            strokeWidth={1.75}
-                            className="text-white bg-gray-600 rounded-full shrink-0 mt-0.5"
-                          />
+                          <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0 mt-0.5">
+                            <HugeiconsIcon
+                              icon={SmileIcon}
+                              size={16}
+                              strokeWidth={1.9}
+                            />
+                          </span>
                           <span>{highlight}</span>
                         </li>
                       ))}
@@ -149,18 +151,19 @@ export default function ServiceDetailView({
                     <h3 className="font-display text-base sm:text-lg font-bold text-[#081C44]">
                       {detail.deliverablesHeading}
                     </h3>
-                    <ul className="space-y-3 pt-1">
+                    <ul className="space-y-3.5 pt-1">
                       {detail.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-[#5D687D] leading-relaxed"
+                          className="flex items-start gap-3 text-sm text-[#5D687D] leading-relaxed"
                         >
-                          <HugeiconsIcon
-                            icon={CircleCheckIcon}
-                            size={20}
-                            strokeWidth={1.75}
-                            className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
-                          />
+                          <span className="inline-flex h-7 w-7 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0 mt-0.5">
+                            <HugeiconsIcon
+                              icon={HappyIcon}
+                              size={16}
+                              strokeWidth={1.9}
+                            />
+                          </span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -365,12 +368,13 @@ export default function ServiceDetailView({
                         key={item.title}
                         className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
                       >
-                        <HugeiconsIcon
-                          icon={CircleCheckIcon}
-                          size={20}
-                          strokeWidth={1.8}
-                          className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
-                        />
+                        <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0 mt-0.5">
+                          <HugeiconsIcon
+                            icon={SmileIcon}
+                            size={16}
+                            strokeWidth={1.9}
+                          />
+                        </span>
                         <div>
                           <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
                             {item.title}
@@ -429,12 +433,13 @@ export default function ServiceDetailView({
                           key={item.label}
                           className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
                         >
-                          <HugeiconsIcon
-                            icon={CircleCheckIcon}
-                            size={20}
-                            strokeWidth={1.8}
-                            className="text-white bg-[#1F6FE5] rounded-full shrink-0 mt-0.5"
-                          />
+                          <span className="inline-flex h-7 w-7 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0 mt-0.5">
+                            <HugeiconsIcon
+                              icon={HappyIcon}
+                              size={16}
+                              strokeWidth={1.9}
+                            />
+                          </span>
                           <div>
                             <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
                               {item.label}

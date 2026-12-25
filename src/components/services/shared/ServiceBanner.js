@@ -39,7 +39,7 @@ export default function ServiceBanner({
   return (
     <section
       ref={bannerRef}
-      className="relative bg-[#001F54] text-white overflow-hidden"
+      className="relative bg-[#12151B] text-white overflow-hidden"
     >
       <SafeImage
         src={imageSrc}
@@ -47,11 +47,11 @@ export default function ServiceBanner({
         alt={imageAlt}
         preload
         sizes="100vw"
-        className="object-cover object-center opacity-30 select-none"
+        className="object-cover object-center opacity-50 select-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#001F54]/75"
+        className="absolute inset-0 bg-gradient-to-b from-[#0D0F14]/70 via-[#12151B]/65 to-[#14171F]/80"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 text-center">
@@ -69,27 +69,29 @@ export default function ServiceBanner({
         >
           <Link
             href="/"
-            className="text-blue-100 hover:text-white transition-colors"
+            className="text-zinc-300 hover:text-white transition-colors"
           >
             Home
           </Link>
           {parentBreadcrumb && (
             <>
-              <span aria-hidden="true" className="text-blue-100/70">
+              <span aria-hidden="true" className="text-zinc-400">
                 &gt;
               </span>
               <Link
                 href={parentBreadcrumb.href}
-                className="text-blue-100 hover:text-white transition-colors"
+                className="text-zinc-300 hover:text-white transition-colors"
               >
                 {parentBreadcrumb.label}
               </Link>
             </>
           )}
-          <span aria-hidden="true" className="text-blue-100/70">
+          <span aria-hidden="true" className="text-zinc-400">
             &gt;
           </span>
-          <span className="text-[#3B82F6]">{breadcrumbLabel || title}</span>
+          <span className="text-white font-semibold">
+            {breadcrumbLabel || title}
+          </span>
         </nav>
       </div>
     </section>

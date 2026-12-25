@@ -138,7 +138,7 @@ export default function ContactSection({ preselectedService }) {
       {/* Deep Midnight Navy Contact Section matching Page 3 */}
       <section
         id="contact"
-        className="relative overflow-hidden bg-[#081B44] text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
+        className="relative overflow-hidden bg-black text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
       >
         {/* Subtle Architectural Wireframe Pattern Top-Right */}
         <svg

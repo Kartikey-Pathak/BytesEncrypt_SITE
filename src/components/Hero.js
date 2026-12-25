@@ -7,13 +7,14 @@ import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import GlobalThreatMapCard from "./GlobalThreatMapCard";
+import { CYBER_CARD_THEMES } from "@/components/services/cyber-security/cyberCardThemes";
 
 const STACK_MARKS = [
-  "PENETRATION TESTING",
-  "SOFTWARE DEVELOPMENT ",
-  "AI SECURITY",
-  "CLOUD & DEVSECOPS",
-  "CYBER TRAINING",
+  { label: "PENETRATION TESTING", theme: "indigo" },
+  { label: "SOFTWARE DEVELOPMENT", theme: "sky" },
+  { label: "AI SECURITY", theme: "lilac" },
+  { label: "CLOUD & DEVSECOPS", theme: "mint" },
+  { label: "CYBER TRAINING", theme: "peach" },
 ];
 
 export default function Hero() {
@@ -205,15 +206,19 @@ export default function Hero() {
             technology and developing real-world security skills.
           </p> */}
 
-          <div className="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-4">
-            {STACK_MARKS.map((mark) => (
-              <span
-                key={mark}
-                className="font-display text-xs sm:text-sm font-extrabold tracking-[0.12em] shadow-blue-500 shadow-2xl text-[#0B4FF0] select-none"
-              >
-                {mark}
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-3">
+            {STACK_MARKS.map(({ label, theme }) => {
+              const palette =
+                CYBER_CARD_THEMES[theme] || CYBER_CARD_THEMES.indigo;
+              return (
+                <span
+                  key={label}
+                  className={`font-display text-xs sm:text-sm font-extrabold tracking-[0.12em] rounded-full border px-4 py-1.5 shadow-[0_8px_22px_-10px_rgba(15,23,42,0.18)] transition-all duration-300 select-none ${palette.cardClass} ${palette.categoryClass}`}
+                >
+                  {label}
+                </span>
+              );
+            })}
           </div>
         </div>
       </div>

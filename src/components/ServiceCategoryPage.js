@@ -7,8 +7,8 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
   Book02Icon,
-  CircleCheckIcon,
   Shield01Icon,
+  SmileIcon,
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
 import { CYBER_GROUPS, PILLARS, SERVICES } from "@/data/services";
@@ -297,12 +297,13 @@ export default function ServiceCategoryPage({ pillarId }) {
                               key={highlight}
                               className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-[#F8FAFF] px-3.5 py-3 text-sm text-[#081C44]"
                             >
-                              <HugeiconsIcon
-                                icon={CircleCheckIcon}
-                                size={20}
-                                strokeWidth={1.75}
-                                className="text-white bg-gray-600 rounded-full shrink-0"
-                              />
+                              <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0">
+                                <HugeiconsIcon
+                                  icon={SmileIcon}
+                                  size={16}
+                                  strokeWidth={1.9}
+                                />
+                              </span>
                               <span>{highlight}</span>
                             </li>
                           ))}

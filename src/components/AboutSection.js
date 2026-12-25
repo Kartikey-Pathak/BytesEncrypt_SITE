@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import SafeImage from "@/components/ui/SafeImage";
+import { CYBER_CARD_THEMES } from "@/components/services/cyber-security/cyberCardThemes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,16 +16,22 @@ const PROGRESS_ITEMS = [
     label: "Offensive Security & Security Consulting",
     badge: "Test & Advise",
     widthClass: "w-[88%]",
+    theme: "indigo",
+    trackClass: "bg-[#EEECFA]",
   },
   {
     label: "Secure Software Development & DevSecOps",
     badge: "Build & Protect",
     widthClass: "w-[80%]",
+    theme: "sky",
+    trackClass: "bg-[#E8F2FE]",
   },
   {
     label: "Cybersecurity & Digital Forensics Training",
     badge: "Learn by Doing",
     widthClass: "w-[92%]",
+    theme: "peach",
+    trackClass: "bg-[#FBEDE0]",
   },
 ];
 
@@ -131,28 +138,36 @@ export default function AboutSection() {
               organizations identify risks and build with confidence.
             </p>
 
-            {/* 3 Blue Progress Bars with Blue Pill Badges */}
+            {/* 3 Colored Progress Bars with Matching Pill Badges */}
             <div className="mt-8 space-y-6">
-              {PROGRESS_ITEMS.map((item, index) => (
-                <div key={item.label}>
-                  <div className="flex items-center justify-between gap-3 mb-2">
-                    <span className="text-xs sm:text-sm font-semibold text-[#081C44]">
-                      {item.label}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#0B4FF0] text-white text-[10px] font-bold shrink-0">
-                      {item.badge}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+              {PROGRESS_ITEMS.map((item, index) => {
+                const palette =
+                  CYBER_CARD_THEMES[item.theme] || CYBER_CARD_THEMES.indigo;
+                return (
+                  <div key={item.label}>
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-xs sm:text-sm font-semibold text-[#081C44]">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full bg-gradient-to-r ${palette.hoverGrad} text-white text-[10px] font-bold shrink-0 shadow-xs`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
                     <div
-                      ref={(el) => {
-                        progressBarRefs.current[index] = el;
-                      }}
-                      className={`h-full rounded-full bg-[#0B4FF0] ${item.widthClass}`}
-                    />
+                      className={`h-2 w-full rounded-full ${item.trackClass} overflow-hidden`}
+                    >
+                      <div
+                        ref={(el) => {
+                          progressBarRefs.current[index] = el;
+                        }}
+                        className={`h-full rounded-full bg-gradient-to-r ${palette.hoverGrad} ${item.widthClass}`}
+                      />
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-8">

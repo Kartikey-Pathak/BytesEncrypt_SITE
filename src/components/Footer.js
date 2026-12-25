@@ -46,7 +46,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#001F54] text-white border-t border-white/10 pt-12 pb-6">
+    <footer className="bg-black text-white border-t border-white/10 pt-12 pb-6">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Newsletter Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-white/10">

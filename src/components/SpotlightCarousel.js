@@ -3,12 +3,14 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CLIENT_REVIEWS = [
   {
     id: "retail-pentest",
+    theme: "indigo",
     initial: "R",
     name: "Product Engineering",
     location: "Retail & eCommerce",
@@ -19,6 +21,7 @@ const CLIENT_REVIEWS = [
   },
   {
     id: "saas-web-api",
+    theme: "sky",
     initial: "S",
     name: "Platform Team",
     location: "SaaS & Cloud",
@@ -29,6 +32,7 @@ const CLIENT_REVIEWS = [
   },
   {
     id: "campus-forensics",
+    theme: "mint",
     initial: "L",
     name: "Engineering Cohort",
     location: "Campus Live Labs",
@@ -39,6 +43,7 @@ const CLIENT_REVIEWS = [
   },
   {
     id: "corporate-awareness",
+    theme: "peach",
     initial: "O",
     name: "Operations & Finance",
     location: "Corporate Security",
@@ -122,41 +127,51 @@ export default function SpotlightCarousel() {
           </p>
         </div>
 
-        {/* 4-Column Review Cards matching uploaded reference */}
+        {/* 4-Column Review Cards with Pastel Surfaces & Colored GSAP Hover Fill */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-          {CLIENT_REVIEWS.map((review) => (
-            <article
+          {CLIENT_REVIEWS.map((review, idx) => (
+            <PastelHoverCard
               key={review.id}
-              className="rounded-xl border border-slate-100 bg-white p-6 shadow-[0_14px_45px_-12px_rgba(15,23,42,0.08)] hover:border-[#0B4FF0]/35 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              theme={review.theme}
+              index={idx}
+              className="p-6 h-full"
             >
-              <div>
-                <StarRow count={review.stars} />
+              {(palette) => (
+                <>
+                  <div>
+                    <StarRow count={review.stars} />
 
-                <p className="mt-4 text-sm text-[#5D687D] leading-relaxed">
-                  &ldquo;{review.quote}&rdquo;
-                </p>
-              </div>
-
-              <div>
-                <div className="mt-6 flex items-center gap-3">
-                  <span className="h-10 w-10 rounded-full bg-[#0B4FF0] text-white font-display text-sm font-bold flex items-center justify-center shrink-0">
-                    {review.initial}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-bold text-[#081C44] truncate">
-                      {review.name}
-                    </p>
-                    <p className="text-xs text-[#5D687D] truncate">
-                      {review.location}
+                    <p className="mt-4 text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                      &ldquo;{review.quote}&rdquo;
                     </p>
                   </div>
-                </div>
 
-                <div className="mt-4 pt-3.5 border-t border-slate-100 text-[11px] font-medium text-slate-400">
-                  {review.serviceTag}
-                </div>
-              </div>
-            </article>
+                  <div>
+                    <div className="mt-6 flex items-center gap-3">
+                      <span
+                        className={`h-10 w-10 rounded-full bg-gradient-to-br ${palette.hoverGrad} text-white group-hover:bg-none group-hover:bg-white group-hover:text-[#081C44] font-display text-sm font-bold flex items-center justify-center shrink-0 transition-all duration-300 shadow-xs`}
+                      >
+                        {review.initial}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-bold text-[#081C44] group-hover:text-white truncate transition-colors duration-300">
+                          {review.name}
+                        </p>
+                        <p className="text-xs text-[#435066] group-hover:text-white/80 truncate transition-colors duration-300">
+                          {review.location}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`mt-4 pt-3.5 border-t border-[#081C44]/10 group-hover:border-white/20 text-[11px] font-semibold ${palette.categoryClass} group-hover:text-white transition-colors duration-300`}
+                    >
+                      {review.serviceTag}
+                    </div>
+                  </div>
+                </>
+              )}
+            </PastelHoverCard>
           ))}
         </div>
       </div>

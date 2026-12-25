@@ -161,7 +161,7 @@ async function BlogDetailContent({ params }) {
       )}
 
       {/* Editorial Article Hero */}
-      <section className="relative bg-[#001F54] text-white overflow-hidden">
+      <section className="relative bg-[#12151B] text-white overflow-hidden">
         <img
           src={
             blog.contentType === "image" && blog.imageUrl
@@ -169,29 +169,34 @@ async function BlogDetailContent({ params }) {
               : "/why-choose-office.jpg"
           }
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-20 select-none"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-40 select-none"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#001F54]/80" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#0D0F14]/75 via-[#12151B]/70 to-[#14171F]/85"
+        />
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-blue-100"
+            className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-zinc-300"
           >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <span aria-hidden="true" className="text-blue-100/60">
+            <span aria-hidden="true" className="text-zinc-400">
               &gt;
             </span>
             <Link href="/blogs" className="hover:text-white transition-colors">
               Blogs
             </Link>
-            <span aria-hidden="true" className="text-blue-100/60">
+            <span aria-hidden="true" className="text-zinc-400">
               &gt;
             </span>
-            <span className="text-[#3B82F6] line-clamp-1">{blog.title}</span>
+            <span className="text-white font-semibold line-clamp-1">
+              {blog.title}
+            </span>
           </nav>
 
           {/* Main Title & Short Description */}
