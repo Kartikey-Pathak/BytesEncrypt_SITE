@@ -1,167 +1,167 @@
 export const SOFTWARE_SUBROUTE_DETAILS = {
   "secure-web-applications": {
     "slug": "secure-web-applications",
-    "title": "Secure Web Applications",
+    "title": "Web Applications",
     "category": "Software Development",
-    "metaTitle": "Secure Web Applications | Software Development | Bytes Encrypt",
-    "metaDescription": "Customer portals, dashboards, booking platforms, and SaaS products built with authentication, roles, data protection, and pre-launch security testing.",
-    "tagline": "Built by the people who know how websites get broken.",
+    "metaTitle": "Web Applications | Software Development | Bytes Encrypt",
+    "metaDescription": "Custom customer portals, dashboards, booking platforms, and SaaS web applications built with modern frameworks, clean UX, and reliable architecture.",
+    "tagline": "Custom customer portals, dashboards, and SaaS platforms built to scale.",
     "heroImage": "/services/web-mobile-workspace.jpg",
     "secondaryImage": "/marquee/secure-web-mobile.svg",
-    "overviewHeading": "Web applications engineered with security from sprint one.",
+    "overviewHeading": "Modern web applications engineered for speed, usability, and scale.",
     "overviewParagraphs": [
-      "Customer portals, dashboards, booking platforms and SaaS products are built using modern frameworks with authentication, roles, data protection and logging designed from the first sprint.",
-      "Instead of bolting on security checks at the end of a project, our engineering and offensive security teams work together from initial planning through pre-launch testing and clean handover."
+      "We design and build custom customer portals, internal dashboards, booking platforms, and multi-tenant SaaS products tailored directly to your workflows and business goals.",
+      "From product discovery and UI/UX prototyping to frontend, backend, automated QA, and cloud deployment, one integrated engineering team takes your web application from idea to reliable production release."
     ],
     "highlights": [
-      "Planning, UI/UX design, frontend and backend development.",
-      "Secure authentication, permissions and session handling.",
-      "Pre-launch security testing.",
-      "Clean documentation and proper handover."
+      "Product discovery, UI/UX wireframing, and responsive interface design.",
+      "Modern frontend & full-stack engineering with React, Next.js, and TypeScript.",
+      "Automated QA testing, performance tuning, and smooth cloud deployment.",
+      "Full source code ownership, documentation, and structured team handover."
     ],
-    "focusHeading": "Core engineering & security layers",
-    "focusDescription": "Every web application is designed to resist common attack paths while remaining fast, maintainable, and intuitive for your users.",
+    "focusHeading": "Core web engineering capabilities",
+    "focusDescription": "Every web application is architected for fast page loads, intuitive user journeys, and clean long-term maintainability.",
     "focusAreas": [
       {
-        "title": "Planning & UI/UX Architecture",
-        "description": "Structured product planning, threat modeling, and interface design before a single feature is shipped."
+        "title": "Discovery & UI/UX Architecture",
+        "description": "User journey mapping, wireframes, design systems, and clickable prototypes aligned to real customer workflows."
       },
       {
-        "title": "Authentication & Session Integrity",
-        "description": "Secure sign-in flows, MFA support, password reset protections, and strict session lifecycle controls."
+        "title": "Frontend Engineering",
+        "description": "Responsive, accessible interfaces built with React, Next.js, and modern state management for instant interactions."
       },
       {
-        "title": "Role-Based Access Control",
-        "description": "Server-enforced permissions and tenant boundaries so users only see and act on authorized data."
+        "title": "Application Backend & Data Models",
+        "description": "Structured business logic, relational database schemas, user roles, and reliable background workflows."
       },
       {
-        "title": "Data Protection & Audit Logging",
-        "description": "Encrypted sensitive fields, input validation, and structured activity logs for operational visibility."
+        "title": "Third-Party & SaaS Integrations",
+        "description": "Seamless connections to payment gateways, CRMs, analytics tools, email services, and internal systems."
       },
       {
-        "title": "Pre-Launch Security Testing",
-        "description": "Dedicated manual security testing before production release to catch logic flaws and misconfigurations."
+        "title": "Automated QA & Performance Tuning",
+        "description": "End-to-end test suites, Core Web Vitals optimization, caching strategies, and cross-browser validation."
       },
       {
         "title": "Documentation & Team Handover",
-        "description": "Clean architecture notes, deployment guides, and maintainable codebases your internal team can own."
+        "description": "Clean Git repositories, architecture diagrams, setup guides, and walkthroughs for your internal developers."
       }
     ],
-    "methodologyHeading": "How we build secure web applications",
-    "methodologyDescription": "A clear, sprint-based delivery process with security validation built into every milestone.",
+    "methodologyHeading": "How we build web applications",
+    "methodologyDescription": "An agile, sprint-based delivery process with working staging demos at every milestone.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Planning & Threat Modeling",
-        "description": "We map user roles, workflows, and data sensitivity to design security controls before writing code."
+        "title": "Discovery & System Design",
+        "description": "We map user workflows, product scope, database schemas, and UI/UX prototypes before sprint one begins."
       },
       {
         "step": "02",
-        "title": "UI/UX & Full-Stack Build",
-        "description": "One integrated team builds the frontend, backend, authentication, and logging on modern frameworks."
+        "title": "Agile Full-Stack Sprints",
+        "description": "Our engineers build frontend views, backend APIs, and integrations in focused two-week sprints with regular demos."
       },
       {
         "step": "03",
-        "title": "Pre-Launch Security Testing",
-        "description": "Our security engineers test the application like an attacker and verify fixes before go-live."
+        "title": "QA & Performance Validation",
+        "description": "We run automated tests, cross-device checks, and load validation for a fast, dependable production launch."
       },
       {
         "step": "04",
-        "title": "Clean Handover",
-        "description": "We deliver full documentation, deployment runbooks, and walkthroughs for your engineering team."
+        "title": "Launch & Clean Handover",
+        "description": "We deploy to production with full documentation, runbooks, and complete source-code ownership for your team."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Full-stack web application with modern, maintainable architecture",
-      "Hardened authentication, role permissions, and session handling",
-      "Pre-launch security testing report with verified remediation",
-      "Architecture documentation, runbooks, and structured handover"
+      "Production-ready full-stack web application with 100% source code ownership",
+      "Responsive UI/UX design system and reusable frontend components",
+      "Automated test coverage and Core Web Vitals performance tuning",
+      "Technical documentation, deployment guides, and engineering handover"
     ],
     "faqs": [
       {
         "id": "swa-1",
         "question": "What types of web applications do you build?",
-        "answer": "We build customer portals, internal dashboards, booking platforms, and multi-tenant SaaS products using modern web frameworks."
+        "answer": "We build customer portals, internal operations dashboards, booking platforms, and multi-tenant SaaS products using modern web frameworks."
       },
       {
         "id": "swa-2",
-        "question": "Is security testing included before launch?",
-        "answer": "Yes. Pre-launch security testing is built directly into the project plan so vulnerabilities are identified and resolved before users go live."
+        "question": "What tech stack do you typically use for web applications?",
+        "answer": "We commonly build with React, Next.js, TypeScript, Node.js, Python, and PostgreSQL, selecting the right stack for your team and scale."
       },
       {
         "id": "swa-3",
-        "question": "Do you handle both frontend and backend development?",
-        "answer": "Yes. Planning, UI/UX design, frontend development, backend logic, and security testing are delivered by one coordinated team."
+        "question": "Do you handle both UI/UX design and full-stack development?",
+        "answer": "Yes. Product planning, UI/UX design, frontend development, backend engineering, and QA testing are delivered by one coordinated team."
       },
       {
         "id": "swa-4",
         "question": "Can our internal developers take over the codebase later?",
-        "answer": "Yes. Every project concludes with clean documentation and a structured handover so your team can maintain and extend the application."
+        "answer": "Yes. Every project concludes with clean code, full repository ownership, and structured documentation so your team can extend it smoothly."
       }
     ],
     "differenceSection": {
-      "heading": "Built differently from typical dev shops",
-      "intro": "Most agencies optimize only for visual demos and speed to launch. Bytes Encrypt builds applications designed to withstand real-world attacks.",
+      "heading": "Built beyond cookie-cutter templates",
+      "intro": "Off-the-shelf templates hit scaling limits quickly. Bytes Encrypt builds maintainable custom web software tailored around your real operations.",
       "image": "/web-app.jpg",
-      "imageAlt": "Secure web application engineering and responsive interface architecture",
+      "imageAlt": "Custom web application engineering and responsive interface architecture",
       "comparisons": [
         {
-          "label": "Security Integration",
-          "other": "Security is treated as an optional add-on after launch, leaving authentication and role checks exposed.",
-          "bytesEncrypt": "Authentication, role permissions, data protection, and logging are designed in from the first sprint."
+          "label": "Architecture & Maintainability",
+          "other": "Rigid templates and bloated plugins that break or slow down as custom features are added.",
+          "bytesEncrypt": "Modular full-stack architecture with typed codebases built for clean feature expansion."
         },
         {
-          "label": "Pre-Launch Verification",
-          "other": "Relies on basic functional QA without adversarial testing of business logic or access controls.",
-          "bytesEncrypt": "Includes dedicated pre-launch security testing by practitioners who break web apps every day."
+          "label": "Delivery & Handover",
+          "other": "Opaque delivery cycles with sparse documentation and heavy vendor lock-in.",
+          "bytesEncrypt": "Transparent two-week sprint demos, clean Git history, and thorough handover runbooks."
         }
       ],
       "aspectClass": "aspect-[16/9]"
     },
     "advantagesSection": {
-      "heading": "Why teams trust Bytes Encrypt for web applications",
-      "intro": "We pair modern full-stack engineering with offensive security thinking so your product launches fast and stays resilient.",
+      "heading": "Why teams partner with Bytes Encrypt for web applications",
+      "intro": "We pair thoughtful product design with disciplined full-stack engineering so your web platform launches on schedule and scales smoothly.",
       "image": "/about-practice.jpg",
-      "imageAlt": "Web application security and engineering",
+      "imageAlt": "Software engineers collaborating on custom web application architecture",
       "items": [
         {
-          "title": "Security-First Sprints",
-          "description": "Authentication, role boundaries, and data protection are designed in from the very first sprint."
-        },
-        {
-          "title": "One Integrated Team",
+          "title": "Full-Stack Ownership",
           "description": "Planning, UI/UX design, frontend, and backend engineering move together without handoff friction."
         },
         {
-          "title": "Pre-Launch Pen Testing",
-          "description": "Every application undergoes dedicated manual security testing before real users ever log in."
+          "title": "Modern Typed Codebases",
+          "description": "Built on proven frameworks like React, Next.js, and Node.js with clean, maintainable TypeScript."
         },
         {
-          "title": "Clean Code Handover",
-          "description": "Well-structured codebases and clear documentation ensure your internal engineers can own the product."
+          "title": "Fast Everyday Performance",
+          "description": "Tuned queries, smart caching, and lean bundles keep dashboards and customer portals snappy."
+        },
+        {
+          "title": "Clean IP & Handover",
+          "description": "Well-structured repositories and clear documentation ensure your internal engineers own the product."
         }
       ]
     },
     "focusImage": "/services/code-screen-banner.jpg",
-    "focusImageAlt": "Web application frontend and backend code structured for maintainability and security",
+    "focusImageAlt": "Web application frontend and backend code structured for maintainability and scale",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/about-practice.jpg",
-      "imageAlt": "Bytes Encrypt full-stack engineers reviewing web application architecture and threat models",
-      "eyebrow": "Security Built From Sprint One",
-      "heading": "Web Apps Tested by Attackers Before Your Users Sign In",
-      "description": "Most software gets security bolted on in the final week—if at all. We plan, design, build, and attack-test your customer portal or SaaS platform inside one coordinated workflow before clean handover.",
+      "imageAlt": "Bytes Encrypt software engineers reviewing web application architecture and sprint deliverables",
+      "eyebrow": "End-to-End Web Engineering",
+      "heading": "Custom Web Software Built for Real Workflows and Growth",
+      "description": "Whether launching a new SaaS product or modernizing an operations portal, we plan, design, build, test, and ship dependable web applications through transparent two-week sprints.",
       "ctaLabel": "Plan Your Web Application",
       "highlights": [
         {
-          "label": "01 — Delivery Cadence",
-          "title": "Sprint Milestones & Pre-Launch Test",
-          "description": "Delivered in structured sprints from threat modeling and UI/UX through dedicated offensive testing prior to launch."
+          "label": "01 — Agile Cadence",
+          "title": "Predictable Sprint Milestones",
+          "description": "Two-week iterations with working staging builds so stakeholders review real product progress continuously."
         },
         {
           "label": "02 — Clean Handover",
-          "title": "Documentation & Ownership",
+          "title": "Documentation & Full Ownership",
           "description": "Fixed-scope milestones or sprint retainers backed by runbooks and walkthroughs so your team owns the codebase confidently."
         }
       ]
@@ -172,165 +172,165 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
     "title": "Mobile Apps",
     "category": "Software Development",
     "metaTitle": "Mobile Apps | Software Development | Bytes Encrypt",
-    "metaDescription": "Android and iOS applications engineered with secure device storage, certificate pinning, tamper checks, and pre-release mobile security testing.",
-    "tagline": "Small screen, big attack surface.",
+    "metaDescription": "Native and cross-platform iOS and Android mobile applications engineered for smooth UX, offline sync, and reliable App Store & Play Store delivery.",
+    "tagline": "Native and cross-platform iOS and Android apps built for daily reliability.",
     "heroImage": "/services/mobile-device-security.jpg",
     "secondaryImage": "/marquee/secure-web-mobile.svg",
-    "overviewHeading": "Mobile applications built to resist tampering and data exposure.",
+    "overviewHeading": "Polished mobile applications built for smooth performance on every device.",
     "overviewParagraphs": [
-      "Build Android and iOS applications that protect sensitive device data, communicate securely with backend servers and resist tampering.",
-      "Mobile binaries run in environments you do not control. We engineer both native and cross-platform apps with defensive client controls and verify them with pre-release mobile security testing."
+      "We design and engineer native and cross-platform iOS and Android applications with responsive gestures, offline-ready sync, clean navigation, and reliable API connectivity.",
+      "Whether building with React Native, Flutter, Swift, or Kotlin, our engineers handle mobile UX design, backend integration, multi-device QA testing, and App Store & Google Play release."
     ],
     "highlights": [
-      "Native or cross-platform development.",
-      "Secure storage, certificate pinning and tamper checks.",
-      "App Store and Play Store submission support.",
-      "Mobile security testing before release."
+      "Native (Swift, Kotlin) and cross-platform (React Native, Flutter) builds.",
+      "Offline-first caching, background sync, and push notifications.",
+      "Smooth animations, responsive layouts, and device hardware integrations.",
+      "App Store and Play Store packaging, review, and submission support."
     ],
-    "focusHeading": "Mobile security & engineering focus",
-    "focusDescription": "Protection across local device storage, network transport, binary integrity, and backend communication.",
+    "focusHeading": "Mobile engineering & product capabilities",
+    "focusDescription": "Consistent performance across screen sizes, mobile networks, local persistence, and platform guidelines.",
     "focusAreas": [
       {
-        "title": "Native & Cross-Platform Builds",
-        "description": "Architecture chosen for your product needs across Android and iOS without sacrificing security controls."
+        "title": "Mobile UI/UX & Prototyping",
+        "description": "Platform-native navigation patterns, thumb-friendly layouts, and interactive prototypes validated early."
       },
       {
-        "title": "Secure Device Storage",
-        "description": "Proper use of platform keychains, keystore encryption, and safe handling of tokens and sensitive data."
+        "title": "Native & Cross-Platform Code",
+        "description": "Architecture chosen for your roadmap across React Native, Flutter, Swift, and Kotlin."
       },
       {
-        "title": "Certificate Pinning & Transport",
-        "description": "Hardened TLS communication and certificate pinning to protect API traffic on untrusted networks."
+        "title": "Offline Sync & Local Persistence",
+        "description": "Reliable local storage and background queue sync so users stay productive even on unstable connections."
       },
       {
-        "title": "Tamper & Runtime Checks",
-        "description": "Defensive checks against reverse engineering, debugging, and unauthorized runtime modification."
+        "title": "Device APIs & Push Messaging",
+        "description": "Smooth integrations with camera, location, deep links, analytics, payments, and real-time notifications."
       },
       {
-        "title": "Store Submission Support",
-        "description": "Guidance and preparation for Apple App Store and Google Play Store review and compliance requirements."
+        "title": "Multi-Device QA Testing",
+        "description": "Automated UI suites and physical device validation across iOS and Android OS versions and screen sizes."
       },
       {
-        "title": "Pre-Release Mobile Security Testing",
-        "description": "Hands-on testing of the compiled app and its APIs before public release."
+        "title": "Store Submission & Release Ops",
+        "description": "Build signing, TestFlight and Play Console tracks, store assets, and post-launch crash telemetry."
       }
     ],
     "methodologyHeading": "How we deliver mobile applications",
-    "methodologyDescription": "From architecture selection through hardened builds, mobile security testing, and store submission.",
+    "methodologyDescription": "From interactive prototypes and sprint builds through device QA and App Store publishing.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Platform & Threat Design",
-        "description": "Select native or cross-platform tooling and define device storage, auth, and transport security requirements."
+        "title": "Platform & UX Strategy",
+        "description": "Select native or cross-platform tooling and design responsive mobile flows tailored to iOS and Android users."
       },
       {
         "step": "02",
-        "title": "Secure App Engineering",
-        "description": "Build the mobile client with encrypted storage, certificate pinning, and tamper detection controls."
+        "title": "App Engineering & API Sync",
+        "description": "Build core screens, offline persistence, push notifications, and seamless backend API synchronization."
       },
       {
         "step": "03",
-        "title": "Mobile Security Testing",
-        "description": "Test the Android and iOS builds against common mobile attack vectors prior to release."
+        "title": "Device QA & Speed Tuning",
+        "description": "Test across physical devices to optimize frame rates, battery usage, startup time, and edge-case flows."
       },
       {
         "step": "04",
-        "title": "Store Release Support",
-        "description": "Support packaging, metadata, and submission workflows for Google Play and the Apple App Store."
+        "title": "Store Release & Handover",
+        "description": "Manage provisioning, TestFlight/Play Console rollout, and full source-code handover with release guides."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Production-ready Android and iOS application builds",
-      "Implemented secure storage, certificate pinning, and tamper checks",
-      "Pre-release mobile security test results and verified fixes",
-      "App Store and Play Store submission support"
+      "Production-ready iOS and Android application builds",
+      "Offline caching, smooth animations, and push notification workflows",
+      "Device QA test coverage and crash/analytics instrumentation",
+      "App Store and Google Play submission and release support"
     ],
     "faqs": [
       {
         "id": "mob-1",
         "question": "Do you build native or cross-platform mobile apps?",
-        "answer": "We support both native and cross-platform development, choosing the approach that best fits your performance, maintenance, and security requirements."
+        "answer": "We support both native (Swift, Kotlin) and cross-platform (React Native, Flutter) development, selecting the approach that best fits your performance and budget goals."
       },
       {
         "id": "mob-2",
-        "question": "How do you protect sensitive data on the user's device?",
-        "answer": "We implement secure platform storage, avoid storing secrets in plaintext, enforce certificate pinning, and add tamper checks."
+        "question": "Can the app work when users temporarily lose internet access?",
+        "answer": "Yes. We implement local persistence and background synchronization so key workflows continue smoothly offline."
       },
       {
         "id": "mob-3",
         "question": "Do you help with App Store and Play Store publishing?",
-        "answer": "Yes. We provide submission support for both the Apple App Store and Google Play Store."
+        "answer": "Yes. We guide build signing, compliance metadata, TestFlight/beta tracks, and submission for both Apple App Store and Google Play."
       },
       {
         "id": "mob-4",
-        "question": "Is mobile security testing done before launch?",
-        "answer": "Yes. Every mobile build undergoes security testing before release to validate client-side and API protections."
+        "question": "Can you connect the mobile app to our existing backend or build a new API?",
+        "answer": "Both. We integrate cleanly with existing REST/GraphQL APIs or design a dedicated backend alongside the mobile build."
       }
     ],
     "differenceSection": {
-      "heading": "Engineered for hostile client environments",
-      "intro": "Attackers can decompile, proxy, and inspect mobile apps directly on their own devices. We build with that reality in mind.",
+      "heading": "Engineered for smooth everyday mobile experiences",
+      "intro": "Users abandon sluggish or inconsistent mobile apps within minutes. We engineer fluid experiences that feel right at home on both iOS and Android.",
       "image": "/mobile-app.jpg",
-      "imageAlt": "Native and cross-platform mobile application workflows designed for secure device execution",
+      "imageAlt": "Native and cross-platform mobile application interface workflow",
       "comparisons": [
         {
-          "label": "Device & Network Protection",
-          "other": "Tokens stored in plain preferences and unpinned HTTPS calls easily intercepted via local proxies.",
-          "bytesEncrypt": "Hardened device storage, certificate pinning, and tamper checks designed into the mobile client."
+          "label": "Responsiveness & Offline UX",
+          "other": "Clunky web wrappers that lag on scroll and show blank screens on weak cellular connections.",
+          "bytesEncrypt": "Fluid 60fps mobile interfaces backed by smart local caching and graceful offline synchronization."
         },
         {
-          "label": "Release Readiness",
-          "other": "Apps are pushed to stores as soon as UI screens work, with no mobile security review.",
-          "bytesEncrypt": "Pre-release mobile security testing and store submission support are part of the standard workflow."
+          "label": "Store Launch Readiness",
+          "other": "Code delivered without store packaging, leaving founders stuck during Apple and Google review.",
+          "bytesEncrypt": "Multi-device QA testing, crash monitoring, and end-to-end store submission support included."
         }
       ],
       "aspectClass": "aspect-[3/2]"
     },
     "advantagesSection": {
-      "heading": "Mobile engineering built for real-world threats",
-      "intro": "Apps run on devices outside your control. We harden client storage, network calls, and runtime behavior before release.",
+      "heading": "Mobile engineering crafted for retention and speed",
+      "intro": "From startup MVPs to enterprise field apps, we focus on usability, startup speed, and dependable store releases.",
       "image": "/dev-api-security.jpg",
-      "imageAlt": "Mobile app security engineering",
+      "imageAlt": "Mobile application engineering workstation",
       "items": [
         {
-          "title": "Platform-Right Architecture",
-          "description": "Native or cross-platform stacks selected specifically for your performance and maintenance goals."
+          "title": "Right-Fit Tech Stack",
+          "description": "React Native, Flutter, Swift, or Kotlin selected around your team skills and product requirements."
         },
         {
-          "title": "Hardened Device Storage",
-          "description": "Sensitive tokens and user data stay protected using platform keystores and encrypted storage."
+          "title": "Offline-Ready Reliability",
+          "description": "Local data persistence and queued sync keep customer and field workflows running anywhere."
         },
         {
-          "title": "Pinning & Tamper Checks",
-          "description": "Certificate pinning and runtime integrity checks guard against proxy interception and tampering."
+          "title": "Cross-Device Polish",
+          "description": "Tested on real iOS and Android hardware for layout accuracy, gestures, and snappy transitions."
         },
         {
-          "title": "Store-Ready Verification",
-          "description": "Pre-release mobile security testing and full App Store and Play Store submission support."
+          "title": "Full Store Support",
+          "description": "Guidance from TestFlight and internal beta tracks straight through public App Store approval."
         }
       ]
     },
     "focusImage": "/services/workstation-devices-banner.jpg",
-    "focusImageAlt": "Cross-device iOS and Android workstation testing mobile storage and encrypted API channels",
+    "focusImageAlt": "Cross-device iOS and Android engineering workstation verifying mobile layouts and API sync",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/services/macbook-engineering.jpg",
-      "imageAlt": "Mobile engineering environment validating Android and iOS security controls before store launch",
-      "eyebrow": "Hardened Mobile Engineering",
-      "heading": "Built for Real Phones Where Devices Get Lost or Rooted",
-      "description": "Native or cross-platform Android and iOS applications engineered with encrypted local storage, certificate pinning, tamper resilience, and dedicated mobile penetration testing before App Store or Play Store release.",
+      "imageAlt": "Mobile engineering environment building iOS and Android features ready for store launch",
+      "eyebrow": "Concept to App Store",
+      "heading": "iOS and Android Apps Users Actually Enjoy Opening",
+      "description": "Native or cross-platform mobile applications engineered with crisp UI polish, offline resilience, real-time notifications, and guided App Store and Play Store publishing.",
       "ctaLabel": "Scope Your Mobile App",
       "highlights": [
         {
-          "label": "01 — Device Defense",
-          "title": "Storage, Pinning & Anti-Tamper",
-          "description": "Protect tokens, offline caches, and API channels even against reverse engineering on compromised devices."
+          "label": "01 — Fluid UX",
+          "title": "Responsive Screens & Offline Sync",
+          "description": "Built for fast cold starts, smooth scrolling, and dependable state sync across patchy mobile networks."
         },
         {
           "label": "02 — Launch Path",
-          "title": "Milestones Through Store Submission",
-          "description": "Clear milestones from UI flows and build hardening through release verification and store approval."
+          "title": "Milestones Through Store Approval",
+          "description": "Clear sprint deliverables from wireframes and beta builds through TestFlight, Play Console, and public rollout."
         }
       ]
     }
@@ -340,165 +340,165 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
     "title": "APIs and Backend Systems",
     "category": "Software Development",
     "metaTitle": "APIs and Backend Systems | Software Development | Bytes Encrypt",
-    "metaDescription": "Fast, scalable, and well-documented REST and GraphQL backend systems with strict access controls, input validation, rate limiting, and audit trails.",
-    "tagline": "The part users never see is the part attackers go for.",
+    "metaDescription": "Fast, scalable, and well-documented REST and GraphQL backend systems, database architecture, background queues, and third-party API integrations.",
+    "tagline": "Fast, scalable server architecture and clean APIs powering your products.",
     "heroImage": "/dev-api-security.jpg",
     "secondaryImage": "/marquee/api-backend.svg",
-    "overviewHeading": "Resilient backend systems with strict server-side controls.",
+    "overviewHeading": "High-throughput APIs and backend services built for reliability at scale.",
     "overviewParagraphs": [
-      "Design fast, scalable and well-documented backend systems with strict access controls, input validation, rate limiting and audit trails.",
-      "Modern applications rely on APIs for every critical action. We engineer REST and GraphQL backends where authorization, validation, and observability are enforced on the server from day one."
+      "We architect and build fast, scalable, and well-documented REST and GraphQL backend systems that power web portals, mobile apps, and partner integrations cleanly.",
+      "From database schema design and microservices to payment gateways, webhook pipelines, and observability dashboards, our server engineering handles high volume without bottlenecks."
     ],
     "highlights": [
-      "REST and GraphQL API development.",
-      "Server-side user and role-based access control.",
-      "Payment, messaging and third-party integrations.",
-      "Monitoring and audit logs."
+      "REST and GraphQL API development with OpenAPI documentation.",
+      "Scalable database modeling, caching, and background job queues.",
+      "Payment, CRM, messaging, and webhook third-party integrations.",
+      "Structured logging, performance telemetry, and uptime monitoring."
     ],
-    "focusHeading": "Backend architecture & security controls",
-    "focusDescription": "Built for performance, reliability, and defense against automated abuse and authorization bypasses.",
+    "focusHeading": "Backend architecture & integration capabilities",
+    "focusDescription": "Engineered for clean data contracts, predictable latency, and effortless third-party connectivity.",
     "focusAreas": [
       {
         "title": "REST & GraphQL API Design",
-        "description": "Clean, predictable schemas and endpoints with clear documentation for internal and partner consumers."
+        "description": "Consistent, versioned API contracts with clear OpenAPI or GraphQL schema documentation for every consumer."
       },
       {
-        "title": "Server-Side Access Control",
-        "description": "Strict per-user and per-role authorization checks enforced on every endpoint and resolver."
+        "title": "Database Modeling & Caching",
+        "description": "Well-structured PostgreSQL or NoSQL schemas, indexing, query tuning, and Redis caching for fast reads."
       },
       {
-        "title": "Input Validation & Rate Limiting",
-        "description": "Schema validation, payload sanitization, and abuse throttling to protect backend stability."
+        "title": "Background Jobs & Queues",
+        "description": "Reliable asynchronous workers and scheduled pipelines for billing, exports, notifications, and batch tasks."
       },
       {
         "title": "Third-Party Integrations",
-        "description": "Reliable, verified integrations with payment gateways, messaging providers, and external webhooks."
+        "description": "Resilient connections to Stripe, payment providers, CRMs, ERPs, messaging APIs, and webhook streams."
       },
       {
-        "title": "Audit Trails & Monitoring",
-        "description": "Structured audit logs and operational telemetry so sensitive actions are always traceable."
+        "title": "Modular & Microservice Design",
+        "description": "Clean service boundaries built to scale independently as traffic and product complexity grow."
       },
       {
-        "title": "Scalable Data Architecture",
-        "description": "Clean database modeling, query optimization, and safe transaction handling under load."
+        "title": "Observability & Performance Logs",
+        "description": "Structured application logs, metrics, error tracking, and health dashboards for full operational clarity."
       }
     ],
     "methodologyHeading": "How we engineer backend systems",
-    "methodologyDescription": "Security-first API design backed by automated validation and clear documentation.",
+    "methodologyDescription": "API-first backend delivery backed by automated integration tests and clear documentation.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Schema & Access Modeling",
-        "description": "Define data models, API contracts, and server-side permission boundaries before implementation."
+        "title": "Schema & Contract Modeling",
+        "description": "Define entity relationships, service boundaries, and OpenAPI or GraphQL contracts before implementation."
       },
       {
         "step": "02",
-        "title": "Core API & Integration Build",
-        "description": "Develop REST or GraphQL services with input validation, rate limiting, and third-party integrations."
+        "title": "Core Services & Integrations",
+        "description": "Build REST/GraphQL endpoints, background workers, and reliable payment or CRM integrations."
       },
       {
         "step": "03",
-        "title": "Logging & Abuse Testing",
-        "description": "Verify authorization rules, webhook signatures, and audit trails against real-world API attack patterns."
+        "title": "Load & Integration Testing",
+        "description": "Benchmark query speed, verify webhook retries, and test edge cases under concurrent traffic."
       },
       {
         "step": "04",
         "title": "Documentation & Handover",
-        "description": "Deliver complete API documentation, monitoring setup, and operational runbooks."
+        "description": "Deliver interactive API docs, monitoring dashboards, and clean operational runbooks."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Scalable REST or GraphQL backend with clear API documentation",
-      "Server-enforced user and role-based access control",
-      "Hardened payment, messaging, and webhook integrations",
-      "Structured audit logs and monitoring dashboards"
+      "Scalable REST or GraphQL backend with interactive API documentation",
+      "Optimized database schemas, caching layer, and background workers",
+      "Tested payment, messaging, CRM, and webhook integrations",
+      "Structured telemetry, logging, and health monitoring dashboards"
     ],
     "faqs": [
       {
         "id": "api-1",
         "question": "Do you build both REST and GraphQL APIs?",
-        "answer": "Yes. We design and build both REST and GraphQL backends depending on your client needs and data model."
+        "answer": "Yes. We design and build both RESTful and GraphQL backends depending on your client apps, data model, and team preferences."
       },
       {
         "id": "api-2",
-        "question": "How do you prevent unauthorized data access across users?",
-        "answer": "All user and role-based access checks are enforced strictly on the server for every request, never relying on client-side hiding."
+        "question": "What backend languages and databases do you work with?",
+        "answer": "We regularly build with Node.js (TypeScript), Python (FastAPI/Django), Go, PostgreSQL, MongoDB, and Redis."
       },
       {
         "id": "api-3",
-        "question": "Can you integrate payment and messaging providers?",
-        "answer": "Yes. We build payment, messaging, and third-party API integrations with proper signature verification and error handling."
+        "question": "Can you integrate Stripe, CRMs, or custom partner webhooks?",
+        "answer": "Yes. We build dependable payment, CRM, ERP, email/SMS, and partner webhook integrations with idempotent retry handling."
       },
       {
         "id": "api-4",
-        "question": "Are audit logs included in the backend build?",
-        "answer": "Yes. Monitoring and audit trails are built in from day one so your team has visibility into key system events."
+        "question": "Will the API include documentation for our frontend or partner teams?",
+        "answer": "Yes. Every backend ships with up-to-date OpenAPI/Swagger specs or GraphQL documentation and example payloads."
       }
     ],
     "differenceSection": {
-      "heading": "Backend security beyond surface-level checks",
-      "intro": "Broken object-level authorization and unvalidated integrations are among the most common causes of API breaches.",
+      "heading": "Backend engineering built to grow without rewrites",
+      "intro": "Rushed prototypes often collapse when traffic climbs or new integrations arrive. We engineer clean, modular server foundations from the start.",
       "image": "/api-and-backend.png",
-      "imageAlt": "Cloud API, backend services, and frontend application communication architecture",
+      "imageAlt": "API services, data layer, and frontend integration architecture",
       "comparisons": [
         {
-          "label": "Authorization Enforcement",
-          "other": "Endpoints trust client-supplied IDs or rely on UI restrictions without server-side role verification.",
-          "bytesEncrypt": "Per-user and per-role access control is enforced on the server across every route and resolver."
+          "label": "API Structure & Contracts",
+          "other": "Ad-hoc endpoints with inconsistent responses and missing documentation for client developers.",
+          "bytesEncrypt": "Versioned REST or GraphQL schemas backed by clear OpenAPI documentation and predictable errors."
         },
         {
-          "label": "Operational Visibility",
-          "other": "Minimal error logging with no clear audit trail when sensitive records or integrations are accessed.",
-          "bytesEncrypt": "Structured audit logs, rate limiting, and monitoring are built into the backend foundation."
+          "label": "Scalability & Visibility",
+          "other": "Unindexed queries, synchronous bottlenecks, and little telemetry when traffic spikes.",
+          "bytesEncrypt": "Tuned databases, background queues, caching, and structured monitoring built into the core."
         }
       ],
       "aspectClass": "aspect-[16/9]"
     },
     "advantagesSection": {
-      "heading": "Backend advantages that protect your core data",
-      "intro": "Every endpoint, webhook, and integration is engineered for strict server-side authorization and operational clarity.",
+      "heading": "Backend advantages built for uptime and clean integrations",
+      "intro": "Every endpoint, queue, and third-party webhook is engineered for speed, clarity, and effortless scaling.",
       "image": "/dev-api-security.jpg",
-      "imageAlt": "Backend and API architecture",
+      "imageAlt": "Backend and API software architecture",
       "items": [
         {
-          "title": "Server-Enforced Roles",
-          "description": "Per-user and per-role permissions validated strictly on the server for every API request."
+          "title": "Clean API Contracts",
+          "description": "Predictable REST and GraphQL schemas let web, mobile, and partner teams integrate faster."
         },
         {
-          "title": "Abuse & Rate Controls",
-          "description": "Schema input validation and rate limiting keep automated scraping and payload abuse in check."
+          "title": "Sub-Second Data Access",
+          "description": "Thoughtful indexing, query optimization, and Redis caching keep latency low as tables grow."
         },
         {
-          "title": "Verified Integrations",
-          "description": "Payment, messaging, and third-party webhooks built with signature checks and safe retries."
+          "title": "Resilient Integrations",
+          "description": "Payments, messaging, and external webhooks built with proper retries, timeouts, and error recovery."
         },
         {
-          "title": "Full Audit Visibility",
-          "description": "Structured monitoring and audit trails let your team trace sensitive actions from day one."
+          "title": "Operational Clarity",
+          "description": "Centralized logs and performance dashboards give your engineers clear visibility in production."
         }
       ]
     },
     "focusImage": "/services/code-review-banner.jpg",
-    "focusImageAlt": "Backend API codebase and role-enforcement logic inspected across services",
+    "focusImageAlt": "Backend API codebase and service modules inspected for clean architecture",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/services/cloud-server-room.jpg",
-      "imageAlt": "Backend infrastructure racks running authenticated REST and GraphQL microservices",
-      "eyebrow": "Server-Enforced Access & Speed",
-      "heading": "Lock Down the Layer Attackers Target Most Directly",
-      "description": "Behind every clean UI sits an API deciding who sees what. We architect fast REST and GraphQL backends with strict server-side authorization, schema validation, rate limiting, and audit logs from day one.",
+      "imageAlt": "High-availability backend server infrastructure running REST and GraphQL services",
+      "eyebrow": "API-First Server Engineering",
+      "heading": "Dependable Backend Foundations for Every Product Surface",
+      "description": "Your web portal, mobile apps, and partner workflows all depend on one core engine. We architect fast, cleanly documented REST and GraphQL backends with background queues and production telemetry.",
       "ctaLabel": "Architect Your Backend",
       "highlights": [
         {
-          "label": "01 — Authorization",
-          "title": "Per-User & Per-Role Enforcement",
-          "description": "Every endpoint verifies object ownership and role boundaries on the server so forged requests cannot cross tenants."
+          "label": "01 — Throughput",
+          "title": "Schemas, Caching & Worker Queues",
+          "description": "Well-modeled databases paired with async job pipelines keep user-facing responses consistently fast."
         },
         {
-          "label": "02 — Operations",
-          "title": "Payments, Webhooks & Telemetry",
-          "description": "Reliable third-party integrations, clear OpenAPI/GraphQL contracts, and structured logging built to scale cleanly."
+          "label": "02 — Connectivity",
+          "title": "Payments, Webhooks & Docs",
+          "description": "Clean OpenAPI/GraphQL documentation and reliable third-party integrations ready for long-term product growth."
         }
       ]
     }
@@ -508,165 +508,165 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
     "title": "AI and LLM Applications",
     "category": "Software Development",
     "metaTitle": "AI and LLM Applications | Software Development | Bytes Encrypt",
-    "metaDescription": "Intelligent chatbots, knowledge assistants, and workflow automation connected to real business data with protections against prompt injection and data leakage.",
-    "tagline": "Assistants that help your customers without oversharing.",
+    "metaDescription": "Custom AI chatbots, document search, RAG pipelines, and intelligent workflow automation integrated smoothly into your software and business data.",
+    "tagline": "Practical chatbots, semantic search, and workflow automation connected to your data.",
     "heroImage": "/training-ai-lab.jpg",
     "secondaryImage": "/marquee/ai-pentest.svg",
-    "overviewHeading": "Practical AI systems with security boundaries built in.",
+    "overviewHeading": "Custom AI assistants and automation built around real business workflows.",
     "overviewParagraphs": [
-      "Build intelligent chatbots, knowledge assistants and workflow automation systems connected to real business data, with appropriate protections against prompt injection, data leakage and misuse.",
-      "Connecting language models to internal documents and tools introduces new security risks. We engineer RAG pipelines and AI assistants with per-user permission checks, guardrails, and adversarial testing before launch."
+      "We design and build custom AI chatbots, internal knowledge assistants, semantic document search, and workflow automations connected directly to your databases and operational tools.",
+      "From Retrieval-Augmented Generation (RAG) and vector indexing to structured function calling and cost optimization, we turn LLM capabilities into dependable production features."
     ],
     "highlights": [
-      "Custom AI assistants and document Q&A.",
-      "RAG systems with per-user permission checks.",
-      "Guardrails, output filtering and usage monitoring.",
-      "Adversarial security testing before launch."
+      "Custom AI copilots, customer support bots, and internal document Q&A.",
+      "RAG pipelines with hybrid vector search and accurate source citations.",
+      "Workflow automation connecting LLMs to CRMs, tickets, and internal APIs.",
+      "Evaluation benchmarks, latency tuning, and token cost tracking."
     ],
-    "focusHeading": "AI engineering & guardrail layers",
-    "focusDescription": "Designed to keep assistants helpful for users while enforcing strict boundaries around business data and tools.",
+    "focusHeading": "AI & LLM engineering capabilities",
+    "focusDescription": "Production-grade language model integration engineered for answer accuracy, speed, and workflow utility.",
     "focusAreas": [
       {
-        "title": "Custom AI Assistants & Q&A",
-        "description": "Task-focused chatbots and internal knowledge assistants grounded in your verified business documentation."
+        "title": "Custom AI Assistants & Copilots",
+        "description": "Purpose-built chat and task interfaces tailored for customer onboarding, support teams, or internal staff."
       },
       {
-        "title": "Permission-Aware RAG Pipelines",
-        "description": "Retrieval-augmented generation that checks user permissions before retrieving or summarizing documents."
+        "title": "RAG & Vector Search Pipelines",
+        "description": "Automated document ingestion, smart chunking, hybrid retrieval, and inline source citations."
       },
       {
-        "title": "Prompt & Output Guardrails",
-        "description": "Input validation, system instruction isolation, and output filtering to reduce unsafe or unintended responses."
+        "title": "Agent & Workflow Automation",
+        "description": "Structured tool-calling workflows that summarize records, triage tickets, extract fields, and update apps."
       },
       {
-        "title": "Tool & Workflow Controls",
-        "description": "Least-privilege permissions and confirmation boundaries when AI workflows interact with external tools."
+        "title": "Multi-Model Orchestration",
+        "description": "Flexible integration with OpenAI, Anthropic, Gemini, or self-hosted models to balance accuracy and cost."
       },
       {
-        "title": "Usage Monitoring & Logging",
-        "description": "Visibility into model interactions, token usage, and anomalous prompt patterns."
+        "title": "Quality Evals & Output Formatting",
+        "description": "Automated test suites, structured JSON outputs, and citation checks to keep responses consistent."
       },
       {
-        "title": "Pre-Launch Adversarial Testing",
-        "description": "Hands-on testing against prompt injection, jailbreaks, and cross-user data leakage before release."
+        "title": "Streaming UX & Usage Analytics",
+        "description": "Low-latency streaming responses, semantic caching, and clear visibility into token usage and spend."
       }
     ],
-    "methodologyHeading": "How we build secure AI applications",
-    "methodologyDescription": "Combining practical LLM engineering with adversarial security validation.",
+    "methodologyHeading": "How we build AI & LLM applications",
+    "methodologyDescription": "Moving systematically from high-value use cases and clean retrieval to measurable production quality.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Use Case & Data Boundary Design",
-        "description": "Define what data the assistant can access, who is authorized to see it, and what actions are permitted."
+        "title": "Use-Case & Data Scoping",
+        "description": "Identify workflows where AI creates real time savings and prepare your documents, schemas, and APIs."
       },
       {
         "step": "02",
-        "title": "RAG & Guardrail Implementation",
-        "description": "Build the assistant, permission-filtered retrieval pipeline, output filters, and usage monitoring."
+        "title": "RAG & Tool Pipeline Build",
+        "description": "Implement vector indexing, prompt orchestration, structured tool calling, and responsive streaming UI."
       },
       {
         "step": "03",
-        "title": "Adversarial Testing",
-        "description": "Test the system against prompt injection, data exfiltration, and tool misuse prior to launch."
+        "title": "Evaluation & Latency Tuning",
+        "description": "Run benchmark evals against real business questions to improve accuracy, citations, and response speed."
       },
       {
         "step": "04",
-        "title": "Controlled Deployment",
-        "description": "Launch with monitoring, logging, and clear operational guidelines for your team."
+        "title": "Production Launch & Analytics",
+        "description": "Deploy with token telemetry, feedback loops, and straightforward documentation for your team."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Custom AI assistant, document Q&A, or workflow automation system",
-      "Permission-aware RAG pipeline and retrieval controls",
-      "Configured guardrails, output filtering, and usage monitoring",
-      "Pre-launch adversarial security test findings and verified fixes"
+      "Custom AI assistant, semantic search, or workflow automation product",
+      "Automated document ingestion and RAG retrieval pipeline",
+      "Evaluation test suite, structured outputs, and citation UI",
+      "Token usage analytics, latency caching, and handover docs"
     ],
     "faqs": [
       {
         "id": "ai-1",
-        "question": "How do you prevent an AI assistant from leaking another user's data?",
-        "answer": "We enforce per-user permission checks at the retrieval layer so the model only receives documents the current user is authorized to access."
+        "question": "Can you connect an AI assistant to our own documents and databases?",
+        "answer": "Yes. We build custom RAG pipelines that index your PDFs, knowledge bases, and structured records with clickable source citations."
       },
       {
         "id": "ai-2",
-        "question": "Do you test AI applications against prompt injection?",
-        "answer": "Yes. Every AI and LLM application undergoes adversarial security testing before launch to probe for prompt injection, data leakage, and tool misuse."
+        "question": "Which AI models and providers do you support?",
+        "answer": "We work across OpenAI, Anthropic Claude, Google Gemini, and open-weights models—and can design model-agnostic routing so you are never locked into one vendor."
       },
       {
         "id": "ai-3",
-        "question": "Can you connect the assistant to our existing business documents?",
-        "answer": "Yes. We build custom RAG pipelines for document Q&A and workflow automation connected safely to your business data sources."
+        "question": "How do you measure if the AI answers accurately?",
+        "answer": "We create evaluation sets from your real domain questions and track retrieval precision, answer relevance, and formatting reliability."
       },
       {
         "id": "ai-4",
-        "question": "What kind of monitoring is included?",
-        "answer": "We implement usage monitoring, guardrails, and output filtering so your team can track behavior and catch misuse early."
+        "question": "Can you embed AI features inside our existing web or mobile product?",
+        "answer": "Yes. We integrate AI copilots, smart search, and background automations directly into existing apps via clean APIs."
       }
     ],
     "differenceSection": {
-      "heading": "AI systems tested like an attacker would test them",
-      "intro": "Demo-ready AI prototypes often fail when exposed to real users and adversarial prompts. We build for production safety.",
+      "heading": "Production AI software beyond simple prompt wrappers",
+      "intro": "Basic chat demos fall short on real customer data. We engineer complete retrieval, evaluation, and workflow pipelines built for daily business use.",
       "image": "/ai-llm.jpg",
-      "imageAlt": "Large language model architecture showing retrieval boundaries and safety controls",
+      "imageAlt": "AI and LLM application architecture with retrieval and workflow orchestration",
       "comparisons": [
         {
-          "label": "Data Access Control",
-          "other": "All documents indexed into one shared vector store with no per-user permission filtering.",
-          "bytesEncrypt": "RAG pipelines enforce per-user permission checks before context ever reaches the model."
+          "label": "Answer Accuracy & Grounding",
+          "other": "Generic prompts prone to vague guesses with no links back to your source material.",
+          "bytesEncrypt": "Tuned hybrid RAG retrieval with structured outputs and verifiable source citations."
         },
         {
-          "label": "Security Validation",
-          "other": "Tested only with polite sample questions before going live to customers.",
-          "bytesEncrypt": "Adversarial security testing for prompt injection, data leakage, and tool misuse before launch."
+          "label": "Cost & Performance Engineering",
+          "other": "Slow single-model calls with unpredictable token bills as usage grows.",
+          "bytesEncrypt": "Streaming UX, smart model routing, prompt caching, and built-in cost telemetry."
         }
       ],
       "aspectClass": "aspect-[16/9]"
     },
     "advantagesSection": {
       "heading": "Why build AI and LLM systems with Bytes Encrypt",
-      "intro": "We connect assistants to real business workflows while enforcing strict boundaries against prompt injection and data leakage.",
+      "intro": "We bridge modern AI capabilities with clean full-stack engineering so features feel fast, accurate, and genuinely useful.",
       "image": "/training-ai-lab.jpg",
-      "imageAlt": "AI and LLM application guardrails",
+      "imageAlt": "AI and LLM software development engineering",
       "items": [
         {
-          "title": "Permission-Aware RAG",
-          "description": "Retrieval pipelines verify user permissions before any document context is passed to the model."
+          "title": "Grounded RAG Retrieval",
+          "description": "Assistants pull context directly from your updated business docs and cite where answers came from."
         },
         {
-          "title": "Layered Guardrails",
-          "description": "Prompt isolation, output filtering, and tool boundaries reduce unintended model behavior."
+          "title": "Model Flexibility",
+          "description": "Clean provider abstractions let you switch or combine OpenAI, Claude, Gemini, or private models easily."
         },
         {
-          "title": "Adversarial Pre-Testing",
-          "description": "Dedicated prompt injection and data-leakage testing is completed before customers ever interact."
+          "title": "Workflow Automation",
+          "description": "Connect language models directly to ticket queues, CRMs, summaries, and structured data extraction."
         },
         {
-          "title": "Continuous Usage Tracking",
-          "description": "Monitoring and usage logs give your team visibility into interactions and anomalous prompts."
+          "title": "Eval-Driven Quality",
+          "description": "Benchmark suites and token analytics keep response quality high and inference costs predictable."
         }
       ]
     },
     "focusImage": "/dev-cloud-hardening.jpg",
-    "focusImageAlt": "Engineering monitors validating LLM guardrails, retrieval filters, and usage telemetry",
+    "focusImageAlt": "Engineering workstation tuning LLM retrieval pipelines, evaluation metrics, and latency",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/services/threat-workstation.png",
-      "imageAlt": "Adversarial security testing environment validating LLM prompt injection and tool-calling guardrails",
-      "eyebrow": "Adversarial-Tested AI Products",
-      "heading": "Helpful Assistants That Never Overshare Private Data",
-      "description": "Custom chatbots, document Q&A, and workflow automations wired to your real data—engineered with per-user RAG permissions and adversarially tested by our AI pen test team before launch.",
-      "ctaLabel": "Build a Safe AI System",
+      "imageAlt": "Engineering workstation monitoring LLM workflows, vector search indexing, and streaming responses",
+      "eyebrow": "Applied AI Engineering",
+      "heading": "Context-Aware AI Features Integrated Into Your Product",
+      "description": "Custom support copilots, document Q&A, and automated workflows wired cleanly to your business data—complete with hybrid RAG retrieval, source citations, and predictable performance.",
+      "ctaLabel": "Build an AI Product",
       "highlights": [
         {
-          "label": "01 — Tenant Safety",
-          "title": "RAG With User-Level Filtering",
-          "description": "Retrieval pipelines verify identity before context reaches the model so customers only ever access their own records."
+          "label": "01 — Grounded Context",
+          "title": "RAG With Verifiable Citations",
+          "description": "Users see accurate, streaming answers backed directly by your internal knowledge base and records."
         },
         {
-          "label": "02 — Pre-Launch Red Team",
-          "title": "Prompt & Tool Abuse Verified",
-          "description": "Every AI application passes prompt-injection, jailbreak, and output filtering checks prior to production rollout."
+          "label": "02 — Measurable Quality",
+          "title": "Evals, Caching & Cost Control",
+          "description": "Automated quality checks and smart model routing ensure consistent output at sustainable unit economics."
         }
       ]
     }
@@ -676,165 +676,165 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
     "title": "Cloud and DevSecOps",
     "category": "Software Development",
     "metaTitle": "Cloud and DevSecOps | Software Development | Bytes Encrypt",
-    "metaDescription": "Secure AWS, Azure, and Google Cloud environments and automated CI/CD deployment pipelines with security integrated into every release.",
-    "tagline": "Ship weekly. Sleep nightly.",
+    "metaDescription": "Scalable AWS, Azure, and Google Cloud architecture, Infrastructure as Code, Docker/Kubernetes, and automated CI/CD deployment pipelines.",
+    "tagline": "Automated deployment pipelines and scalable cloud infrastructure.",
     "heroImage": "/devsecops-pipeline.jpg",
     "secondaryImage": "/marquee/devsecops-cicd.svg",
-    "overviewHeading": "Cloud foundations and pipelines built for safe, frequent releases.",
+    "overviewHeading": "Cloud infrastructure and CI/CD pipelines built for fast, reliable releases.",
     "overviewParagraphs": [
-      "Create secure cloud environments and automated deployment pipelines that integrate security into every development and release cycle.",
-      "We configure AWS, Azure, and Google Cloud foundations with Infrastructure as Code, hardened baselines, automated CI/CD security gates, and proactive alerting so teams can move fast without leaving doors open."
+      "We architect scalable AWS, Microsoft Azure, and Google Cloud environments paired with automated CI/CD delivery pipelines so your engineers ship features smoothly every week.",
+      "Using Infrastructure as Code, containers, automated test pipelines, and centralized observability, we replace brittle manual setups with repeatable cloud operations."
     ],
     "highlights": [
-      "AWS, Azure and Google Cloud environments.",
-      "CI/CD with automated security gates.",
-      "Infrastructure as Code and hardened baselines.",
-      "Monitoring and proactive alerts."
+      "AWS, Microsoft Azure, and Google Cloud architecture and migration.",
+      "Automated CI/CD build, test, and zero-downtime deployment pipelines.",
+      "Infrastructure as Code (Terraform) and Docker/Kubernetes setups.",
+      "Centralized metrics, autoscaling, logging, and cloud cost tuning."
     ],
-    "focusHeading": "Cloud & pipeline engineering areas",
-    "focusDescription": "Repeatable, auditable infrastructure and automated checks that catch issues before they reach production.",
+    "focusHeading": "Cloud & pipeline engineering capabilities",
+    "focusDescription": "Repeatable infrastructure, clean release automation, and dependable uptime across environments.",
     "focusAreas": [
       {
-        "title": "Multi-Cloud Foundations",
-        "description": "Structured AWS, Azure, and Google Cloud environments with least-privilege IAM and network segmentation."
+        "title": "Multi-Cloud Architecture",
+        "description": "Well-structured AWS, Azure, and GCP environments designed for high availability, autoscaling, and clean networking."
       },
       {
-        "title": "Automated CI/CD Security Gates",
-        "description": "Dependency checks, secret scanning, and build gates integrated directly into your deployment workflow."
+        "title": "Automated CI/CD Pipelines",
+        "description": "Fast build, lint, test, and preview-to-production release workflows in GitHub Actions, GitLab CI, or Bitbucket."
       },
       {
         "title": "Infrastructure as Code",
-        "description": "Version-controlled, repeatable infrastructure templates that eliminate manual configuration drift."
+        "description": "Version-controlled Terraform and cloud templates that eliminate manual console drift across dev, staging, and prod."
       },
       {
-        "title": "Hardened Baselines",
-        "description": "Sensible defaults for containers, compute, storage, and secrets management across environments."
+        "title": "Containers & Orchestration",
+        "description": "Lean Docker images, ECS/Kubernetes clusters, and managed PaaS setups built for predictable scaling."
       },
       {
-        "title": "Proactive Monitoring & Alerts",
-        "description": "Actionable alerts and centralized logging so your team spots anomalies before customers do."
+        "title": "Observability & Uptime Alerts",
+        "description": "Unified logs, metrics dashboards, error tracking, and actionable alerting across services and databases."
       },
       {
-        "title": "Release Reliability",
-        "description": "Clean staging-to-production promotion workflows with safe rollback paths."
+        "title": "Cost & Release Optimization",
+        "description": "Right-sized instances, automated rollbacks, and blue-green or canary releases for worry-free deploys."
       }
     ],
-    "methodologyHeading": "How we implement Cloud & DevSecOps",
-    "methodologyDescription": "Turning manual, fragile deployments into repeatable, security-gated pipelines.",
+    "methodologyHeading": "How we build Cloud & DevOps pipelines",
+    "methodologyDescription": "Turning manual deployments into repeatable, automated software delivery workflows.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Environment & Pipeline Audit",
-        "description": "Review your current cloud setup, IAM permissions, secrets handling, and release workflow."
+        "title": "Architecture & Workflow Audit",
+        "description": "Review your hosting setup, build times, scaling bottlenecks, and current deployment process."
       },
       {
         "step": "02",
-        "title": "Infrastructure as Code & Hardening",
-        "description": "Codify cloud resources with hardened baselines and least-privilege access controls."
+        "title": "Infrastructure as Code Setup",
+        "description": "Define environments cleanly with Terraform so staging and production stay consistent and reproducible."
       },
       {
         "step": "03",
-        "title": "CI/CD Security Gates",
-        "description": "Integrate automated security checks into pull requests and deployment pipelines without slowing developers down."
+        "title": "CI/CD & Container Automation",
+        "description": "Automate build checks, test suites, container builds, and zero-downtime release pipelines."
       },
       {
         "step": "04",
-        "title": "Monitoring & Handover",
-        "description": "Configure proactive alerts, dashboards, and documentation for your engineering team."
+        "title": "Monitoring & Team Handover",
+        "description": "Configure dashboards, alerts, rollback runbooks, and architecture walkthroughs for your developers."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Hardened AWS, Azure, or Google Cloud environment",
-      "Repeatable Infrastructure as Code repository",
-      "CI/CD pipelines with automated security gates",
-      "Centralized logging, monitoring, and proactive alerting"
+      "Scalable AWS, Azure, or Google Cloud production and staging environments",
+      "Clean, version-controlled Infrastructure as Code repository",
+      "Automated CI/CD pipelines with preview environments and safe rollbacks",
+      "Centralized logging, metrics, uptime alerts, and runbooks"
     ],
     "faqs": [
       {
         "id": "cd-1",
-        "question": "Which cloud providers do you support?",
-        "answer": "We work across AWS, Microsoft Azure, and Google Cloud Platform."
+        "question": "Which cloud providers do you work with?",
+        "answer": "We engineer cloud environments on AWS, Microsoft Azure, Google Cloud Platform, as well as container and managed PaaS platforms."
       },
       {
         "id": "cd-2",
-        "question": "Will CI/CD security gates slow down our releases?",
-        "answer": "No. We tune automated checks to catch high-signal issues—like leaked secrets or critical misconfigurations—without bogging down developer velocity."
+        "question": "Will automated pipeline checks slow down our developers?",
+        "answer": "No. We optimize caching and parallel test jobs so pull requests get fast feedback and merges deploy smoothly."
       },
       {
         "id": "cd-3",
-        "question": "Do you use Infrastructure as Code?",
-        "answer": "Yes. Environments are defined as code so changes are peer-reviewed, repeatable, and easy to audit."
+        "question": "Do you deliver everything using Infrastructure as Code?",
+        "answer": "Yes. We manage cloud resources with Terraform or IaC templates so every infrastructure change is peer-reviewed and reproducible."
       },
       {
         "id": "cd-4",
-        "question": "Can you improve an existing cloud setup without rebuilding from scratch?",
-        "answer": "Yes. We regularly harden existing cloud environments and incrementally introduce CI/CD security gates and monitoring."
+        "question": "Can you modernize an existing cloud setup without downtime?",
+        "answer": "Yes. We routinely migrate and streamline live setups incrementally with staging validation and safe cutover plans."
       }
     ],
     "differenceSection": {
-      "heading": "DevSecOps that developers actually want to use",
-      "intro": "Security pipelines fail when they generate noisy alerts and block every commit. We design practical automation.",
+      "heading": "Release automation built for developer velocity",
+      "intro": "Manual SSH deploys and snowflake servers slow teams down. We automate infrastructure and delivery so engineers spend time building product.",
       "image": "/cloud-devops.jpg",
-      "imageAlt": "Cloud encryption, automated CI/CD checks, and hardened AWS, Azure, and GCP pipelines",
+      "imageAlt": "Automated CI/CD delivery pipelines and scalable AWS, Azure, and GCP cloud infrastructure",
       "comparisons": [
         {
           "label": "Environment Consistency",
-          "other": "Manual console clicks create undocumented snowflake servers and accidental public exposures.",
-          "bytesEncrypt": "Infrastructure as Code and hardened baselines keep every environment consistent and reviewable."
+          "other": "One-off console clicks create drift between staging and production that causes launch-day surprises.",
+          "bytesEncrypt": "Version-controlled Infrastructure as Code ensures identical, reproducible environments."
         },
         {
-          "label": "Release Confidence",
-          "other": "Teams discover misconfigurations or leaked keys only after an incident occurs.",
-          "bytesEncrypt": "Automated CI/CD security gates and proactive alerts catch issues before and after deployment."
+          "label": "Deployment Confidence",
+          "other": "Stressful manual releases with slow build queues and no automated rollback path.",
+          "bytesEncrypt": "Automated CI/CD workflows, health checks, and instant rollbacks keep releases calm and frequent."
         }
       ],
       "aspectClass": "aspect-[16/9]"
     },
     "advantagesSection": {
-      "heading": "What makes our Cloud & DevSecOps practice effective",
-      "intro": "We automate security checks directly into your release flow so teams deploy faster with fewer surprises.",
+      "heading": "What makes our Cloud & DevOps practice effective",
+      "intro": "We build clean cloud foundations and fast deployment pipelines that keep engineering teams shipping smoothly.",
       "image": "/devsecops-pipeline.jpg",
-      "imageAlt": "CI/CD pipeline and cloud security",
+      "imageAlt": "CI/CD pipeline and cloud infrastructure automation",
       "items": [
         {
-          "title": "Multi-Cloud Fluency",
-          "description": "Consistent least-privilege architecture across AWS, Microsoft Azure, and Google Cloud environments."
+          "title": "Multi-Cloud Experience",
+          "description": "Production-proven setups across AWS, Microsoft Azure, and Google Cloud tailored to your workload."
         },
         {
-          "title": "Automated CI/CD Gates",
-          "description": "High-signal security checks in your pipeline catch secrets and misconfigurations before deploy."
+          "title": "Fast CI/CD Pipelines",
+          "description": "Automated builds, test runners, and preview deploys speed up code review and launch cycles."
         },
         {
-          "title": "Repeatable IaC Baselines",
-          "description": "Infrastructure as Code eliminates manual console drift and keeps environments auditable."
+          "title": "Repeatable IaC",
+          "description": "Terraform-driven environments eliminate configuration drift and make scaling straightforward."
         },
         {
-          "title": "Proactive Alerting",
-          "description": "Early-warning monitoring notifies your engineers of anomalies before customers are impacted."
+          "title": "Full Observability",
+          "description": "Metrics, log aggregation, and early latency alerts help your team catch bottlenecks proactively."
         }
       ]
     },
     "focusImage": "/services/datacenter-hall-banner.jpg",
-    "focusImageAlt": "High-density cloud infrastructure racks configured via repeatable Infrastructure as Code",
+    "focusImageAlt": "High-availability cloud infrastructure provisioned with repeatable Infrastructure as Code",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/cyber-security-cloud.jpg",
-      "imageAlt": "Cloud infrastructure security controls and continuous delivery alerting dashboards",
-      "eyebrow": "Ship Weekly. Sleep Nightly.",
-      "heading": "Automated Pipelines and Repeatable Cloud Baselines",
-      "description": "Fast releases stay safe when security checks run automatically on every commit. We configure AWS, Azure, and GCP environments via Infrastructure as Code with CI/CD security gates and actionable alerts.",
-      "ctaLabel": "Harden Your Pipeline",
+      "imageAlt": "Cloud infrastructure architecture and continuous delivery monitoring dashboards",
+      "eyebrow": "Ship Weekly. Scale Calmly.",
+      "heading": "Automated Pipelines and Repeatable Cloud Infrastructure",
+      "description": "Fast software delivery depends on dependable cloud automation. We configure AWS, Azure, and GCP environments via Infrastructure as Code with smooth CI/CD pipelines, containers, and observability.",
+      "ctaLabel": "Streamline Your Cloud",
       "highlights": [
         {
           "label": "01 — Automation",
-          "title": "CI/CD Code, Deps & Secrets Gates",
-          "description": "Automated checks catch exposed keys, vulnerable packages, and misconfigurations before deployment reaches production."
+          "title": "Zero-Downtime CI/CD Releases",
+          "description": "Automated builds, test stages, and safe rollback workflows turn stressful deploy days into routine pushes."
         },
         {
-          "label": "02 — Governance",
-          "title": "IaC & Actionable Cloud Alerts",
-          "description": "Repeatable Terraform or cloud templates paired with early alerts that surface issues before customers notice."
+          "label": "02 — Reliability",
+          "title": "IaC & Unified Observability",
+          "description": "Repeatable cloud templates paired with clean dashboards and alerts keep uptime steady as usage scales."
         }
       ]
     }
@@ -844,165 +844,165 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
     "title": "Website Build, Repair and Hardening",
     "category": "Software Development",
     "metaTitle": "Website Build, Repair and Hardening | Software Development | Bytes Encrypt",
-    "metaDescription": "Design, develop, repair, and protect business websites and WordPress stores. Malware removal, compromised site recovery, and ongoing security hardening.",
-    "tagline": "Beautiful sites that can take a punch.",
+    "metaDescription": "Custom business website design and development, WordPress and CMS repair, speed optimization, technical SEO, and ongoing monthly maintenance plans.",
+    "tagline": "Fast, reliable business websites built cleanly and maintained long-term.",
     "heroImage": "/cyber-security-audit.jpg",
     "secondaryImage": "/marquee/code-review.svg",
-    "overviewHeading": "Custom websites built strong—and compromised sites recovered cleanly.",
+    "overviewHeading": "Custom business websites built for speed, polish, and effortless upkeep.",
     "overviewParagraphs": [
-      "Design, develop, repair and protect business websites and WordPress stores. Recover compromised websites, remove malware, fix malicious redirects and strengthen security.",
-      "Whether you are launching a new company site or dealing with an active infection, we combine clean web engineering with practical security hardening and ongoing maintenance."
+      "We design, build, repair, and maintain modern business websites, landing pages, and WordPress or headless CMS storefronts crafted for visual clarity, responsive layouts, and fast load times.",
+      "Whether launching a fresh brand website, fixing broken templates and plugin conflicts, or setting up dependable monthly updates and Core Web Vitals optimization, we manage the full lifecycle."
     ],
     "highlights": [
-      "Custom website design and development.",
-      "Malware removal and compromised website recovery.",
-      "Performance, SEO and security improvements.",
-      "Monthly maintenance and monitoring plans."
+      "Custom responsive website design, Next.js, and WordPress development.",
+      "Broken layout fixes, CMS troubleshooting, and plugin conflict repair.",
+      "Core Web Vitals speed optimization and clean technical SEO.",
+      "Ongoing monthly maintenance, updates, and automated backups."
     ],
-    "focusHeading": "Build, recovery & hardening capabilities",
-    "focusDescription": "Complete lifecycle care for business websites and WordPress stores.",
+    "focusHeading": "Website build, repair & care capabilities",
+    "focusDescription": "Complete engineering lifecycle care for company websites, marketing pages, and CMS storefronts.",
     "focusAreas": [
       {
         "title": "Custom Website Design & Build",
-        "description": "Modern, responsive business websites built for clarity, speed, and clean content management."
+        "description": "Clean, responsive business websites and CMS storefronts engineered for clarity, mobile UX, and easy editing."
       },
       {
-        "title": "Malware Removal & Recovery",
-        "description": "Thorough cleanup of compromised files, injected scripts, rogue admin accounts, and malicious redirects."
+        "title": "Broken Site & Error Repair",
+        "description": "Rapid troubleshooting for crashed pages, broken checkout flows, PHP/JS errors, and faulty redirects."
       },
       {
-        "title": "Root-Cause Patching",
-        "description": "Identify and close the vulnerable plugin, theme, or credential path that allowed the compromise."
+        "title": "Plugin & Theme Cleanup",
+        "description": "Resolve conflicting plugins, update outdated core dependencies, and streamline bloated site setups."
       },
       {
-        "title": "Performance & SEO Improvements",
-        "description": "Asset optimization, caching, clean metadata, and Core Web Vitals tuning for faster page loads."
+        "title": "Performance & Core Web Vitals",
+        "description": "Image optimization, caching layers, font loading, and asset tuning so pages load quickly on every device."
       },
       {
-        "title": "Security Hardening",
-        "description": "Strict access controls, security headers, backup routines, and reduced attack surface."
+        "title": "Technical SEO Hygiene",
+        "description": "Semantic HTML, clean URLs, sitemaps, schema markup, and metadata structured for search visibility."
       },
       {
-        "title": "Monthly Maintenance & Monitoring",
-        "description": "Ongoing updates, uptime checks, and security monitoring so your site stays clean and fast."
+        "title": "Monthly Maintenance & Backups",
+        "description": "Scheduled core/plugin updates, staging checks, automated daily backups, and uptime monitoring."
       }
     ],
-    "methodologyHeading": "How we build, recover, and harden sites",
-    "methodologyDescription": "Fast response for compromised websites and structured delivery for new builds.",
+    "methodologyHeading": "How we build, repair, and maintain websites",
+    "methodologyDescription": "Fast turnaround for broken sites and structured, milestone-driven delivery for new builds.",
     "processSteps": [
       {
         "step": "01",
-        "title": "Audit or Discovery",
-        "description": "For new sites, we plan design and structure; for hacked sites, we isolate and inspect the infection."
+        "title": "Discovery or Site Audit",
+        "description": "For new builds, we plan sitemap and UI; for existing sites, we audit broken code, speed, and plugins."
       },
       {
         "step": "02",
-        "title": "Build or Clean Recovery",
-        "description": "Develop the new website or remove malware, backdoors, and malicious redirects from the existing one."
+        "title": "Build or Clean Repair",
+        "description": "Develop the new custom site or repair broken layouts, redirect issues, and unstable dependencies cleanly."
       },
       {
         "step": "03",
-        "title": "Harden & Optimize",
-        "description": "Apply security hardening, patch entry points, and improve site speed and SEO fundamentals."
+        "title": "Speed & SEO Optimization",
+        "description": "Optimize images, caching, Core Web Vitals, mobile responsiveness, and technical SEO metadata."
       },
       {
         "step": "04",
-        "title": "Ongoing Monitoring",
-        "description": "Optional monthly maintenance plans keep updates, backups, and security checks running smoothly."
+        "title": "Launch & Ongoing Care",
+        "description": "Deploy smoothly and optionally keep automated backups, updates, and uptime checks running monthly."
       }
     ],
     "deliverablesHeading": "What your team receives",
     "deliverables": [
-      "Clean, responsive website or fully recovered WordPress/business site",
-      "Removal of malware, backdoors, and malicious redirects",
-      "Applied security hardening, speed, and SEO improvements",
-      "Optional monthly maintenance and monitoring plan"
+      "Custom responsive website or cleanly repaired WordPress/CMS site",
+      "Resolved plugin conflicts, layout bugs, and redirect errors",
+      "Improved Core Web Vitals speed scores and technical SEO foundation",
+      "Optional monthly maintenance, backup, and uptime care plan"
     ],
     "faqs": [
       {
         "id": "wbr-1",
-        "question": "Can you recover a WordPress site that is redirecting visitors?",
-        "answer": "Yes. We remove malware, clean injected redirects and backdoors, and patch the entry point so the site does not get reinfected."
+        "question": "Can you fix a WordPress or business site that broke after an update?",
+        "answer": "Yes. We diagnose theme, plugin, and server errors, restore clean functionality, and stabilize your site so updates stay safe."
       },
       {
         "id": "wbr-2",
-        "question": "Do you also build new business websites from scratch?",
-        "answer": "Yes. We handle custom website design and development with security and performance built in from the start."
+        "question": "Do you design and build new business websites from scratch?",
+        "answer": "Yes. We handle custom UI design, Next.js or WordPress development, CMS setup, and responsive launch."
       },
       {
         "id": "wbr-3",
-        "question": "Will you improve site speed and SEO as well?",
-        "answer": "Yes. Performance, SEO fundamentals, and security hardening are all part of our website improvement workflow."
+        "question": "Will you improve our website loading speed and SEO?",
+        "answer": "Yes. Asset optimization, caching, Core Web Vitals tuning, and clean technical SEO fundamentals are included."
       },
       {
         "id": "wbr-4",
-        "question": "Do you offer ongoing maintenance after launch or recovery?",
-        "answer": "Yes. We provide monthly maintenance and monitoring plans to handle updates, backups, and ongoing protection."
+        "question": "Do you offer ongoing monthly maintenance after launch or repair?",
+        "answer": "Yes. Our monthly care plans cover routine updates, automated backups, uptime monitoring, and small content or layout tweaks."
       }
     ],
     "differenceSection": {
-      "heading": "More than a quick malware plugin scan",
-      "intro": "Automated cleanup plugins often miss hidden backdoors, leaving sites to be reinfected days later.",
+      "heading": "Clean web engineering instead of bloated templates",
+      "intro": "Heavy page builders and stacked plugins slow websites down and break easily. We build lean, fast websites engineered to last.",
       "image": "/Website-Build-Repair-and-Hardening.jpg",
-      "imageAlt": "Clean website recovery, malware removal, and verified web security hardening",
+      "imageAlt": "Clean website development, repair, and speed optimization workflow",
       "comparisons": [
         {
-          "label": "Compromise Recovery",
-          "other": "Deletes visible symptoms while leaving rogue admin users, scheduled tasks, or vulnerable plugins behind.",
-          "bytesEncrypt": "Removes malware and malicious redirects, closes the root entry point, and hardens the full stack."
+          "label": "Existing Site Repair",
+          "other": "Applies temporary hotfixes or hides errors without cleaning up outdated plugins and root bugs.",
+          "bytesEncrypt": "Fixes broken layouts, resolves plugin conflicts cleanly, and stabilizes the site on a solid foundation."
         },
         {
           "label": "New Website Builds",
-          "other": "Heavy templates stacked with unvetted plugins that slow down pages and widen the attack surface.",
-          "bytesEncrypt": "Clean, fast websites engineered with security hardening, SEO hygiene, and ongoing monitoring options."
+          "other": "Heavy off-the-shelf themes bloated with dozens of plugins that drag down Core Web Vitals.",
+          "bytesEncrypt": "Custom, fast-loading websites built with clean markup, technical SEO hygiene, and easy editing."
         }
       ],
       "aspectClass": "aspect-[16/9]"
     },
     "advantagesSection": {
-      "heading": "Why businesses rely on us to build and recover websites",
-      "intro": "From launching clean business sites to removing stubborn malware, we combine design clarity with deep security cleanup.",
+      "heading": "Why businesses rely on us to build and maintain websites",
+      "intro": "From launching crisp marketing sites to fixing stubborn site bugs, we combine thoughtful design with solid web engineering.",
       "image": "/cyber-security-audit.jpg",
-      "imageAlt": "Website hardening and malware recovery",
+      "imageAlt": "Website development, speed tuning, and ongoing care",
       "items": [
         {
           "title": "Clean Custom Builds",
-          "description": "Responsive business websites and WordPress stores engineered without bloated, risky plugins."
+          "description": "Responsive company websites and storefronts engineered without bloated, slow templates."
         },
         {
-          "title": "Thorough Malware Cleanup",
-          "description": "Complete removal of injected scripts, malicious redirects, rogue users, and hidden backdoors."
+          "title": "Reliable Site Repair",
+          "description": "Fast diagnosis and cleanup for broken layouts, redirect issues, form failures, and plugin conflicts."
         },
         {
           "title": "Speed & SEO Tuning",
-          "description": "Performance optimization and clean technical SEO fundamentals built into every site."
+          "description": "Core Web Vitals optimization and clean technical SEO built right into the website."
         },
         {
-          "title": "Ongoing Maintenance",
-          "description": "Monthly monitoring, updates, and backups keep your site protected long after launch or recovery."
+          "title": "Monthly Care Plans",
+          "description": "Routine updates, automated backups, and uptime monitoring keep your website running smoothly."
         }
       ]
     },
     "focusImage": "/services/macbook-engineering.jpg",
-    "focusImageAlt": "Engineering workstation inspecting compromised site files, redirects, and hardening patches",
+    "focusImageAlt": "Developer workstation optimizing responsive website code, layout stability, and page speed",
     "focusImageAspect": "aspect-[16/10]",
     "impactBanner": {
       "image": "/why-choose-office.jpg",
-      "imageAlt": "Bytes Encrypt web engineering and recovery desk delivering hardened sites and care plans",
-      "eyebrow": "Design, Rescue & Hardening",
-      "heading": "Websites Built to Look Sharp—and Hold Up Under Pressure",
-      "description": "From fresh custom builds and storefronts to hacked WordPress sites needing rapid cleanup, we remove malware, stop malicious redirects, seal entry holes, and maintain long-term speed and SEO health.",
-      "ctaLabel": "Fix or Harden Your Site",
+      "imageAlt": "Bytes Encrypt web engineering team delivering fast, responsive business websites and care plans",
+      "eyebrow": "Design, Repair & Upkeep",
+      "heading": "Websites Built to Look Sharp and Run Fast Every Day",
+      "description": "From custom marketing websites and CMS storefronts to repairing broken WordPress installs, we fix bugs cleanly, tune Core Web Vitals speed, and manage ongoing updates and backups.",
+      "ctaLabel": "Discuss Your Website",
       "highlights": [
         {
-          "label": "01 — Recovery",
-          "title": "Malware Cleanup & Root Closure",
-          "description": "Full forensic file cleanup removing backdoors and redirect payloads so compromised sites stay clean."
+          "label": "01 — Build & Repair",
+          "title": "Clean Fixes & Fast Redesigns",
+          "description": "Resolve broken pages, slow themes, and plugin conflicts—or launch a modern, responsive site cleanly."
         },
         {
-          "label": "02 — Upkeep",
-          "title": "Speed, SEO & Monthly Care",
-          "description": "Harden configurations and keep core, themes, backups, and uptime monitoring handled cleanly every month."
+          "label": "02 — Ongoing Care",
+          "title": "Speed, SEO & Monthly Upkeep",
+          "description": "Keep your site fast, backed up, and cleanly updated every month without lifting a finger."
         }
       ]
     }

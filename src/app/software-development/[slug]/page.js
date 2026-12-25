@@ -46,7 +46,7 @@ export default async function SoftwareDevelopmentDetailPage({ params }) {
       backLinkLabel="All Software Development Services"
       highlightsHeading="Key service offerings"
       comparisonOtherLabel="Typical Agencies & Templates"
-      calloutDescription="Speak directly with a Bytes Encrypt software & security engineer."
+      calloutDescription="Speak directly with a Bytes Encrypt software engineer."
       enhancedLayout
     />
   );

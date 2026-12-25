@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  AiMail01Icon,
   ArrowDown01Icon,
   HappyIcon,
   SmileIcon,
@@ -14,6 +13,7 @@ import CategoryCard from "./CategoryCard";
 import ServiceCard from "./ServiceCard";
 import ServiceFilters from "./ServiceFilters";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
+import SidebarHelpCard from "@/components/services/shared/SidebarHelpCard";
 import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
 import SafeImage from "@/components/ui/SafeImage";
 
@@ -156,28 +156,8 @@ export default function CyberSecurityServices() {
                 ))}
               </div>
 
-              {/* Dark Navy Callout Card */}
-              <div className="rounded-2xl bg-[#001F54] p-7 text-center text-white">
-                <p className="text-lg font-medium leading-snug">
-                  If You Need Any Help
-                  <br />
-                  Contact Us
-                </p>
-                <p className="mt-2 text-xs text-slate-300">
-                  Speak directly with a Bytes Encrypt security engineer.
-                </p>
-                <a
-                  href="mailto:contact@bytesencrypt.com"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F6FE5] hover:bg-[#1A5FCB] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-white transition-colors w-full"
-                >
-                  <HugeiconsIcon
-                    icon={AiMail01Icon}
-                    size={15}
-                    strokeWidth={1.75}
-                  />
-                  <span>contact@bytesencrypt.com</span>
-                </a>
-              </div>
+              {/* Contact Callout Card */}
+              <SidebarHelpCard titleClassName="text-lg font-medium leading-snug" />
 
               {/* Get A Free Quote Card */}
               <div

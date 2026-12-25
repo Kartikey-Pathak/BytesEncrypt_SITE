@@ -108,8 +108,8 @@ export const INDUSTRIES = [
         pillarId: "cybersecurity",
       },
       {
-        name: "Secure Web Applications",
-        tagline: "Built by the people who know how websites get broken.",
+        name: "Web Applications",
+        tagline: "Built for speed, reliability, and scale.",
         href: "#services",
         pillarId: "development",
       },

@@ -307,7 +307,7 @@ export const PROCESS_STEPS = [
 export const SOFTWARE_SERVICES = [
   {
     id: "secure-web-applications",
-    title: "Secure Web Applications",
+    title: "Web Applications",
     category: "Software Development",
     icon: "globe",
     tagline: "Built by the people who know how websites get broken.",

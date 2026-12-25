@@ -5,7 +5,6 @@ import Link from "next/link";
 import gsap from "gsap";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  AiMail01Icon,
   CircleCheckIcon,
   HappyIcon,
   SmileIcon,
@@ -13,6 +12,7 @@ import {
 import Navbar from "@/components/Navbar";
 import ServiceBanner from "@/components/services/shared/ServiceBanner";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
+import SidebarHelpCard from "@/components/services/shared/SidebarHelpCard";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
 import CertificationsSection from "@/components/about/CertificationsSection";
@@ -228,28 +228,8 @@ export default function AboutPageView() {
                   />
                 </div>
 
-                {/* Dark Navy Callout Card */}
-                <div className="rounded-2xl bg-[#001F54] p-7 text-center text-white">
-                  <p className="font-display text-lg font-bold leading-snug">
-                    If You Need Any Help
-                    <br />
-                    Contact Us
-                  </p>
-                  <p className="mt-2 text-xs text-slate-300">
-                    Speak directly with a Bytes Encrypt security engineer.
-                  </p>
-                  <a
-                    href="mailto:contact@bytesencrypt.com"
-                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1F6FE5] hover:bg-[#1A5FCB] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-white transition-colors w-full"
-                  >
-                    <HugeiconsIcon
-                      icon={AiMail01Icon}
-                      size={15}
-                      strokeWidth={1.75}
-                    />
-                    <span>contact@bytesencrypt.com</span>
-                  </a>
-                </div>
+                {/* Contact Callout Card */}
+                <SidebarHelpCard />
               </aside>
 
               {/* Right Main Editorial Column */}
@@ -452,7 +432,7 @@ export default function AboutPageView() {
 
         {/* Full-Width Practice Banner */}
         {ABOUT_DATA.impactBanner && (
-          <section className="relative overflow-hidden bg-[#001F54] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
+          <section className="relative overflow-hidden bg-[#12151B] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
             <SafeImage
               src={ABOUT_DATA.impactBanner.image}
               alt={ABOUT_DATA.impactBanner.imageAlt}
@@ -461,7 +441,7 @@ export default function AboutPageView() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#001F54]/95 via-[#001F54]/82 to-[#001F54]/50"
+              className="absolute inset-0 bg-gradient-to-b from-[#0D0F14]/70 via-[#12151B]/65 to-[#14171F]/80"
             />
 
             <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -489,7 +469,7 @@ export default function AboutPageView() {
                   {ABOUT_DATA.impactBanner.highlights.map((item) => (
                     <article
                       key={item.title}
-                      className="rounded-2xl border border-white/15 bg-[#001F54]/75 backdrop-blur-md p-6"
+                      className="rounded-2xl border border-white/15 bg-[#12151B]/75 backdrop-blur-md p-6"
                     >
                       <p className="font-mono text-xs font-semibold text-[#7FB3FF]">
                         {item.label}
