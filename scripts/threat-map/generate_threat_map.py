@@ -164,7 +164,7 @@ def get_ips_from_fallback():
         sample_size = min(FALLBACK_IPS_TO_FETCH, len(ipv4_list))
         selected = random.sample(ipv4_list, sample_size)
         return [
-            {"ip": ip, "port": "N/A", "cve": "Reported Host", "country": "Unknown"}
+            {"ip": ip, "port": "", "cve": "CVE", "country": "Unknown"}
             for ip in selected
         ]
     except Exception as e:
@@ -260,26 +260,52 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
     injection_svg = ""
     continent_names = list(CONTINENT_TARGETS.keys())
 
-    # Top-left: LIVE THREAT MAP + Last updated + Threat Origins
+    # Top-left: LIVE THREAT MAP + Last updated + single-line animated Threat Origins
     injection_svg += f"""
-    <g transform="translate(48, 58)">
-      <text x="0" y="0" class="be-title" font-size="28" font-weight="900" letter-spacing="1.2">LIVE THREAT MAP</text>
-      <text x="0" y="34" class="be-meta" font-size="19" font-weight="700">Last updated: {updated_iso[:19].replace("T", " ")} UTC</text>
-      <text x="0" y="76" class="be-title" font-size="21" font-weight="800">Threat Origins:</text>
+    <g transform="translate(40, 66)">
+      <text x="0" y="0" class="be-title" font-size="52" font-weight="900" letter-spacing="1.2">LIVE THREAT MAP</text>
+      <text x="0" y="48" class="be-meta" font-size="31" font-weight="700">Last updated: {updated_iso[:19].replace("T", " ")} UTC</text>
+      <text x="0" y="102" class="be-title" font-size="34" font-weight="800">Threat Origins:</text>
     """
-    for line_idx in range(0, len(countries), 6):
-        chunk = ", ".join(countries[line_idx : line_idx + 6])
-        y_pos = 106 + (line_idx // 6) * 28
-        injection_svg += f'<text x="0" y="{y_pos}" class="be-meta" font-size="17" font-weight="700">{chunk}</text>'
+    if countries:
+        num_countries = len(countries)
+        slot_sec = 2.4
+        total_origin_dur = round(num_countries * slot_sec, 2)
+        for idx, country_name in enumerate(countries):
+            if num_countries == 1:
+                injection_svg += (
+                    f'<text x="0" y="148" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" '
+                    f'font-size="30" font-weight="800">{country_name}</text>'
+                )
+            else:
+                t0 = idx / num_countries
+                t_in = (idx + 0.15) / num_countries
+                t_out = (idx + 0.85) / num_countries
+                t1 = (idx + 1.0) / num_countries
+                if idx == 0:
+                    vals = "0;1;1;0;0"
+                    kts = f"0;{t_in:.5f};{t_out:.5f};{t1:.5f};1"
+                elif idx == num_countries - 1:
+                    vals = "0;0;1;1;0"
+                    kts = f"0;{t0:.5f};{t_in:.5f};{t_out:.5f};1"
+                else:
+                    vals = "0;0;1;1;0;0"
+                    kts = f"0;{t0:.5f};{t_in:.5f};{t_out:.5f};{t1:.5f};1"
+                injection_svg += (
+                    f'<text x="0" y="148" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" '
+                    f'font-size="30" font-weight="800" opacity="0">{country_name}'
+                    f'<animate attributeName="opacity" values="{vals}" keyTimes="{kts}" '
+                    f'dur="{total_origin_dur}s" repeatCount="indefinite"/></text>'
+                )
     injection_svg += "</g>"
 
     # Top-right: RECENT THREATS scrolling panel (BytesEncrypt light card styling)
     if all_threats:
-        list_x = SVG_WIDTH - 630
-        list_y = 36
-        list_w = 590
-        list_h = 340
-        item_height = 30
+        list_x = SVG_WIDTH - 708
+        list_y = 26
+        list_w = 680
+        list_h = 310
+        item_height = 36
         sorted_threats = sorted(all_threats, key=lambda x: x["ip"])
         num_items = len(sorted_threats)
         total_scroll_height = num_items * item_height
@@ -288,23 +314,25 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
         injection_svg += f"""
         <defs>
           <clipPath id="be-recent-clip">
-            <rect x="{list_x + 20}" y="{list_y + 66}" width="{list_w - 40}" height="{list_h - 82}" rx="6"/>
+            <rect x="{list_x + 20}" y="{list_y + 70}" width="{list_w - 40}" height="{list_h - 84}" rx="6"/>
           </clipPath>
         </defs>
         <rect x="{list_x}" y="{list_y}" width="{list_w}" height="{list_h}" rx="16" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="2"/>
-        <circle cx="{list_x + 32}" cy="{list_y + 34}" r="5.5" fill="#0B4FF0"/>
-        <text x="{list_x + 48}" y="{list_y + 41}" class="be-title" font-size="22" font-weight="900" letter-spacing="0.8">RECENT THREATS</text>
-        <line x1="{list_x + 20}" y1="{list_y + 56}" x2="{list_x + list_w - 20}" y2="{list_y + 56}" stroke="#E2E8F0" stroke-width="1.5"/>
+        <circle cx="{list_x + 30}" cy="{list_y + 35}" r="6.5" fill="#0B4FF0"/>
+        <text x="{list_x + 48}" y="{list_y + 44}" class="be-title" font-size="30" font-weight="900" letter-spacing="0.9">RECENT THREATS</text>
+        <line x1="{list_x + 20}" y1="{list_y + 62}" x2="{list_x + list_w - 20}" y2="{list_y + 62}" stroke="#E2E8F0" stroke-width="1.5"/>
         <g clip-path="url(#be-recent-clip)">
           <g>
         """
         for i, t in enumerate(sorted_threats * 2):
             country = t.get("country", "Unknown")
-            port = t.get("port", "N/A")
-            cve = t.get("cve", "Exposed")
-            row_text = f"{t['ip']}:{port} - {cve} - {country}"
-            text_y = list_y + 88 + (i * item_height)
-            injection_svg += f'<text x="{list_x + 24}" y="{text_y}" class="be-meta" font-size="17" font-weight="700">{row_text}</text>'
+            port = t.get("port")
+            host_label = f"{t['ip']}:{port}" if port and str(port) != "N/A" else t["ip"]
+            raw_cve = t.get("cve")
+            cve = raw_cve if raw_cve and str(raw_cve) != "N/A" else "CVE"
+            row_text = f"{host_label} - {cve} - {country}"
+            text_y = list_y + 100 + (i * item_height)
+            injection_svg += f'<text x="{list_x + 22}" y="{text_y}" class="be-meta" font-size="23" font-weight="700">{row_text}</text>'
         injection_svg += (
             f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -{total_scroll_height}" '
             f'dur="{animation_duration}s" repeatCount="indefinite"/>'
