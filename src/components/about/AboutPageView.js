@@ -432,7 +432,7 @@ export default function AboutPageView() {
 
         {/* Full-Width Practice Banner */}
         {ABOUT_DATA.impactBanner && (
-          <section className="relative overflow-hidden bg-[#12151B] text-white border-t border-[#E6ECF5] py-20 sm:py-24 lg:py-28">
+          <section className="relative z-0 overflow-hidden bg-[#12151B] text-white border-t border-[#E6ECF5] pt-20 sm:pt-24 lg:pt-28 pb-28 sm:pb-32 lg:pb-36">
             <SafeImage
               src={ABOUT_DATA.impactBanner.image}
               alt={ABOUT_DATA.impactBanner.imageAlt}
@@ -488,7 +488,7 @@ export default function AboutPageView() {
           </section>
         )}
 
-        <ContactSection />
+        <ContactSection overlapTop />
       </main>
 
       <Footer />

@@ -9,7 +9,10 @@ import {
 } from "@hugeicons/core-free-icons";
 import { PILLARS, SERVICES } from "@/data/services";
 
-export default function ContactSection({ preselectedService }) {
+export default function ContactSection({
+  preselectedService,
+  overlapTop = false,
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -94,9 +97,13 @@ export default function ContactSection({ preselectedService }) {
   };
 
   return (
-    <div className="relative bg-white">
+    <div className={`relative z-20 ${overlapTop ? "bg-transparent" : "bg-white"}`}>
       {/* Floating Cobalt Blue Banner matching Page 3 Top */}
-      <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mb-14">
+      <div
+        className={`relative z-30 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mb-14 ${
+          overlapTop ? "-mt-14" : ""
+        }`}
+      >
         <div className="rounded-4xl bg-gradient-to-r from-[#1160FF] via-[#0B4FF0] to-[#003CC9] text-white px-6 sm:px-10 py-8 shadow-[0_24px_60px_-15px_rgba(11,79,240,0.5)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <span className="h-12 w-12 rounded-full border border-white/40 flex items-center justify-center shrink-0">
@@ -138,7 +145,7 @@ export default function ContactSection({ preselectedService }) {
       {/* Deep Midnight Navy Contact Section matching Page 3 */}
       <section
         id="contact"
-        className="relative overflow-hidden bg-black text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
+        className="relative z-10 overflow-hidden bg-black text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
       >
         {/* Subtle Architectural Wireframe Pattern Top-Right */}
         <svg
