@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import ServiceBanner from "@/components/services/shared/ServiceBanner";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
 import SidebarHelpCard from "@/components/services/shared/SidebarHelpCard";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
 import CertificationsSection from "@/components/about/CertificationsSection";
@@ -402,27 +403,35 @@ export default function AboutPageView() {
 
               <div className="lg:col-span-5">
                 <ul className="space-y-4">
-                  {ABOUT_DATA.differenceSection.comparisons.map((item) => (
-                    <li
+                  {ABOUT_DATA.differenceSection.comparisons.map((item, idx) => (
+                    <PastelHoverCard
                       key={item.label}
-                      className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
+                      as="li"
+                      index={idx}
+                      className="rounded-xl p-4 sm:p-5"
                     >
-                      <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0 mt-0.5">
-                        <HugeiconsIcon
-                          icon={SmileIcon}
-                          size={16}
-                          strokeWidth={1.9}
-                        />
-                      </span>
-                      <div>
-                        <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
-                          {item.label}
-                        </h3>
-                        <p className="mt-1 text-xs sm:text-sm text-[#5D687D] leading-relaxed">
-                          {item.detail}
-                        </p>
-                      </div>
-                    </li>
+                      {(palette) => (
+                        <div className="flex items-start gap-3">
+                          <span
+                            className={`inline-flex h-7 w-7 rounded-full bg-white/85 border border-black/5 items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover:bg-white/15 group-hover:border-white/25 group-hover:text-white ${palette.categoryClass}`}
+                          >
+                            <HugeiconsIcon
+                              icon={SmileIcon}
+                              size={16}
+                              strokeWidth={1.9}
+                            />
+                          </span>
+                          <div>
+                            <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                              {item.label}
+                            </h3>
+                            <p className="mt-1 text-xs sm:text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </PastelHoverCard>
                   ))}
                 </ul>
               </div>

@@ -673,9 +673,9 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
   },
   "cloud-devsecops": {
     "slug": "cloud-devsecops",
-    "title": "Cloud and DevSecOps",
+    "title": "Cloud and DevOps",
     "category": "Software Development",
-    "metaTitle": "Cloud and DevSecOps | Software Development | Bytes Encrypt",
+    "metaTitle": "Cloud and DevOps | Software Development | Bytes Encrypt",
     "metaDescription": "Scalable AWS, Azure, and Google Cloud architecture, Infrastructure as Code, Docker/Kubernetes, and automated CI/CD deployment pipelines.",
     "tagline": "Automated deployment pipelines and scalable cloud infrastructure.",
     "heroImage": "/devsecops-pipeline.jpg",
@@ -841,9 +841,9 @@ export const SOFTWARE_SUBROUTE_DETAILS = {
   },
   "website-build-repair-hardening": {
     "slug": "website-build-repair-hardening",
-    "title": "Website Build, Repair and Hardening",
+    "title": "Website Build, Repair and Maintenance",
     "category": "Software Development",
-    "metaTitle": "Website Build, Repair and Hardening | Software Development | Bytes Encrypt",
+    "metaTitle": "Website Build, Repair and Maintenance | Software Development | Bytes Encrypt",
     "metaDescription": "Custom business website design and development, WordPress and CMS repair, speed optimization, technical SEO, and ongoing monthly maintenance plans.",
     "tagline": "Fast, reliable business websites built cleanly and maintained long-term.",
     "heroImage": "/cyber-security-audit.jpg",

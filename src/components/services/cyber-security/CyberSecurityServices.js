@@ -15,6 +15,10 @@ import ServiceFilters from "./ServiceFilters";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
 import SidebarHelpCard from "@/components/services/shared/SidebarHelpCard";
 import OfferingsQuoteBand from "@/components/services/shared/OfferingsQuoteBand";
+import {
+  CATEGORY_CARD_CONFIG,
+  CYBER_CARD_THEMES,
+} from "@/components/services/cyber-security/cyberCardThemes";
 import SafeImage from "@/components/ui/SafeImage";
 
 const CATEGORIES = [
@@ -317,18 +321,21 @@ export default function CyberSecurityServices() {
                 </div>
               </div>
 
-              {/* Pale-Blue Accordion Rows */}
+              {/* Colorful Category Accordion Rows */}
               <div className="space-y-3">
                 {CATEGORIES.map((cat) => {
                   const isOpen = openAccordion === cat.id;
                   const catServices = CYBER_SERVICES.filter(
                     (s) => s.categoryId === cat.id
                   );
+                  const themeKey = CATEGORY_CARD_CONFIG[cat.id]?.theme || "indigo";
+                  const palette =
+                    CYBER_CARD_THEMES[themeKey] || CYBER_CARD_THEMES.indigo;
                   return (
                     <div
                       key={cat.id}
                       id={cat.id}
-                      className="scroll-mt-24 rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] overflow-hidden"
+                      className={`scroll-mt-24 rounded-2xl border overflow-hidden transition-all duration-300 ${palette.cardClass}`}
                     >
                       <button
                         type="button"
@@ -338,23 +345,38 @@ export default function CyberSecurityServices() {
                             prev === cat.id ? null : cat.id
                           )
                         }
-                        className="w-full flex items-center justify-between px-5 py-4 text-left text-sm sm:text-[15px] font-medium text-[#0B2559] hover:bg-[#EEF4FE] transition-colors cursor-pointer"
+                        className={`w-full flex items-center justify-between px-5 py-4 text-left text-sm sm:text-[15px] font-semibold transition-all duration-300 cursor-pointer ${
+                          isOpen
+                            ? `bg-gradient-to-r ${palette.hoverGrad} text-white`
+                            : "text-[#081C44] hover:bg-white/45"
+                        }`}
                       >
-                        <span>
-                          {cat.number} — {cat.title}
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={`font-mono text-xs sm:text-sm font-bold ${
+                              isOpen ? "text-white/90" : palette.categoryClass
+                            }`}
+                          >
+                            {cat.number}
+                          </span>
+                          <span className={isOpen ? "text-white/75" : palette.categoryClass}>
+                            —
+                          </span>
+                          <span>{cat.title}</span>
                         </span>
                         <HugeiconsIcon
                           icon={ArrowDown01Icon}
                           size={16}
-                          strokeWidth={1.75}
-                          className={`text-[#1F6FE5] transition-transform duration-200 ${isOpen ? "rotate-180" : ""
-                            }`}
+                          strokeWidth={1.9}
+                          className={`transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-white" : palette.categoryClass
+                          }`}
                         />
                       </button>
 
                       {isOpen && (
-                        <div className="px-5 pb-5 pt-1 border-t border-[#E6ECF5] bg-white">
-                          <p className="mt-3 text-sm leading-relaxed text-[#4A5A78]">
+                        <div className="px-5 pb-5 pt-1 border-t border-black/5 bg-white/95">
+                          <p className="mt-3 text-sm leading-relaxed text-[#435066]">
                             {cat.editorialDescription}
                           </p>
                           <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -363,7 +385,7 @@ export default function CyberSecurityServices() {
                                 <a
                                   href="#contact"
                                   onClick={() => setQuoteService(s.title)}
-                                  className="inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-[#1F6FE5] hover:underline"
+                                  className={`inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-semibold hover:underline ${palette.categoryClass}`}
                                 >
                                   <span className="inline-flex h-6 w-6 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0">
                                     <HugeiconsIcon

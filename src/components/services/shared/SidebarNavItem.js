@@ -107,6 +107,7 @@ export default function SidebarNavItem({
         href={href}
         onClick={(e) => {
           resetImmediate();
+          onClick?.(e);
           e.currentTarget.blur();
         }}
         onMouseEnter={animateIn}

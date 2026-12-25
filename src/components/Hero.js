@@ -23,7 +23,6 @@ export default function Hero() {
   const [heroEmail, setHeroEmail] = useState("");
 
   const sectionRef = useRef(null);
-  const textRef = useRef(null);
   const terminalRef = useRef(null);
 
   useEffect(() => {
@@ -34,30 +33,16 @@ export default function Hero() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Initial text and visual entrance animation
-      const intro = gsap.timeline({
-        defaults: {
-          ease: "power3.out",
-        },
-      });
-
-      intro
-        .from(textRef.current, {
-          y: 24,
+      // Initial visual entrance animation
+      if (terminalRef.current) {
+        gsap.from(terminalRef.current, {
+          x: 30,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.85,
+          ease: "power3.out",
           clearProps: "transform,opacity",
-        })
-        .from(
-          terminalRef.current,
-          {
-            x: 30,
-            opacity: 0,
-            duration: 0.9,
-            clearProps: "transform,opacity",
-          },
-          "-=0.5"
-        );
+        });
+      }
 
       gsap.to(".hero-float-dot", {
         y: -7,
@@ -109,7 +94,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white pt-8 sm:pt-12 pb-14 sm:pb-16"
+      className="relative overflow-hidden bg-white pt-4 sm:pt-6 pb-8 sm:pb-10"
     >
       {/* Ambient Background Glows */}
 
@@ -140,11 +125,8 @@ export default function Hero() {
 
           {/* Left Hero Content */}
 
-          <div
-            ref={textRef}
-            className="lg:col-span-5"
-          >
-            <h1 className="font-display mt-2 lg:mt-0 text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
+          <div className="lg:col-span-5">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
               Think Ahead.
               <br />
               Stay Secure.
@@ -204,7 +186,7 @@ export default function Hero() {
 
         {/* Expertise Coverage Bar */}
 
-        <div className="mt-16 pt-8 border-t border-slate-100 text-center">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-slate-100 text-center">
           {/* <p className="text-xs text-[#5D687D] font-medium mb-6">
             From identifying vulnerabilities to building secure
             technology and developing real-world security skills.

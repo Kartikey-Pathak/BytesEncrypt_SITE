@@ -14,6 +14,8 @@ import ServiceCategoryCard from "./ServiceCategoryCard";
 import SidebarNavItem from "./SidebarNavItem";
 import SidebarHelpCard from "./SidebarHelpCard";
 import OfferingsQuoteBand from "./OfferingsQuoteBand";
+import { getServiceItemTheme } from "@/components/services/cyber-security/cyberCardThemes";
+import { getCardPalette } from "@/components/services/shared/PastelHoverCard";
 import SafeImage from "@/components/ui/SafeImage";
 
 export default function ServicePillarView({
@@ -246,11 +248,15 @@ export default function ServicePillarView({
                 {services.map((item, idx) => {
                   const isOpen = openAccordion === item.id;
                   const num = String(idx + 1).padStart(2, "0");
+                  const palette = getCardPalette(
+                    getServiceItemTheme(item.id),
+                    idx
+                  );
                   return (
                     <div
                       key={item.id}
                       id={`accordion-${item.id}`}
-                      className="scroll-mt-24 rounded-2xl border border-[#E6ECF5] bg-[#F5F8FD] overflow-hidden"
+                      className={`scroll-mt-24 rounded-2xl border overflow-hidden transition-all duration-300 ${palette.cardClass}`}
                     >
                       <button
                         type="button"
@@ -260,27 +266,49 @@ export default function ServicePillarView({
                             prev === item.id ? null : item.id
                           )
                         }
-                        className="w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm sm:text-base font-bold text-[#081C44] hover:bg-[#EEF4FE] transition-colors cursor-pointer"
+                        className={`w-full flex items-center justify-between px-5 py-4 text-left font-display text-sm sm:text-base font-bold transition-all duration-300 cursor-pointer ${
+                          isOpen
+                            ? `bg-gradient-to-r ${palette.hoverGrad} text-white`
+                            : "text-[#081C44] hover:bg-white/45"
+                        }`}
                       >
-                        <span>
-                          {num} — {item.title}
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={`font-mono text-xs sm:text-sm font-bold ${
+                              isOpen ? "text-white/90" : palette.categoryClass
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <span
+                            className={
+                              isOpen ? "text-white/75" : palette.categoryClass
+                            }
+                          >
+                            —
+                          </span>
+                          <span>{item.title}</span>
                         </span>
                         <HugeiconsIcon
                           icon={ArrowDown01Icon}
                           size={16}
-                          strokeWidth={1.75}
-                          className={`text-[#1F6FE5] shrink-0 transition-transform duration-200 ${
-                            isOpen ? "rotate-180" : ""
+                          strokeWidth={1.9}
+                          className={`shrink-0 transition-transform duration-200 ${
+                            isOpen
+                              ? "rotate-180 text-white"
+                              : palette.categoryClass
                           }`}
                         />
                       </button>
 
                       {isOpen && (
-                        <div className="px-5 pb-5 pt-2 border-t border-[#E6ECF5] bg-white">
-                          <p className="mt-2 text-xs sm:text-[13px] font-medium text-[#1F6FE5]">
+                        <div className="px-5 pb-5 pt-2 border-t border-black/5 bg-white/95">
+                          <p
+                            className={`mt-2 text-xs sm:text-[13px] font-semibold ${palette.categoryClass}`}
+                          >
                             {item.tagline}
                           </p>
-                          <p className="mt-2 text-sm text-[#5D687D] leading-relaxed">
+                          <p className="mt-2 text-sm text-[#435066] leading-relaxed">
                             {item.shortDescription || item.story}
                           </p>
                           {item.highlights && (
@@ -288,7 +316,7 @@ export default function ServicePillarView({
                               {item.highlights.map((h) => (
                                 <li
                                   key={h}
-                                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#5D687D] leading-relaxed"
+                                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#435066] leading-relaxed"
                                 >
                                   <span className="inline-flex h-6 w-6 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0">
                                     <HugeiconsIcon
@@ -306,7 +334,7 @@ export default function ServicePillarView({
                             <div className="mt-4 pt-3 border-t border-[#E6ECF5]">
                               <Link
                                 href={`${basePath}/${item.id}`}
-                                className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#1F6FE5] hover:underline"
+                                className={`inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold hover:underline ${palette.categoryClass}`}
                               >
                                 <span>{detailLinkLabel}</span>
                                 <HugeiconsIcon

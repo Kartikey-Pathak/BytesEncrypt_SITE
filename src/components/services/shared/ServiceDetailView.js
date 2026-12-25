@@ -343,27 +343,35 @@ export default function ServiceDetailView({
 
                 <div className="lg:col-span-5">
                   <ul className="space-y-4">
-                    {detail.serviceStorySection.points.map((item) => (
-                      <li
+                    {detail.serviceStorySection.points.map((item, idx) => (
+                      <PastelHoverCard
                         key={item.title}
-                        className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
+                        as="li"
+                        index={idx}
+                        className="rounded-xl p-4 sm:p-5"
                       >
-                        <span className="inline-flex h-7 w-7 rounded-full bg-[#EEF4FE] border border-[#C9E0FC] text-[#0B4FF0] items-center justify-center shrink-0 mt-0.5">
-                          <HugeiconsIcon
-                            icon={SmileIcon}
-                            size={16}
-                            strokeWidth={1.9}
-                          />
-                        </span>
-                        <div>
-                          <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1 text-xs sm:text-sm text-[#5D687D] leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-                      </li>
+                        {(palette) => (
+                          <div className="flex items-start gap-3">
+                            <span
+                              className={`inline-flex h-7 w-7 rounded-full bg-white/85 border border-black/5 items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover:bg-white/15 group-hover:border-white/25 group-hover:text-white ${palette.categoryClass}`}
+                            >
+                              <HugeiconsIcon
+                                icon={SmileIcon}
+                                size={16}
+                                strokeWidth={1.9}
+                              />
+                            </span>
+                            <div>
+                              <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                                {item.title}
+                              </h3>
+                              <p className="mt-1 text-xs sm:text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                                {item.description}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </PastelHoverCard>
                     ))}
                   </ul>
                 </div>
@@ -408,27 +416,35 @@ export default function ServiceDetailView({
                   {/* Text & Points Right */}
                   <div className="lg:col-span-5">
                     <ul className="space-y-4">
-                      {detail.differenceSection.comparisons.map((item) => (
-                        <li
+                      {detail.differenceSection.comparisons.map((item, idx) => (
+                        <PastelHoverCard
                           key={item.label}
-                          className="rounded-xl border border-[#E6ECF5] bg-[#F5F8FD] p-4 sm:p-5 flex items-start gap-3"
+                          as="li"
+                          index={idx + 2}
+                          className="rounded-xl p-4 sm:p-5"
                         >
-                          <span className="inline-flex h-7 w-7 rounded-full bg-[#E6F5EC] border border-[#C9E9D5] text-[#047857] items-center justify-center shrink-0 mt-0.5">
-                            <HugeiconsIcon
-                              icon={HappyIcon}
-                              size={16}
-                              strokeWidth={1.9}
-                            />
-                          </span>
-                          <div>
-                            <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44]">
-                              {item.label}
-                            </h3>
-                            <p className="mt-1 text-xs sm:text-sm text-[#5D687D] leading-relaxed">
-                              {item.bytesEncrypt}
-                            </p>
-                          </div>
-                        </li>
+                          {(palette) => (
+                            <div className="flex items-start gap-3">
+                              <span
+                                className={`inline-flex h-7 w-7 rounded-full bg-white/85 border border-black/5 items-center justify-center shrink-0 mt-0.5 transition-all duration-300 group-hover:bg-white/15 group-hover:border-white/25 group-hover:text-white ${palette.categoryClass}`}
+                              >
+                                <HugeiconsIcon
+                                  icon={HappyIcon}
+                                  size={16}
+                                  strokeWidth={1.9}
+                                />
+                              </span>
+                              <div>
+                                <h3 className="font-display text-sm sm:text-base font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                                  {item.label}
+                                </h3>
+                                <p className="mt-1 text-xs sm:text-sm text-[#435066] group-hover:text-white/90 leading-relaxed transition-colors duration-300">
+                                  {item.bytesEncrypt}
+                                </p>
+                              </div>
+                            </div>
+                          )}
+                        </PastelHoverCard>
                       ))}
                     </ul>
                   </div>
@@ -473,33 +489,40 @@ export default function ServiceDetailView({
                     </p>
 
                     <div className="mt-8 space-y-4">
-                      {detail.differenceSection.comparisons.map((item) => (
-                        <article
+                      {detail.differenceSection.comparisons.map((item, idx) => (
+                        <PastelHoverCard
                           key={item.label}
-                          className="rounded-2xl border border-[#E6ECF5] bg-white/95 p-5 shadow-[0_14px_35px_-15px_rgba(15,23,42,0.08)]"
+                          index={idx}
+                          className="p-5"
                         >
-                          <h3 className="font-display text-base font-bold text-[#081C44]">
-                            {item.label}
-                          </h3>
-                          <div className="mt-3 pt-3 border-t border-[#E6ECF5] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {(palette) => (
                             <div>
-                              <p className="text-xs font-semibold text-[#5D687D] mb-1">
-                                {comparisonOtherLabel}
-                              </p>
-                              <p className="text-xs sm:text-[13px] text-[#5D687D] leading-relaxed">
-                                {item.other}
-                              </p>
+                              <h3 className="font-display text-base font-bold text-[#081C44] group-hover:text-white transition-colors duration-300">
+                                {item.label}
+                              </h3>
+                              <div className="mt-3 pt-3 border-t border-black/10 group-hover:border-white/20 grid grid-cols-1 sm:grid-cols-2 gap-4 transition-colors duration-300">
+                                <div>
+                                  <p className="text-xs font-semibold text-[#5D687D] group-hover:text-white/75 mb-1 transition-colors duration-300">
+                                    {comparisonOtherLabel}
+                                  </p>
+                                  <p className="text-xs sm:text-[13px] text-[#435066] group-hover:text-white/85 leading-relaxed transition-colors duration-300">
+                                    {item.other}
+                                  </p>
+                                </div>
+                                <div>
+                                  <p
+                                    className={`text-xs font-semibold group-hover:text-white mb-1 transition-colors duration-300 ${palette.categoryClass}`}
+                                  >
+                                    Bytes Encrypt
+                                  </p>
+                                  <p className="text-xs sm:text-[13px] text-[#081C44] group-hover:text-white leading-relaxed transition-colors duration-300">
+                                    {item.bytesEncrypt}
+                                  </p>
+                                </div>
+                              </div>
                             </div>
-                            <div>
-                              <p className="text-xs font-semibold text-[#1F6FE5] mb-1">
-                                Bytes Encrypt
-                              </p>
-                              <p className="text-xs sm:text-[13px] text-[#081C44] leading-relaxed">
-                                {item.bytesEncrypt}
-                              </p>
-                            </div>
-                          </div>
-                        </article>
+                          )}
+                        </PastelHoverCard>
                       ))}
                     </div>
                   </div>

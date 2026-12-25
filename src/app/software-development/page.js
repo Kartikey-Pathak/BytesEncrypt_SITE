@@ -7,7 +7,7 @@ import { SOFTWARE_SERVICES } from "@/data/services";
 export const metadata = {
   title: "Software Development Services | Bytes Encrypt",
   description:
-    "Security-first web applications, mobile apps, APIs, AI/LLM systems, Cloud & DevSecOps, and website hardening by Bytes Encrypt.",
+    "Custom web applications, mobile apps, REST and GraphQL APIs, AI/LLM systems, Cloud & DevOps pipelines, and website development and maintenance by Bytes Encrypt.",
 };
 
 export default function SoftwareDevelopmentPage() {
@@ -19,7 +19,7 @@ export default function SoftwareDevelopmentPage() {
           title="Software Development Services"
           breadcrumbLabel="Software Development"
           imageSrc="/about-practice.jpg"
-          imageAlt="Software engineer reviewing secure application architecture"
+          imageAlt="Software engineers collaborating on custom application architecture"
         />
 
         <ServicePillarView
@@ -27,28 +27,28 @@ export default function SoftwareDevelopmentPage() {
           cards={SOFTWARE_SERVICES}
           basePath="/software-development"
           detailLinkLabel="Explore Service Details"
-          introHeading="Built by the people who break applications."
-          introParagraph="Most software gets security added in the final week, if at all. We work the other way round: the people who break applications for a living help design and build yours. Every project starts with a threat model, not just a feature list."
-          splitHeading="Security designed in from the first sprint."
-          splitParagraph="From web portals and mobile apps to backend APIs and AI assistants, login, roles, data protection, and logging are built in from day one—and tested before launch by a separate security engineer."
+          introHeading="Software engineered for scale, usability, and impact."
+          introParagraph="Off-the-shelf tools force your operations into rigid templates. We design and engineer custom web platforms, mobile apps, backend APIs, and AI workflows tailored cleanly around how your business operates—with 100% source code ownership from day one."
+          splitHeading="Full-stack delivery from discovery to production."
+          splitParagraph="From intuitive UI/UX design and responsive React and Next.js frontends to scalable databases, third-party integrations, and automated QA, one cohesive engineering team handles every sprint with transparent demos and clean documentation."
           splitImage={{
             src: "/dev-api-security.jpg",
-            alt: "Engineer reviewing application source code and API security architecture",
+            alt: "Engineer building modular application source code and backend API architecture",
           }}
-          supportingHeading="Fast releases that stay hardened."
-          supportingParagraph="Behind every application sits an API, cloud setup, and deployment pipeline. We build repeatable infrastructure as code, CI/CD security gates, and pre-launch adversarial testing so your team can ship weekly and sleep nightly."
+          supportingHeading="Fast, repeatable cloud releases built to scale."
+          supportingParagraph="Every product relies on reliable infrastructure and smooth deployments. We configure cloud foundations on AWS, Azure, and GCP with Infrastructure as Code, automated CI/CD build and test pipelines, and proactive monitoring so your team ships weekly."
           supportingImages={[
             {
               src: "/devsecops-pipeline.jpg",
-              alt: "Automated CI/CD deployment pipeline security gates",
+              alt: "Automated CI/CD build and deployment pipeline",
             },
             {
               src: "/dev-cloud-hardening.jpg",
-              alt: "Cloud infrastructure least-privilege configuration",
+              alt: "Multi-cloud infrastructure orchestration and telemetry",
             },
           ]}
           directoryHeading="Explore software development capabilities."
-          directoryDescription="Six core engineering capabilities covering web apps, mobile apps, APIs, AI systems, DevSecOps, and site hardening."
+          directoryDescription="Six core engineering capabilities covering web apps, mobile apps, APIs, AI/LLM workflows, cloud DevOps, and website maintenance."
         />
       </main>
       <Footer />

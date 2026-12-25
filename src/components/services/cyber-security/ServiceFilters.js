@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  CATEGORY_CARD_CONFIG,
+  CYBER_CARD_THEMES,
+} from "@/components/services/cyber-security/cyberCardThemes";
+
 export default function ServiceFilters({
   groups,
   activeGroup,
@@ -15,6 +20,11 @@ export default function ServiceFilters({
       {groups.map((group) => {
         const isActive = activeGroup === group.id;
         const count = counts?.[group.id];
+        const themeKey =
+          CATEGORY_CARD_CONFIG[group.id]?.theme || "sky";
+        const palette =
+          CYBER_CARD_THEMES[themeKey] || CYBER_CARD_THEMES.sky;
+
         return (
           <button
             key={group.id}
@@ -22,19 +32,19 @@ export default function ServiceFilters({
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelectGroup(group.id)}
-            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs sm:text-[13px] font-medium transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F6FE5] ${
+            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F6FE5] ${
               isActive
-                ? "bg-[#EEF4FE] text-[#1F6FE5] border border-[#1F6FE5]/25"
-                : "bg-white text-[#4A5A78] border border-[#E6ECF5] hover:text-[#0B2559] hover:border-[#1F6FE5]/30"
+                ? `bg-gradient-to-r ${palette.hoverGrad} text-white border-transparent shadow-sm`
+                : `${palette.cardClass} text-[#081C44]`
             }`}
           >
             <span>{group.label}</span>
             {typeof count === "number" && (
               <span
-                className={`text-[11px] px-1.5 py-0.5 rounded ${
+                className={`text-[11px] px-1.5 py-0.5 rounded font-semibold ${
                   isActive
-                    ? "bg-white text-[#1F6FE5]"
-                    : "bg-[#F5F8FD] text-[#4A5A78]"
+                    ? "bg-white/20 text-white"
+                    : `bg-white/80 ${palette.categoryClass}`
                 }`}
               >
                 {count}

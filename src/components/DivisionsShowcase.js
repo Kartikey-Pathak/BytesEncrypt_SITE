@@ -280,7 +280,7 @@ export default function DivisionsShowcase() {
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
+          start: "top 95%",
           once: true,
         },
       });
@@ -430,12 +430,12 @@ export default function DivisionsShowcase() {
     <section
       ref={sectionRef}
       id="services"
-      className="bg-gradient-to-b from-[#F8FAFF] to-white py-20 sm:py-24 scroll-mt-20"
+      className="bg-gradient-to-b from-[#F8FAFF] to-white pt-10 sm:pt-12 pb-16 sm:pb-20 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={headingRef}
-          className="text-center max-w-2xl mx-auto mb-14"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
           <h2 className="font-display text-3xl sm:text-[2.45rem] font-extrabold tracking-[-0.025em] text-[#081C44]">
             Security Services Built for Real-World Risks

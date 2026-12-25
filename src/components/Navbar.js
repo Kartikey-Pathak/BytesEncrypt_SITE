@@ -13,6 +13,7 @@ import {
   Cancel01Icon,
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
+import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
 import { PILLARS } from "@/data/services";
 
 export default function Navbar() {
@@ -367,40 +368,46 @@ export default function Navbar() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B4FF0] mb-3">
                  Our Offerings
                 </p>
-                <div className="space-y-2">
-                  {PILLARS.map((pillar) => (
-                    <Link
+                <div className="space-y-2.5">
+                  {PILLARS.map((pillar, idx) => (
+                    <SidebarNavItem
                       key={pillar.id}
+                      itemId={pillar.id}
+                      index={idx}
+                      label={pillar.label}
                       href={pillar.href}
+                      isActive={
+                        pathname === pillar.href ||
+                        pathname?.startsWith(`${pillar.href}/`)
+                      }
                       onClick={(e) => handleHashNavigation(e, pillar.href)}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#F8FAFF] px-4 py-3 text-sm font-semibold text-[#081C44] hover:border-[#0B4FF0]/40 hover:text-[#0B4FF0] transition-colors"
-                    >
-                      <span>{pillar.label}</span>
-                      <HugeiconsIcon
-                        icon={ArrowRight01Icon}
-                        size={15}
-                        strokeWidth={1.8}
-                      />
-                    </Link>
+                    />
                   ))}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 flex flex-col gap-1">
+              <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
                 {[
-                  { label: "Home", href: "/" },
-                  { label: "About Us", href: "/about" },
-                  { label: "Blogs", href: "/blogs" },
-                  { label: "Contact", href: "/#contact" },
-                ].map((link) => (
-                  <Link
+                  { label: "Home", href: "/", theme: "mint" },
+                  { label: "About Us", href: "/about", theme: "lilac" },
+                  { label: "Blogs", href: "/blogs", theme: "rose" },
+                  { label: "Contact", href: "/#contact", theme: "teal" },
+                ].map((link, idx) => (
+                  <SidebarNavItem
                     key={link.label}
+                    theme={link.theme}
+                    index={idx}
+                    label={link.label}
                     href={link.href}
+                    isActive={
+                      link.href !== "/#contact" &&
+                      (link.href === "/"
+                        ? pathname === "/"
+                        : pathname === link.href ||
+                          pathname?.startsWith(`${link.href}/`))
+                    }
                     onClick={(e) => handleHashNavigation(e, link.href)}
-                    className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#081C44] hover:bg-[#F8FAFF] hover:text-[#0B4FF0] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
+                  />
                 ))}
               </div>
             </div>
