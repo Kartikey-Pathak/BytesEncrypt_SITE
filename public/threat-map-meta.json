@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T08:49:17Z",
-  "source": "Shodan (has_vuln:true)",
-  "markerCount": 38,
+  "updatedAt": "2026-12-25T12:45:19Z",
+  "source": "Public Threat Feed (blocklist.de)",
+  "markerCount": 98,
   "regionsCovered": 5
 }
