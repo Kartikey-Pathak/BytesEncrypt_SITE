@@ -136,7 +136,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-stretch">
 
           {/* Left Hero Content */}
 
@@ -144,22 +144,26 @@ export default function Hero() {
             ref={textRef}
             className="lg:col-span-5"
           >
-            <h1 className="font-display mt-4 lg:mt-0 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
-              Secure What Matters.
+            <h1 className="font-display mt-2 lg:mt-0 text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.04em] text-[#081C44] leading-[1.08]">
+              Think Ahead.
               <br />
-              Build What's
+              Stay Secure.
               <br />
               <span className="text-[#0B4FF0]">
-                Next.
+                Build Without Limits.
               </span>
             </h1>
 
-            <p className="mt-6 text-sm sm:text-base text-[#5D687D] leading-[1.85] max-w-lg">
-              Bytes Encrypt brings offensive security, secure
-              software engineering, and hands-on cybersecurity
-              training together to help organizations identify
-              real risks, build resilient digital products, and
-              prepare for evolving threats.
+            <p className="mt-5 text-sm sm:text-base font-medium text-[#081C44]/85 leading-[1.75] max-w-lg">
+              AI-driven cybersecurity experts who outthink attackers,
+              anticipate threats, and neutralize risks before they
+              strike.
+            </p>
+
+            <p className="mt-3 text-sm sm:text-base text-[#5D687D] leading-[1.8] max-w-lg">
+              We help organizations uncover hidden risks, strengthen
+              their security posture, and protect what drives their
+              business through intelligent cybersecurity solutions.
             </p>
 
             {/* Email CTA */}
@@ -193,7 +197,7 @@ export default function Hero() {
 
           {/* Right Visual: Global Cyber Threat Intelligence Map */}
 
-          <div ref={terminalRef} className="lg:col-span-7 relative">
+          <div ref={terminalRef} className="lg:col-span-7 relative flex">
             <GlobalThreatMapCard />
           </div>
         </div>

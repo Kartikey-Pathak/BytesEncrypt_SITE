@@ -115,26 +115,40 @@ export default function Navbar() {
     pathname?.startsWith("/software-development") ||
     pathname?.startsWith("/training");
 
+  const scrollToTop = () => {
+    if (window.__lenis) {
+      window.__lenis.start();
+      window.__lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const handleHashNavigation = (e, href) => {
     setServicesOpen(false);
     setMobileOpen(false);
 
-    if (pathname === "/" && href.startsWith("/#")) {
-      const targetId = href.slice(2);
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        window.history.replaceState(null, "", href);
-        requestAnimationFrame(() => {
-          if (window.__lenis) {
-            window.__lenis.start();
-            window.__lenis.scrollTo(targetEl, { offset: -80 });
-          } else {
-            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
+    if (href.startsWith("/#")) {
+      if (pathname === "/") {
+        const targetId = href.slice(2);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          window.history.replaceState(null, "", href);
+          requestAnimationFrame(() => {
+            if (window.__lenis) {
+              window.__lenis.start();
+              window.__lenis.scrollTo(targetEl, { offset: -80 });
+            } else {
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
       }
+      return;
     }
+
+    scrollToTop();
   };
 
   return (
@@ -144,7 +158,7 @@ export default function Navbar() {
           {/* Minimal Bold Xerodays-style Brand Wordmark */}
           <Link
             href="/"
-            onClick={() => setMobileOpen(false)}
+            onClick={(e) => handleHashNavigation(e, "/")}
             className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
           >
             <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
@@ -166,6 +180,7 @@ export default function Navbar() {
           <nav className="hidden lg:flex items-center gap-8 text-[14px] font-medium text-[#081C44]">
             <Link
               href="/"
+              onClick={(e) => handleHashNavigation(e, "/")}
               className={`transition-colors text-[1rem] hover:text-[#0B4FF0] ${pathname === "/" ? "text-[#0B4FF0]" : ""
                 }`}
             >
@@ -174,6 +189,7 @@ export default function Navbar() {
 
             <Link
               href="/about"
+              onClick={(e) => handleHashNavigation(e, "/about")}
               className={`transition-colors text-[1rem] hover:text-[#0B4FF0] ${pathname === "/about" ? "text-[#0B4FF0] font-semibold" : ""
                 }`}
             >
@@ -231,7 +247,7 @@ export default function Navbar() {
                           key={item.href}
                           href={item.href}
                           role="menuitem"
-                          onClick={() => setServicesOpen(false)}
+                          onClick={(e) => handleHashNavigation(e, item.href)}
                           className={`rounded-lg px-4 py-2.5 text-[14px] font-medium transition-colors ${
                             active
                               ? "bg-[#F4F8FF] text-[#0B4FF0] font-semibold"
@@ -249,6 +265,7 @@ export default function Navbar() {
 
             <Link
               href="/blogs"
+              onClick={(e) => handleHashNavigation(e, "/blogs")}
               className={`transition-colors text-[1rem] hover:text-[#0B4FF0] ${pathname === "/blogs" ? "text-[#0B4FF0] font-semibold" : ""
                 }`}
             >
@@ -355,7 +372,7 @@ export default function Navbar() {
                     <Link
                       key={pillar.id}
                       href={pillar.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => handleHashNavigation(e, pillar.href)}
                       className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#F8FAFF] px-4 py-3 text-sm font-semibold text-[#081C44] hover:border-[#0B4FF0]/40 hover:text-[#0B4FF0] transition-colors"
                     >
                       <span>{pillar.label}</span>
