@@ -34,15 +34,24 @@ jobs:
           SHODAN_API_KEY: ${{ secrets.SHODAN_API_KEY }}
         run: python scripts/threat-map/generate_threat_map.py
 
-      - name: Commit and push updated map
+      - name: Publish updated map to dedicated threat-map-data branch
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/threat-map.svg public/threat-map-meta.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: update global threat intelligence map"
-            git pull --rebase
-            git push
+
+          has_changes=false
+          if git fetch origin threat-map-data --depth=1 2>/dev/null; then
+            if ! git diff --quiet origin/threat-map-data -- public/threat-map.svg public/threat-map-meta.json; then
+              has_changes=true
+            fi
           else
-            echo "No changes to threat map, skipping commit."
+            has_changes=true
+          fi
+
+          if [ "$has_changes" = true ]; then
+            git add public/threat-map.svg public/threat-map-meta.json
+            git commit -m "chore: update global threat intelligence map"
+            git push origin HEAD:refs/heads/threat-map-data --force
+          else
+            echo "No changes to threat map, skipping push."
           fi
