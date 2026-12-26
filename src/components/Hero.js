@@ -33,28 +33,16 @@ export default function Hero() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Initial visual entrance animation
+      // Lightweight entrance animation
       if (terminalRef.current) {
         gsap.from(terminalRef.current, {
-          x: 30,
+          y: 12,
           opacity: 0,
-          duration: 0.85,
-          ease: "power3.out",
+          duration: 0.45,
+          ease: "power2.out",
           clearProps: "transform,opacity",
         });
       }
-
-      gsap.to(".hero-float-dot", {
-        y: -7,
-        duration: 2.6,
-        stagger: {
-          each: 0.35,
-          from: "start",
-        },
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -96,28 +84,36 @@ export default function Hero() {
       ref={sectionRef}
       className="relative overflow-hidden bg-white pt-4 sm:pt-6 pb-8 sm:pb-10"
     >
-      {/* Ambient Background Glows */}
+      {/* Ambient Background Glows (radial gradients avoid heavy blur filter layers) */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -left-24 h-80 w-80 rounded-full bg-[#E6F7FF]/80 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(230,247,255,0.85) 0%, rgba(230,247,255,0) 70%)",
+        }}
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#ECEBFF]/70 blur-3xl"
+        className="pointer-events-none absolute -top-10 -right-10 h-[460px] w-[460px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(236,235,255,0.75) 0%, rgba(236,235,255,0) 70%)",
+        }}
       />
 
-      {/* Floating Decorative Elements */}
+      {/* Decorative Elements */}
 
       <span
         aria-hidden="true"
-        className="hero-float-dot hidden sm:block pointer-events-none absolute top-14 left-12 h-2 w-2 rounded-full bg-amber-400 will-change-transform"
+        className="hidden sm:block pointer-events-none absolute top-14 left-12 h-2 w-2 rounded-full bg-amber-400"
       />
 
       <span
         aria-hidden="true"
-        className="hero-float-dot hidden sm:block pointer-events-none absolute top-44 left-6 h-1.5 w-1.5 rounded-full bg-rose-400 will-change-transform"
+        className="hidden sm:block pointer-events-none absolute top-44 left-6 h-1.5 w-1.5 rounded-full bg-rose-400"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
