@@ -3,7 +3,7 @@
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import DivisionsShowcase from "./DivisionsShowcase";
-import DigitalEvolutionSection from "./DigitalEvolutionSection";
+import ApproachSection from "./ApproachSection";
 import AboutSection from "./AboutSection";
 import StatsBand from "./StatsBand";
 import SpotlightCarousel from "./SpotlightCarousel";
@@ -17,7 +17,7 @@ export default function BytesEncryptSite() {
       <main className="flex-1">
         <Hero />
         <DivisionsShowcase />
-        <DigitalEvolutionSection />
+        <ApproachSection />
         <AboutSection />
         <StatsBand />
         <SpotlightCarousel />

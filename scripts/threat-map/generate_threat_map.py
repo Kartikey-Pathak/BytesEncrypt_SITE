@@ -263,9 +263,9 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
     # Top-left: LIVE THREAT MAP + Last updated + single-line animated Threat Origins
     injection_svg += f"""
     <g transform="translate(40, 66)">
-      <text x="0" y="0" class="be-title" font-size="52" font-weight="900" letter-spacing="1.2">LIVE THREAT MAP</text>
-      <text x="0" y="48" class="be-meta" font-size="31" font-weight="700">Last updated: {updated_iso[:19].replace("T", " ")} UTC</text>
-      <text x="0" y="102" class="be-title" font-size="34" font-weight="800">Threat Origins:</text>
+      <text x="0" y="0" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" font-size="52" font-weight="900" letter-spacing="1.2">LIVE THREAT MAP</text>
+      <text x="0" y="48" fill="#081C44" font-family="Inter, Plus Jakarta Sans, sans-serif" font-size="31" font-weight="700">Last updated: <tspan fill="#0284C7">{updated_iso[:19].replace("T", " ")} UTC</tspan></text>
+      <text x="0" y="102" fill="#081C44" font-family="Inter, Plus Jakarta Sans, sans-serif" font-size="34" font-weight="800">Threat Origins:</text>
     """
     if countries:
         num_countries = len(countries)
@@ -274,7 +274,7 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
         for idx, country_name in enumerate(countries):
             if num_countries == 1:
                 injection_svg += (
-                    f'<text x="0" y="148" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" '
+                    f'<text x="0" y="148" fill="#DC2626" font-family="Inter, Plus Jakarta Sans, sans-serif" '
                     f'font-size="30" font-weight="800">{country_name}</text>'
                 )
             else:
@@ -292,14 +292,14 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
                     vals = "0;0;1;1;0;0"
                     kts = f"0;{t0:.5f};{t_in:.5f};{t_out:.5f};{t1:.5f};1"
                 injection_svg += (
-                    f'<text x="0" y="148" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" '
+                    f'<text x="0" y="148" fill="#DC2626" font-family="Inter, Plus Jakarta Sans, sans-serif" '
                     f'font-size="30" font-weight="800" opacity="0">{country_name}'
                     f'<animate attributeName="opacity" values="{vals}" keyTimes="{kts}" '
                     f'dur="{total_origin_dur}s" repeatCount="indefinite"/></text>'
                 )
     injection_svg += "</g>"
 
-    # Top-right: RECENT THREATS scrolling panel (BytesEncrypt light card styling)
+    # Top-right: RECENT THREATS scrolling panel (BytesEncrypt multi-color theme)
     if all_threats:
         list_x = SVG_WIDTH - 708
         list_y = 26
@@ -310,6 +310,7 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
         num_items = len(sorted_threats)
         total_scroll_height = num_items * item_height
         animation_duration = max(12, num_items * 1.4)
+        theme_row_colors = ["#0B4FF0", "#0284C7", "#4338CA", "#059669", "#D97706", "#0891B2"]
 
         injection_svg += f"""
         <defs>
@@ -318,8 +319,8 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
           </clipPath>
         </defs>
         <rect x="{list_x}" y="{list_y}" width="{list_w}" height="{list_h}" rx="16" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="2"/>
-        <circle cx="{list_x + 30}" cy="{list_y + 35}" r="6.5" fill="#0B4FF0"/>
-        <text x="{list_x + 48}" y="{list_y + 44}" class="be-title" font-size="30" font-weight="900" letter-spacing="0.9">RECENT THREATS</text>
+        <circle cx="{list_x + 30}" cy="{list_y + 35}" r="6.5" fill="#DC2626"/>
+        <text x="{list_x + 48}" y="{list_y + 44}" fill="#0B4FF0" font-family="Inter, Plus Jakarta Sans, sans-serif" font-size="30" font-weight="900" letter-spacing="0.9">RECENT THREATS</text>
         <line x1="{list_x + 20}" y1="{list_y + 62}" x2="{list_x + list_w - 20}" y2="{list_y + 62}" stroke="#E2E8F0" stroke-width="1.5"/>
         <g clip-path="url(#be-recent-clip)">
           <g>
@@ -330,9 +331,17 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
             host_label = f"{t['ip']}:{port}" if port and str(port) != "N/A" else t["ip"]
             raw_cve = t.get("cve")
             cve = raw_cve if raw_cve and str(raw_cve) != "N/A" else "CVE"
-            row_text = f"{host_label} - {cve} - {country}"
+            cve_color = theme_row_colors[i % len(theme_row_colors)]
             text_y = list_y + 100 + (i * item_height)
-            injection_svg += f'<text x="{list_x + 22}" y="{text_y}" class="be-meta" font-size="23" font-weight="700">{row_text}</text>'
+            injection_svg += (
+                f'<text x="{list_x + 22}" y="{text_y}" font-family="Inter, Plus Jakarta Sans, sans-serif" font-size="23" font-weight="700">'
+                f'<tspan fill="#081C44">{host_label}</tspan>'
+                f'<tspan fill="#64748B"> - </tspan>'
+                f'<tspan fill="{cve_color}">{cve}</tspan>'
+                f'<tspan fill="#64748B"> - </tspan>'
+                f'<tspan fill="#DC2626">{country}</tspan>'
+                f'</text>'
+            )
         injection_svg += (
             f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -{total_scroll_height}" '
             f'dur="{animation_duration}s" repeatCount="indefinite"/>'
@@ -361,25 +370,26 @@ def generate_svg(data_by_continent, svg_base_content, is_fallback, updated_iso):
             injection_svg += (
                 f'<path d="{path_data}" stroke="{color}" stroke-opacity="0.22" stroke-width="1.5" fill="none"/>'
                 f'<path id="{path_id}" d="{path_data}" stroke="none" fill="none"/>'
-                f'<circle cx="{source_x}" cy="{source_y}" r="12" fill="{color}" fill-opacity="0.24" filter="url(#be-marker-glow)">'
-                f'<animate attributeName="r" values="7;16;7" dur="2.8s" repeatCount="indefinite"/>'
-                f'<animate attributeName="fill-opacity" values="0.36;0.08;0.36" dur="2.8s" repeatCount="indefinite"/>'
+                f'<circle cx="{source_x}" cy="{source_y}" r="11" fill="{color}" fill-opacity="0.22">'
+                f'<animate attributeName="opacity" values="0.9;0.35;0.9" dur="3.2s" repeatCount="indefinite"/>'
                 f'</circle>'
                 f'<circle cx="{source_x}" cy="{source_y}" r="5.5" fill="{color}" stroke="#FFFFFF" stroke-width="1.6"/>'
             )
 
-            delay = round(random.uniform(0, 4.5), 2)
-            duration = round(random.uniform(3.0, 5.5), 2)
-            num_particles = 8
-            for p_idx in range(num_particles):
-                particle_radius = max(1.4, 5.0 - p_idx * 0.5)
-                particle_opacity = max(0.2, 1.0 - p_idx * 0.1)
-                particle_delay = round(delay + p_idx * 0.04, 2)
-                injection_svg += (
-                    f'<circle r="{particle_radius}" fill="{color}" opacity="{particle_opacity}">'
-                    f'<animateMotion dur="{duration}s" repeatCount="indefinite" begin="{particle_delay}s" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1">'
-                    f'<mpath xlink:href="#{path_id}"/></animateMotion></circle>'
-                )
+            # Cap simultaneous animated particle arcs to keep browser SVG rendering smooth at 60fps
+            if path_counter < 18:
+                delay = round(random.uniform(0, 3.6), 2)
+                duration = round(random.uniform(3.2, 5.0), 2)
+                num_particles = 2
+                for p_idx in range(num_particles):
+                    particle_radius = 4.8 if p_idx == 0 else 3.2
+                    particle_opacity = 0.95 if p_idx == 0 else 0.55
+                    particle_delay = round(delay + p_idx * 0.08, 2)
+                    injection_svg += (
+                        f'<circle r="{particle_radius}" fill="{color}" opacity="{particle_opacity}">'
+                        f'<animateMotion dur="{duration}s" repeatCount="indefinite" begin="{particle_delay}s" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1">'
+                        f'<mpath xlink:href="#{path_id}"/></animateMotion></circle>'
+                    )
             path_counter += 1
 
     return svg_base_content.replace("</svg>", injection_svg + "\n</svg>")
