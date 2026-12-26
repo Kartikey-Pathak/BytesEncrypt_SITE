@@ -13,7 +13,9 @@ import Navbar from "@/components/Navbar";
 import ServiceBanner from "@/components/services/shared/ServiceBanner";
 import SidebarNavItem from "@/components/services/shared/SidebarNavItem";
 import SidebarHelpCard from "@/components/services/shared/SidebarHelpCard";
-import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
+import PastelHoverCard, {
+  getCardPalette,
+} from "@/components/services/shared/PastelHoverCard";
 import StaggeredFeatureCards from "@/components/services/shared/StaggeredFeatureCards";
 import ProcessSteps from "@/components/services/shared/ProcessSteps";
 import CertificationsSection from "@/components/about/CertificationsSection";
@@ -236,9 +238,9 @@ export default function AboutPageView() {
               {/* Right Main Editorial Column */}
               <div className="lg:col-span-8 space-y-11">
                 <div>
-                  <p className="text-xs sm:text-[13px] font-semibold text-[#1F6FE5] mb-3">
+                  <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-4 py-1.5 text-xs font-bold tracking-[0.04em] text-white shadow-[0_10px_24px_-8px_rgba(11,79,240,0.45)] mb-4">
                     {ABOUT_DATA.eyebrow}
-                  </p>
+                  </span>
                   <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
                     {ABOUT_DATA.overviewHeading}
                   </h2>
@@ -456,9 +458,9 @@ export default function AboutPageView() {
             <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div className="lg:col-span-7">
-                  <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7FB3FF]">
+                  <span className="inline-flex items-center rounded-full border border-white/20 bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm">
                     {ABOUT_DATA.impactBanner.eyebrow}
-                  </p>
+                  </span>
                   <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.025em] text-white leading-[1.12]">
                     {ABOUT_DATA.impactBanner.heading}
                   </h2>
@@ -475,22 +477,30 @@ export default function AboutPageView() {
                 </div>
 
                 <div className="lg:col-span-5 space-y-4">
-                  {ABOUT_DATA.impactBanner.highlights.map((item) => (
-                    <article
-                      key={item.title}
-                      className="rounded-2xl border border-white/15 bg-[#12151B]/75 backdrop-blur-md p-6"
-                    >
-                      <p className="font-mono text-xs font-semibold text-[#7FB3FF]">
-                        {item.label}
-                      </p>
-                      <h3 className="mt-1.5 font-display text-lg font-bold text-white leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-slate-200 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </article>
-                  ))}
+                  {ABOUT_DATA.impactBanner.highlights.map((item, idx) => {
+                    const highlightPalette = getCardPalette(
+                      idx === 0 ? "indigo" : "teal",
+                      idx
+                    );
+                    return (
+                      <article
+                        key={item.title}
+                        className="rounded-2xl border border-white/15 bg-[#12151B]/75 backdrop-blur-md p-6"
+                      >
+                        <span
+                          className={`inline-flex items-center rounded-full border border-white/20 bg-gradient-to-r ${highlightPalette.hoverGrad} px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white shadow-xs`}
+                        >
+                          {item.label}
+                        </span>
+                        <h3 className="mt-2 font-display text-lg font-bold text-white leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm text-slate-200 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             </div>

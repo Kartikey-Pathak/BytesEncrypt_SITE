@@ -166,6 +166,17 @@ export default function ServicePillarView({
             <div className="lg:col-span-8 space-y-11">
               {/* Intro Block */}
               <div>
+                <span
+                  className={`inline-flex items-center rounded-full bg-gradient-to-r ${
+                    basePath?.includes("training")
+                      ? "from-[#EA580C] to-[#9A3412]"
+                      : "from-[#1261FF] to-[#0038C8]"
+                  } px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm mb-4`}
+                >
+                  {basePath?.includes("training")
+                    ? "Training Programs"
+                    : "Software Development"}
+                </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
                   {introHeading}
                 </h2>

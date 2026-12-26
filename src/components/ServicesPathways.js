@@ -287,7 +287,7 @@ export function ServicesPathways({ onSelectPillar }) {
               >
                 <Image
                   src="/bytesencrypt_logo.jpg"
-                  alt="BytesEncrypt logo"
+                  alt="Bytes Encrypt logo"
                   width={84}
                   height={84}
                   priority
@@ -296,7 +296,7 @@ export function ServicesPathways({ onSelectPillar }) {
               </div>
             </ImagesBadge>
             <span className="mt-3 text-[18px] lg:text-[20px] font-semibold leading-none tracking-tight text-slate-950 whitespace-nowrap">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
           </div>
 
@@ -380,7 +380,7 @@ export function ServicesPathways({ onSelectPillar }) {
               <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#0B0D12] p-1 shadow-[0_12px_24px_-10px_rgba(11,13,18,0.35)] ring-1 ring-slate-900/15">
                 <Image
                   src="/bytesencrypt_logo.jpg"
-                  alt="BytesEncrypt logo"
+                  alt="Bytes Encrypt logo"
                   width={56}
                   height={56}
                   priority
@@ -389,7 +389,7 @@ export function ServicesPathways({ onSelectPillar }) {
               </div>
             </ImagesBadge>
             <span className="text-[20px] font-semibold leading-none tracking-tight text-slate-950">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
           </div>
 

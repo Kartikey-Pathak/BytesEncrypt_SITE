@@ -17,7 +17,7 @@ const CLIENT_REVIEWS = [
     serviceTag: "Penetration Testing",
     stars: 5,
     quote:
-      "Every automated scan showed green until BytesEncrypt demonstrated the staging login and reset chain on screen, with fixes ready for our developers.",
+      "Every automated scan showed green until Bytes Encrypt demonstrated the staging login and reset chain on screen, with fixes ready for our developers.",
   },
   {
     id: "saas-web-api",
@@ -113,7 +113,7 @@ export default function SpotlightCarousel() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header styled identically to ApproachSection */}
         <div ref={headerRef} className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#EBF2FF] text-[#0B4FF0] text-[11px] font-bold uppercase tracking-[0.14em] mb-4">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] text-white text-[11px] font-bold uppercase tracking-[0.14em] shadow-[0_10px_24px_-8px_rgba(11,79,240,0.45)] mb-4">
             Client Reviews
           </span>
 
@@ -123,7 +123,7 @@ export default function SpotlightCarousel() {
 
           <p className="mt-5 text-sm sm:text-base text-[#5D687D] leading-relaxed">
             Hear how engineering, operations, and training teams work with
-            BytesEncrypt across offensive testing, secure builds, and live labs.
+            Bytes Encrypt across offensive testing, secure builds, and live labs.
           </p>
         </div>
 

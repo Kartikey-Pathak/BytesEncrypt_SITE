@@ -89,7 +89,7 @@ export default function Methodology() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-indigo-600 mb-3">
-            How BytesEncrypt Works
+            How Bytes Encrypt Works
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-slate-950 leading-tight">
             Built by people who break things, for teams who ship them.

@@ -342,9 +342,9 @@ async function BlogDetailContent({ params }) {
 
               {/* Service Promotion Card */}
               <div className="rounded-2xl bg-[#001F54] p-6 text-white space-y-4">
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-blue-300 font-semibold">
+                <span className="inline-flex items-center rounded-full border border-white/20 bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs">
                   Bytes Encrypt Services
-                </p>
+                </span>
                 <h3 className="font-display text-lg font-bold leading-snug">
                   Need help securing your systems or training your team?
                 </h3>

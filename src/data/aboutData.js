@@ -190,9 +190,9 @@ export const ABOUT_DATA = {
       "Certifications held across our current testing team. We treat these as a baseline, not a finish line — every engagement is still reviewed by a second tester before it reaches you.",
   },
   impactBanner: {
-    image: "/services/training-network-lab.jpg",
+    image: "/editorial/dev-workspace.webp",
     imageAlt:
-      "Enterprise network rack infrastructure operated by Bytes Encrypt security practitioners",
+      "Senior Bytes Encrypt engineers collaborating at a dual-monitor workstation during peer review",
     eyebrow: "Practitioner-Led Delivery",
     heading: "Three Practices. One Accountable Security Partner.",
     description:

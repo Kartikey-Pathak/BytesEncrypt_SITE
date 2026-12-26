@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "BytesEncrypt — Elevate Your Cybersecurity with Research-Driven Solutions",
+  title: "Bytes Encrypt — Elevate Your Cybersecurity with Research-Driven Solutions",
   description:
-    "Penetration testing, red teaming, threat-modeled software development, and hands-on live-lab security training by BytesEncrypt.",
+    "Penetration testing, red teaming, threat-modeled software development, and hands-on live-lab security training by Bytes Encrypt.",
 };
 
 export default function RootLayout({ children }) {

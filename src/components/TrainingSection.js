@@ -28,7 +28,7 @@ export default function TrainingSection({ onDiscussService }) {
               Nobody learns security by watching slides.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every BytesEncrypt program is built around live labs where
+              Every Bytes Encrypt program is built around live labs where
               participants attack, defend, and investigate real systems, guided
               by people who do this work for clients.
             </p>

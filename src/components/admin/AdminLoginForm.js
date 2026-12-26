@@ -55,7 +55,7 @@ export default function AdminLoginForm() {
             <div className="h-9 w-9 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
               <Image
                 src="/bytesencrypt_logo.jpg"
-                alt="BytesEncrypt Logo"
+                alt="Bytes Encrypt Logo"
                 width={36}
                 height={36}
                 className="h-full w-full object-cover"
@@ -63,7 +63,7 @@ export default function AdminLoginForm() {
               />
             </div>
             <span className="font-display text-2xl font-extrabold tracking-[-0.04em] text-[#081C44]">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
           </Link>
         </div>

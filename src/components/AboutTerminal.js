@@ -11,7 +11,7 @@ const ABOUT_COMMANDS = [
 
 const ABOUT_OUTPUTS = {
   0: [
-    "BytesEncrypt — Offensive Security, Secure Software & Live-Lab Training",
+    "Bytes Encrypt — Offensive Security, Secure Software & Live-Lab Training",
     "Built by practitioners who break applications for a living.",
   ],
   1: [
@@ -36,7 +36,7 @@ export default function AboutTerminal() {
       <div className="max-w-5xl mx-auto">
         <div className="mb-8 sm:mb-10 max-w-2xl">
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-indigo-300 mb-2.5">
-            About BytesEncrypt
+            About Bytes Encrypt
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-white leading-tight">
             Security tested in the open. Software engineered to hold.

@@ -288,14 +288,14 @@ export function SecurityNetworkFlow() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 sm:mb-10 max-w-2xl">
             <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-indigo-300 mb-2.5">
-              How BytesEncrypt Works
+              How Bytes Encrypt Works
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-white leading-tight">
               From exposed attack surfaces to verified defense.
             </h2>
             <p className="mt-2.5 text-sm text-slate-400">
               Hover or select any node to trace how assets, threat vectors,
-              assessment layers, and BytesEncrypt services connect.
+              assessment layers, and Bytes Encrypt services connect.
             </p>
           </div>
 

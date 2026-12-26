@@ -3,14 +3,20 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import PastelHoverCard from "@/components/services/shared/PastelHoverCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const COVERAGE_STATS = [
-  { value: 11, digits: 2, label: "Cyber Security Services" },
-  { value: 6, digits: 2, label: "Software Development Services" },
-  { value: 5, digits: 2, label: "Training Programs" },
-  { value: 1, digits: 2, label: "Free Retest Included" },
+  { value: 11, digits: 2, label: "Cyber Security Services", theme: "indigo" },
+  {
+    value: 6,
+    digits: 2,
+    label: "Software Development Services",
+    theme: "sky",
+  },
+  { value: 5, digits: 2, label: "Training Programs", theme: "peach" },
+  { value: 1, digits: 2, label: "Free Retest Included", theme: "mint" },
 ];
 
 export default function StatsBand() {
@@ -55,28 +61,34 @@ export default function StatsBand() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F8FAFC] border-y border-slate-100 py-14 sm:py-16"
+      className="bg-white border-y border-slate-100 py-14 sm:py-16"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {COVERAGE_STATS.map((stat, index) => (
-            <div
+            <PastelHoverCard
               key={stat.label}
-              className="py-5 lg:py-2 px-4 text-center flex flex-col items-center justify-center"
+              theme={stat.theme}
+              index={index}
+              className="px-5 py-6 text-center h-full"
             >
-              <span
-                ref={(el) => {
-                  countRefs.current[index] = el;
-                }}
-                className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#081C44]"
-              >
-                {String(0).padStart(stat.digits, "0")}
-              </span>
+              {(palette) => (
+                <div className="flex flex-col items-center justify-center h-full">
+                  <span
+                    ref={(el) => {
+                      countRefs.current[index] = el;
+                    }}
+                    className={`font-display text-3xl sm:text-4xl font-extrabold tracking-tight transition-colors duration-300 group-hover:text-white ${palette.categoryClass}`}
+                  >
+                    {String(0).padStart(stat.digits, "0")}
+                  </span>
 
-              <span className="mt-1.5 text-xs sm:text-sm font-medium text-[#5D687D]">
-                {stat.label}
-              </span>
-            </div>
+                  <span className="mt-2 text-xs sm:text-sm font-semibold text-[#081C44] group-hover:text-white/95 transition-colors duration-300">
+                    {stat.label}
+                  </span>
+                </div>
+              )}
+            </PastelHoverCard>
           ))}
         </div>
       </div>

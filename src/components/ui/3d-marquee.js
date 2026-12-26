@@ -53,7 +53,7 @@ export function ThreeDMarquee({ images, className }) {
                     />
                     <img
                       src={image}
-                      alt={`BytesEncrypt security visual ${imageIndex + 1}`}
+                      alt={`Bytes Encrypt security visual ${imageIndex + 1}`}
                       className="pointer-events-none aspect-[970/700] rounded-xl object-cover ring-1 ring-slate-950/10 transition-all duration-300 ease-out group-hover/marquee-card:-translate-y-3 group-hover/marquee-card:shadow-2xl group-hover/marquee-card:ring-indigo-500/35"
                       width={970}
                       height={700}

@@ -165,7 +165,7 @@ export default function Navbar() {
             <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
               <Image
                 src="/bytesencrypt_logo.jpg"
-                alt="BytesEncrypt Logo"
+                alt="Bytes Encrypt Logo"
                 width={32}
                 height={32}
                 className="h-full w-full object-cover"
@@ -173,7 +173,7 @@ export default function Navbar() {
               />
             </div>
             <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-[-0.04em] text-black">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
           </Link>
 
@@ -343,14 +343,14 @@ export default function Navbar() {
                 <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
                   <Image
                     src="/bytesencrypt_logo.jpg"
-                    alt="BytesEncrypt Logo"
+                    alt="Bytes Encrypt Logo"
                     width={32}
                     height={32}
                     className="h-full w-full object-cover"
                   />
                 </div> 
                 <span className="font-display text-lg font-extrabold text-black">
-                  BytesEncrypt
+                  Bytes Encrypt
                 </span>
               </div>
               <button
@@ -365,7 +365,7 @@ export default function Navbar() {
 
             <div className="mt-6 space-y-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B4FF0] mb-3">
+                <p className="inline-flex items-center rounded-full bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-xs mb-3">
                  Our Offerings
                 </p>
                 <div className="space-y-2.5">

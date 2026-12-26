@@ -230,6 +230,9 @@ export default function CyberSecurityServices() {
             <div className="lg:col-span-8 space-y-11">
               {/* Intro Block */}
               <div>
+                <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#4338CA] to-[#1E1B4B] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-sm mb-4">
+                  Cyber Security
+                </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
                   We break in so no one else can.
                 </h2>

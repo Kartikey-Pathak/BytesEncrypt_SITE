@@ -279,7 +279,7 @@ export default function AdminDashboard({
           <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
             <Image
               src="/bytesencrypt_logo.jpg"
-              alt="BytesEncrypt Logo"
+              alt="Bytes Encrypt Logo"
               width={32}
               height={32}
               className="h-full w-full object-cover"
@@ -287,7 +287,7 @@ export default function AdminDashboard({
           </div>
           <div>
             <span className="block font-display text-lg font-extrabold tracking-[-0.03em] text-[#081C44] leading-none">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
             <span className="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#1F6FE5] mt-1">
               Admin Console

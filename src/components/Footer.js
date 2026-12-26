@@ -11,6 +11,7 @@ import {
   NewTwitterIcon,
 } from "@hugeicons/core-free-icons";
 import Button from "@/components/common/Button";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -46,8 +47,18 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black text-white border-t border-white/10 pt-12 pb-6">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden bg-[#12151B] text-white border-t border-white/10 pt-12 pb-6">
+      <SafeImage
+        src="/services/training-network-lab.jpg"
+        alt=""
+        sizes="100vw"
+        className="object-cover object-center opacity-40 select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#0D0F14]/78 via-[#12151B]/75 to-[#14171F]/90"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Newsletter Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 border-b border-white/10">
           <div>
@@ -88,7 +99,7 @@ export default function Footer() {
               <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-white/20 shrink-0">
                 <Image
                   src="/bytesencrypt_logo.jpg"
-                  alt="BytesEncrypt Logo"
+                  alt="Bytes Encrypt Logo"
                   width={32}
                   height={32}
                   className="h-full w-full object-cover"

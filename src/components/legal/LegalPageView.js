@@ -66,7 +66,7 @@ export default function LegalPageView({
             <div className="h-8 w-8 rounded-full overflow-hidden ring-1 ring-slate-900/10 shrink-0">
               <Image
                 src="/bytesencrypt_logo.jpg"
-                alt="BytesEncrypt Logo"
+                alt="Bytes Encrypt Logo"
                 width={32}
                 height={32}
                 className="h-full w-full object-cover"
@@ -74,7 +74,7 @@ export default function LegalPageView({
               />
             </div>
             <span className="font-display text-xl sm:text-[22px] font-extrabold tracking-[-0.04em] text-black">
-              BytesEncrypt
+              Bytes Encrypt
             </span>
           </Link>
 
@@ -105,9 +105,9 @@ export default function LegalPageView({
         {/* Document Header Band */}
         <section className="bg-[#F5F8FD] border-b border-[#E6ECF5] py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] font-semibold text-[#1F6FE5]">
+            <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_10px_24px_-8px_rgba(11,79,240,0.45)]">
               {eyebrow}
-            </p>
+            </span>
             <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.12]">
               {title}
             </h1>

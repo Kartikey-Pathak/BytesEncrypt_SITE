@@ -8,6 +8,7 @@ import {
   CircleCheckIcon,
 } from "@hugeicons/core-free-icons";
 import { PILLARS, SERVICES } from "@/data/services";
+import SafeImage from "@/components/ui/SafeImage";
 
 export default function ContactSection({
   preselectedService,
@@ -68,13 +69,13 @@ export default function ContactSection({
   }, [preselectedService]);
 
   const mailtoSubject = encodeURIComponent(
-    `BytesEncrypt Quote Inquiry — ${service}`
+    `Bytes Encrypt Quote Inquiry — ${service}`
   );
   const inquirySummary = `Name: ${name}\nEmail: ${email}\nCompany / Institution: ${company || "N/A"}\nService: ${service}\n\nScope / Notes:\n${message}`;
   const mailtoBody = encodeURIComponent(inquirySummary);
   const mailtoUrl = `mailto:contact@bytesencrypt.com?subject=${mailtoSubject}&body=${mailtoBody}`;
   const whatsappUrl = `https://wa.me/919113962011?text=${encodeURIComponent(
-    `BytesEncrypt Quote Inquiry — ${service}\n\n${inquirySummary}`
+    `Bytes Encrypt Quote Inquiry — ${service}\n\n${inquirySummary}`
   )}`;
 
   const handleSubmit = (e) => {
@@ -142,11 +143,22 @@ export default function ContactSection({
         </div>
       </div>
 
-      {/* Deep Midnight Navy Contact Section matching Page 3 */}
+      {/* Dark Frosted Contact Section with Practitioner Network Background */}
       <section
         id="contact"
-        className="relative z-10 overflow-hidden bg-black text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
+        className="relative z-10 overflow-hidden bg-[#12151B] text-white pt-28 sm:pt-32 pb-20 scroll-mt-20"
       >
+        <SafeImage
+          src="/services/training-network-lab.jpg"
+          alt=""
+          sizes="100vw"
+          className="object-cover object-center opacity-45 select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#0D0F14]/75 via-[#12151B]/70 to-[#14171F]/85"
+        />
+
         {/* Subtle Architectural Wireframe Pattern Top-Right */}
         <svg
           aria-hidden="true"
@@ -364,7 +376,7 @@ export default function ContactSection({
                       required
                       className="h-4 w-4 rounded border-slate-300 accent-[#0B4FF0]"
                     />
-                    <span>I agree to share this inquiry with BytesEncrypt</span>
+                    <span>I agree to share this inquiry with Bytes Encrypt</span>
                   </label>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">

@@ -66,10 +66,10 @@ async function PublishedBlogsList() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mb-10">
-        <p className="text-xs font-mono uppercase tracking-[0.16em] font-semibold text-[#1F6FE5]">
+        <span className="inline-flex items-center rounded-full bg-gradient-to-r from-[#4338CA] via-[#0B4FF0] to-[#0D9488] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white shadow-[0_10px_24px_-8px_rgba(11,79,240,0.45)] mb-3">
           Research &amp; Engineering Notes
-        </p>
-        <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.14]">
+        </span>
+        <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#081C44] leading-[1.14]">
           Latest from Bytes Encrypt
         </h2>
       </div>

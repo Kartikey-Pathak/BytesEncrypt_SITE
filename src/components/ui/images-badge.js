@@ -79,7 +79,7 @@ export function ImagesBadge({
               >
                 <img
                   src={src}
-                  alt={`BytesEncrypt security preview ${idx + 1}`}
+                  alt={`Bytes Encrypt security preview ${idx + 1}`}
                   className="h-full w-full object-cover"
                 />
               </motion.div>
