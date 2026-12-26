@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
@@ -34,6 +35,18 @@ export default function RootLayout({ children }) {
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#081C44] font-sans selection:bg-[#0B4FF0] selection:text-white">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-96LL3BL1VX"
+          strategy="beforeInteractive"
+        />
+        <Script id="google-analytics" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-96LL3BL1VX');
+          `}
+        </Script>
         <Suspense fallback={null}>
           <SmoothScroll />
         </Suspense>
