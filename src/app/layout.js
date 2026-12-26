@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import GoogleAnalyticsTracker from "@/components/GoogleAnalyticsTracker";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
         </Script>
         <Suspense fallback={null}>
           <SmoothScroll />
+          <GoogleAnalyticsTracker />
         </Suspense>
         {children}
       </body>
